@@ -181,7 +181,7 @@ export function CookieConsentProvider({
       {consent.decidedAt === null && !modalOpen && (
         <aside
           aria-label="Aviso e gerenciamento de cookies"
-          className="fixed bottom-4 inset-x-4 sm:inset-x-6 z-40 max-w-5xl mx-auto rounded-xl border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] shadow-[var(--shadow-lg)] p-4 sm:p-5"
+          className="fixed bottom-4 inset-x-4 sm:inset-x-6 z-40 max-w-5xl mx-auto rounded-[12px] border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] shadow-[var(--shadow-lg)] p-4 sm:p-5"
         >
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="space-y-1 text-xs sm:text-sm text-[#77716B] dark:text-[#A69FA0] max-w-2xl">
@@ -269,7 +269,7 @@ export function CookieConsentProvider({
           aria-modal="true"
           aria-labelledby="cookie-modal-title"
         >
-          <div className="max-w-lg w-full rounded-xl bg-[#FCFBF8] dark:bg-[#1C1821] border border-[#E5E0D6] dark:border-[#2D2736] shadow-xl overflow-hidden">
+          <div className="max-w-lg w-full rounded-[16px] bg-[#FCFBF8] dark:bg-[#1C1821] border border-[#E5E0D6] dark:border-[#2D2736] shadow-xl overflow-hidden">
             <div className="px-6 py-4 border-b border-[#E5E0D6] dark:border-[#2D2736] flex items-center justify-between gap-4">
               <div className="flex items-center gap-2.5">
                 <ShieldCheck className="w-5 h-5 text-[#55449A] dark:text-[#9F91EC]" strokeWidth={1.75} aria-hidden="true" />

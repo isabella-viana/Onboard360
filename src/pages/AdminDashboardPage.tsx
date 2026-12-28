@@ -670,7 +670,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
     return items;
   }, [items, statusFilter]);
 
-  // UNAUTHENTICATED SCREEN (BOOTSTRAP, LOGIN, MFA) — FULL-SCREEN 35% / 65% SPLIT
+  // UNAUTHENTICATED SCREEN (BOOTSTRAP, LOGIN, MFA) — FULL-SCREEN 35% / 65% SPLIT (NO SCROLL)
   if (!authToken || !currentUser) {
     const authHeading =
       authStep === 'mfa_verify'
@@ -685,31 +685,31 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
 
     const authSubtitle =
       authStep === 'mfa_verify'
-        ? 'Informe o código de 6 dígitos do seu aplicativo autenticador ou um código de recuperação.'
+        ? 'Informe o código de 6 dígitos do autenticador ou um código de recuperação.'
         : authStep === 'mfa_enroll'
-          ? 'A política administrativa exige autenticação em duas etapas. Leia o QR Code e confirme o código.'
+          ? 'Leia o QR Code e confirme o código do aplicativo autenticador.'
           : authStep === 'mfa_recovery'
-            ? 'Guarde estes códigos de uso único em local seguro para recuperar o acesso se necessário.'
+            ? 'Guarde estes códigos em local seguro para recuperar o acesso.'
             : authStatus.needsBootstrap
-              ? 'Defina a conta inicial de Superadministrador do Onboard360 para gerenciar usuários, acessos e onboardings.'
-              : 'Área restrita à equipe interna com controle de acesso por perfil e permissões.';
+              ? 'Crie a conta inicial para gerenciar o Onboard360.'
+              : 'Área restrita à equipe interna.';
 
     return (
-      <div className="min-h-screen w-full grid grid-cols-1 md:grid-cols-[45%_55%] lg:grid-cols-[35%_65%] bg-[#F7F5F0] dark:bg-[#141118] text-[#29252D] dark:text-[#F3F0EA]">
+      <div className="min-h-screen md:h-screen md:overflow-hidden w-full grid grid-cols-1 md:grid-cols-[44%_56%] lg:grid-cols-[36%_64%] bg-[#F7F5F0] dark:bg-[#141118] text-[#29252D] dark:text-[#F3F0EA]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-1.5 focus:rounded-[6px] focus:bg-[#55449A] focus:text-white focus:text-xs focus:font-medium"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-1.5 focus:rounded-[8px] focus:bg-[#55449A] focus:text-white focus:text-xs focus:font-medium"
         >
           Pular para o conteúdo principal
         </a>
 
-        {/* Left Panel (35% desktop) — Warm Cream + Form */}
-        <section className="flex flex-col min-h-screen px-6 sm:px-10 xl:px-12 py-6 sm:py-8 bg-[#F7F5F0] dark:bg-[#141118] md:border-r md:border-[#E5E0D6] dark:md:border-[#2D2736]">
-          <div className="flex items-center justify-between gap-3">
+        {/* Left Panel (36% desktop) — Warm Cream + Form, fits viewport without scroll */}
+        <section className="flex flex-col justify-between min-h-screen md:min-h-0 md:h-full px-6 sm:px-9 xl:px-12 py-5 bg-[#F7F5F0] dark:bg-[#141118] md:border-r md:border-[#E5E0D6] dark:md:border-[#2D2736] overflow-y-auto md:overflow-hidden">
+          <div className="flex items-center justify-between gap-3 shrink-0">
             <button
               type="button"
               onClick={() => onNavigate('/')}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#77716B] dark:text-[#A69FA0] hover:text-[#29252D] dark:hover:text-[#F3F0EA] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-8 px-2.5 -ml-2.5 rounded-[8px] text-xs font-medium text-[#77716B] dark:text-[#A69FA0] hover:text-[#29252D] dark:hover:text-[#F3F0EA] hover:bg-[#F0EDE5] dark:hover:bg-[#1C1821] transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
               Portal Inicial
@@ -720,32 +720,32 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
           <main
             id="main-content"
             tabIndex={-1}
-            className="flex-1 flex flex-col justify-center py-8 focus:outline-none"
+            className="flex-1 flex flex-col justify-center py-4 focus:outline-none"
           >
-            <div className="w-full max-w-[360px] mx-auto space-y-6">
-              <div className="space-y-5">
+            <div className="w-full max-w-[352px] mx-auto space-y-5">
+              <div className="space-y-3.5">
                 <div className="flex justify-center md:justify-start">
                   <BrandLogo size="lg" title="Ir para o início do Onboard360" onClick={() => onNavigate('/')} />
                 </div>
 
-                <div className="space-y-2 text-center md:text-left">
-                  <h1 className="font-display text-[24px] sm:text-[26px] font-semibold tracking-[-0.03em] leading-[1.18] text-[#29252D] dark:text-[#F3F0EA]">
+                <div className="space-y-1 text-center md:text-left">
+                  <h1 className="font-display text-[22px] sm:text-[24px] font-semibold tracking-[-0.03em] leading-[1.18] text-[#29252D] dark:text-[#F3F0EA]">
                     {authHeading}
                   </h1>
-                  <p className="text-[13px] text-[#77716B] dark:text-[#A69FA0] leading-relaxed">
+                  <p className="text-[13px] text-[#77716B] dark:text-[#A69FA0] leading-snug">
                     {authSubtitle}
                   </p>
                 </div>
               </div>
 
               {authStatus.loading ? (
-                <div className="py-6 space-y-3" aria-busy="true">
-                  <div className="h-10 rounded-[8px] bg-[#ECE7DE] dark:bg-[#211C28] animate-pulse" />
-                  <div className="h-10 rounded-[8px] bg-[#ECE7DE] dark:bg-[#211C28] animate-pulse" />
+                <div className="py-4 space-y-3" aria-busy="true">
+                  <div className="h-9 rounded-[8px] bg-[#ECE7DE] dark:bg-[#211C28] animate-pulse" />
+                  <div className="h-9 rounded-[8px] bg-[#ECE7DE] dark:bg-[#211C28] animate-pulse" />
                   <p className="text-xs text-[#77716B] dark:text-[#A69FA0]">Verificando estado de autenticação...</p>
                 </div>
               ) : authStep === 'mfa_verify' ? (
-                <form onSubmit={handleMfaVerify} className="space-y-4">
+                <form onSubmit={handleMfaVerify} className="space-y-3.5">
                   <FormField label="Código TOTP (6 dígitos) ou código de recuperação" required htmlFor="login-mfa-code">
                     <input
                       id="login-mfa-code"
@@ -767,24 +767,24 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                         setAuthError('');
                         setShowPassword(false);
                       }}
-                      className="h-10 px-4 rounded-[8px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#29252D] dark:text-[#E5E0DB] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
+                      className="h-9 px-4 rounded-[8px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#29252D] dark:text-[#E5E0DB] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
                     >
                       Voltar
                     </button>
                     <button
                       type="submit"
                       disabled={authSubmitting}
-                      className="flex-1 h-10 rounded-[8px] text-[13px] font-medium text-white bg-[#55449A] hover:bg-[#40336F] disabled:opacity-55 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                      className="flex-1 h-9 rounded-[8px] text-[13px] font-medium text-white bg-[#55449A] hover:bg-[#40336F] disabled:opacity-55 disabled:cursor-not-allowed transition-colors cursor-pointer"
                     >
                       {authSubmitting ? 'Validando...' : 'Confirmar acesso'}
                     </button>
                   </div>
                 </form>
               ) : authStep === 'mfa_enroll' ? (
-                <form onSubmit={handleMfaEnrollConfirm} className="space-y-4">
+                <form onSubmit={handleMfaEnrollConfirm} className="space-y-3.5">
                   {mfaQrUrl && (
-                    <div className="p-4 rounded-[10px] bg-[#FCFBF8] border border-[#E5E0D6] flex flex-col items-center gap-2.5">
-                      <img src={mfaQrUrl} alt="QR Code para aplicativo autenticador TOTP" className="w-40 h-40" />
+                    <div className="p-3 rounded-[12px] bg-[#FCFBF8] border border-[#E5E0D6] flex flex-col items-center gap-2">
+                      <img src={mfaQrUrl} alt="QR Code para aplicativo autenticador TOTP" className="w-36 h-36" />
                       <p className="text-[11px] text-[#77716B] font-mono text-center break-all">
                         Chave manual: <strong className="text-[#29252D]">{mfaSecret}</strong>
                       </p>
@@ -805,18 +805,18 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                   <button
                     type="submit"
                     disabled={authSubmitting}
-                    className="w-full h-10 rounded-[8px] text-[13px] font-medium text-white bg-[#55449A] hover:bg-[#40336F] disabled:opacity-55 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                    className="w-full h-9 rounded-[8px] text-[13px] font-medium text-white bg-[#55449A] hover:bg-[#40336F] disabled:opacity-55 disabled:cursor-not-allowed transition-colors cursor-pointer"
                   >
                     {authSubmitting ? 'Validando...' : 'Ativar MFA e gerar códigos'}
                   </button>
                 </form>
               ) : authStep === 'mfa_recovery' ? (
-                <div className="space-y-4">
-                  <div className="p-3 rounded-[10px] bg-[#F0EDE5] dark:bg-[#1C1821] border border-[#E5E0D6] dark:border-[#2D2736] grid grid-cols-2 gap-2 font-mono text-xs">
+                <div className="space-y-3.5">
+                  <div className="p-3 rounded-[12px] bg-[#F0EDE5] dark:bg-[#1C1821] border border-[#E5E0D6] dark:border-[#2D2736] grid grid-cols-2 gap-2 font-mono text-xs">
                     {recoveryCodes.map((rc) => (
                       <div
                         key={rc}
-                        className="py-2 px-2 rounded-[6px] bg-[#FCFBF8] dark:bg-[#141118] border border-[#E5E0D6] dark:border-[#2D2736] text-center font-medium text-[#29252D] dark:text-[#F3F0EA]"
+                        className="py-1.5 px-2 rounded-[8px] bg-[#FCFBF8] dark:bg-[#141118] border border-[#E5E0D6] dark:border-[#2D2736] text-center font-medium text-[#29252D] dark:text-[#F3F0EA]"
                       >
                         {rc}
                       </div>
@@ -832,13 +832,13 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                         setRecoveryCodes([]);
                       }
                     }}
-                    className="w-full h-10 rounded-[8px] text-[13px] font-medium text-white bg-[#55449A] hover:bg-[#40336F] transition-colors cursor-pointer"
+                    className="w-full h-9 rounded-[8px] text-[13px] font-medium text-white bg-[#55449A] hover:bg-[#40336F] transition-colors cursor-pointer"
                   >
                     Armazenei os códigos, entrar no painel
                   </button>
                 </div>
               ) : authStatus.needsBootstrap ? (
-                <form onSubmit={handleBootstrap} className="space-y-4">
+                <form onSubmit={handleBootstrap} className="space-y-3.5">
                   <FormField label="Nome completo" required htmlFor="bootstrap-name">
                     <input
                       id="bootstrap-name"
@@ -865,7 +865,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                     label="Senha inicial"
                     required
                     htmlFor="bootstrap-password"
-                    hint="Mínimo 10 caracteres com letra maiúscula, minúscula e número."
+                    hint="Mín. 10 caracteres (maiúscula, minúscula e número)."
                   >
                     <div className="relative">
                       <input
@@ -882,7 +882,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                         type="button"
                         onClick={() => setShowPassword((prev) => !prev)}
                         aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-[5px] text-[#77716B] dark:text-[#A69FA0] hover:text-[#55449A] dark:hover:text-[#B3A3EC] transition-colors cursor-pointer"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-[6px] text-[#77716B] dark:text-[#A69FA0] hover:text-[#55449A] dark:hover:text-[#B3A3EC] transition-colors cursor-pointer"
                       >
                         {showPassword ? (
                           <EyeOff className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
@@ -904,7 +904,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                   </div>
                 </form>
               ) : (
-                <form onSubmit={handleLogin} className="space-y-4">
+                <form onSubmit={handleLogin} className="space-y-3.5">
                   <FormField
                     label="E-mail corporativo"
                     required={!authStatus.envPasscodeConfigured}
@@ -938,7 +938,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                           type="button"
                           onClick={() => setShowPassword((prev) => !prev)}
                           aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
-                          className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-[5px] text-[#77716B] dark:text-[#A69FA0] hover:text-[#55449A] dark:hover:text-[#B3A3EC] transition-colors cursor-pointer"
+                          className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-[6px] text-[#77716B] dark:text-[#A69FA0] hover:text-[#55449A] dark:hover:text-[#B3A3EC] transition-colors cursor-pointer"
                         >
                           {showPassword ? (
                             <EyeOff className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
@@ -964,7 +964,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                           type="button"
                           onClick={() => setShowPassword((prev) => !prev)}
                           aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
-                          className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-[5px] text-[#77716B] dark:text-[#A69FA0] hover:text-[#55449A] dark:hover:text-[#B3A3EC] transition-colors cursor-pointer"
+                          className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-[6px] text-[#77716B] dark:text-[#A69FA0] hover:text-[#55449A] dark:hover:text-[#B3A3EC] transition-colors cursor-pointer"
                         >
                           {showPassword ? (
                             <EyeOff className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
@@ -990,7 +990,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
             </div>
           </main>
 
-          <footer className="flex items-center justify-between gap-3 pt-4 text-[11px] text-[#96908A] dark:text-[#7B7479]">
+          <footer className="flex items-center justify-between gap-3 pt-2 text-[11px] text-[#96908A] dark:text-[#7B7479] shrink-0">
             <span>Onboard360</span>
             <div className="flex items-center gap-3">
               <button
@@ -1011,43 +1011,144 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
           </footer>
         </section>
 
-        {/* Right Panel (65% desktop) — Solid Flat Deep Purple Brand Canvas */}
+        {/* Right Panel (64% desktop) — Clean Editorial Panel with Rotating 360 Cycle Arrows */}
         <aside
           aria-hidden="true"
-          className="hidden md:flex relative overflow-hidden bg-[#18122B] dark:bg-[#110C1F] flex-col items-center justify-center p-12 lg:p-16"
+          className="hidden md:flex relative h-full overflow-hidden bg-[#18122B] dark:bg-[#110C1F] flex-col justify-between p-10 lg:p-14"
         >
-          {/* Subtle flat geometric concentric hairline arcs (zero gradients, zero glows) */}
-          <svg
-            viewBox="0 0 900 900"
-            fill="none"
-            className="absolute inset-0 w-full h-full pointer-events-none"
-            preserveAspectRatio="xMidYMid slice"
-          >
-            <circle cx="450" cy="450" r="240" stroke="#B5A6EE" strokeOpacity="0.1" strokeWidth="1" />
-            <circle cx="450" cy="450" r="360" stroke="#B5A6EE" strokeOpacity="0.08" strokeWidth="1" />
-            <circle cx="450" cy="450" r="490" stroke="#B5A6EE" strokeOpacity="0.06" strokeWidth="1" />
-            <path d="M-80 680C120 470 360 390 980 540" stroke="#B5A6EE" strokeOpacity="0.09" strokeWidth="1" />
-            <path d="M120 -60C280 260 540 310 920 120" stroke="#B5A6EE" strokeOpacity="0.08" strokeWidth="1" />
-          </svg>
+          {/* Subtle architectural hairline grid (flat, understated, not AI-generic) */}
+          <div
+            className="absolute inset-0 pointer-events-none opacity-[0.06]"
+            style={{
+              backgroundImage:
+                'linear-gradient(to right, #B5A6EE 1px, transparent 1px), linear-gradient(to bottom, #B5A6EE 1px, transparent 1px)',
+              backgroundSize: '64px 64px',
+            }}
+          />
 
-          <div className="relative z-10 max-w-md w-full flex flex-col items-center md:items-start text-center md:text-left gap-10">
-            <div className="w-full flex justify-center">
-              <div className="text-[#B5A6EE]">
-                <Onboard360Mark className="w-44 h-44 lg:w-56 lg:h-56" />
-              </div>
+          {/* Top quiet label */}
+          <div className="relative z-10 flex items-center justify-between">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/12 bg-white/[0.04] text-[11px] font-medium text-[#D7D0EC]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#B5A6EE]" />
+              Ciclo contínuo de onboarding
+            </span>
+            <span className="font-mono text-[11px] text-[#9A91B8] tabular-nums">v1.0</span>
+          </div>
+
+          {/* Center Animated Brand Emblem + Headline */}
+          <div className="relative z-10 flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-10 max-w-2xl mx-auto w-full my-auto py-4">
+            <div className="shrink-0 relative w-48 h-48 lg:w-56 lg:h-56 flex items-center justify-center">
+              {/* Rotating outer track (circular indicator) */}
+              <svg
+                viewBox="0 0 220 220"
+                fill="none"
+                className="absolute inset-0 w-full h-full ic-orbit-dashed"
+              >
+                <circle
+                  cx="110"
+                  cy="110"
+                  r="102"
+                  stroke="#B5A6EE"
+                  strokeOpacity="0.22"
+                  strokeWidth="1"
+                  strokeDasharray="6 8"
+                />
+              </svg>
+
+              {/* Main rotating 360 arrows around stationary upright 360 */}
+              <svg
+                viewBox="0 0 200 200"
+                fill="none"
+                className="w-40 h-40 lg:w-48 lg:h-48"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <g className="o360-spin-slow" style={{ transformOrigin: '100px 100px' }}>
+                  {/* Primary sweeping cycle arrow */}
+                  <path
+                    d="M150 132A60 60 0 1 1 132 49"
+                    stroke="#8F7EE0"
+                    strokeWidth="11"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M124 33L151 50L121 63Z"
+                    fill="#8F7EE0"
+                  />
+                  {/* Counter arc tail */}
+                  <path
+                    d="M159 102A60 60 0 0 1 142 141"
+                    stroke="#C7B9F4"
+                    strokeOpacity="0.45"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                  />
+                </g>
+
+                {/* Rising progress arrow echoing the logo mark */}
+                <g className="o360-arrow-lift">
+                  <path
+                    d="M96 146C124 144 144 123 147 93L148 84"
+                    stroke="#C7B9F4"
+                    strokeWidth="10"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M131 89L149 62L164 91Z"
+                    fill="#C7B9F4"
+                  />
+                </g>
+
+                {/* Upright centered 360 */}
+                <text
+                  x="96"
+                  y="112"
+                  textAnchor="middle"
+                  fill="#F3F0EA"
+                  fontFamily="Poppins, system-ui, sans-serif"
+                  fontSize="38"
+                  fontWeight="700"
+                  letterSpacing="-1.4"
+                >
+                  360
+                </text>
+              </svg>
             </div>
 
-            <div className="space-y-4 w-full">
-              <h2 className="font-display text-[32px] lg:text-[42px] font-semibold tracking-[-0.03em] leading-[1.12] text-[#F3F0EA]">
+            <div className="space-y-3.5 text-center lg:text-left max-w-sm">
+              <h2 className="font-display text-[30px] lg:text-[36px] font-semibold tracking-[-0.03em] leading-[1.12] text-[#F3F0EA]">
                 Gestão completa
                 <br />
                 do <span className="text-[#B5A6EE]">onboarding</span>
               </h2>
-              <div className="w-16 h-px bg-[#B5A6EE]/35 mx-auto md:mx-0" />
-              <p className="text-[14px] lg:text-[15px] text-[#C8C0DE] leading-relaxed max-w-sm mx-auto md:mx-0">
+              <div className="w-12 h-px bg-[#B5A6EE]/40 mx-auto lg:mx-0" />
+              <p className="text-[14px] text-[#C8C0DE] leading-relaxed">
                 Mais controle, segurança e eficiência em um só lugar.
               </p>
             </div>
+          </div>
+
+          {/* Bottom structured horizontal stages strip (circular indicators) */}
+          <div className="relative z-10 border-t border-white/10 pt-5 flex items-center justify-between gap-2 text-[11px] text-[#B8B0CF]">
+            {[
+              { n: '1', label: 'Cadastro' },
+              { n: '2', label: 'Equipe' },
+              { n: '3', label: 'Ambiente' },
+              { n: '4', label: 'Documentos' },
+              { n: '5', label: 'Aceite' },
+            ].map((stage, idx) => (
+              <div key={stage.n} className="flex items-center gap-2 min-w-0">
+                <span
+                  className={`w-6 h-6 rounded-full inline-flex items-center justify-center text-[10px] font-mono font-semibold shrink-0 ${
+                    idx === 0
+                      ? 'bg-[#55449A] text-white'
+                      : 'border border-white/18 text-[#C8C0DE]'
+                  }`}
+                >
+                  {stage.n}
+                </span>
+                <span className="hidden lg:inline truncate">{stage.label}</span>
+              </div>
+            ))}
           </div>
         </aside>
       </div>
@@ -1305,7 +1406,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                       type="button"
                       aria-label="Pendências de atenção imediata"
                       title="Pendências de atenção imediata"
-                      className="relative inline-flex items-center justify-center w-8 h-8 rounded-[7px] border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#77716B] dark:text-[#A69FA0] hover:text-[#29252D] dark:hover:text-[#F3F0EA] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
+                      className="relative inline-flex items-center justify-center w-8 h-8 rounded-[8px] border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#77716B] dark:text-[#A69FA0] hover:text-[#29252D] dark:hover:text-[#F3F0EA] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
                     >
                       <Bell className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                       {totalAlertCount > 0 && (
@@ -1356,7 +1457,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                 <button
                   type="button"
                   onClick={() => setActiveNav('new')}
-                  className="hidden sm:inline-flex h-8 items-center gap-1.5 px-3 rounded-[7px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer whitespace-nowrap"
+                  className="hidden sm:inline-flex h-8 items-center gap-1.5 px-3 rounded-[8px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer whitespace-nowrap"
                 >
                   <Plus className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
                   Novo onboarding
@@ -1379,7 +1480,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                     <button
                       type="button"
                       onClick={() => setShowStageBreakdown((v) => !v)}
-                      className="h-8 px-3 rounded-[7px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#77716B] dark:text-[#A69FA0] hover:text-[#29252D] dark:hover:text-[#F3F0EA] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
+                      className="h-8 px-3 rounded-[8px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#77716B] dark:text-[#A69FA0] hover:text-[#29252D] dark:hover:text-[#F3F0EA] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
                     >
                       {showStageBreakdown ? 'Ocultar distribuição' : 'Distribuição por etapa'}
                     </button>
@@ -1387,7 +1488,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                       <button
                         type="button"
                         onClick={() => setActiveNav('new')}
-                        className="h-8 inline-flex items-center gap-1.5 px-3 rounded-[7px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover transition-colors cursor-pointer"
+                        className="h-8 inline-flex items-center gap-1.5 px-3 rounded-[8px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover transition-colors cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
                         Novo onboarding
@@ -1532,7 +1633,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                       <button
                         type="button"
                         onClick={resetOverviewFilters}
-                        className="h-8 px-3 rounded-[7px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] cursor-pointer"
+                        className="h-8 px-3 rounded-[8px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] cursor-pointer"
                       >
                         Limpar filtros
                       </button>
@@ -1540,7 +1641,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                       <button
                         type="button"
                         onClick={() => setActiveNav('new')}
-                        className="h-8 inline-flex items-center gap-1.5 px-3 rounded-[7px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer"
+                        className="h-8 inline-flex items-center gap-1.5 px-3 rounded-[8px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
                         Novo onboarding
@@ -1680,7 +1781,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                       <button
                         type="button"
                         onClick={() => setActiveNav('overview')}
-                        className="h-8 px-3 rounded-[7px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#77716B] dark:text-[#A69FA0] hover:text-[#29252D] dark:hover:text-[#F3F0EA] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] cursor-pointer"
+                        className="h-8 px-3 rounded-[8px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#77716B] dark:text-[#A69FA0] hover:text-[#29252D] dark:hover:text-[#F3F0EA] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] cursor-pointer"
                       >
                         Voltar para listagem
                       </button>
@@ -1688,7 +1789,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                     <button
                       type="submit"
                       disabled={creating}
-                      className="h-8 inline-flex items-center gap-1.5 px-3.5 rounded-[7px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer disabled:opacity-50"
+                      className="h-8 inline-flex items-center gap-1.5 px-3.5 rounded-[8px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer disabled:opacity-50"
                     >
                       <Link2 className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
                       {creating ? 'Gerando link...' : 'Gerar link exclusivo'}
@@ -1703,12 +1804,12 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                         readOnly
                         aria-label="Link exclusivo gerado"
                         value={`${window.location.origin}/portal/${createdResult.publicToken}`}
-                        className="flex-1 h-8 px-2.5 rounded-[7px] border border-emerald-300 dark:border-emerald-800 bg-[#FCFBF8] dark:bg-[#1C1821] font-mono text-xs text-[#29252D] dark:text-[#F3F0EA]"
+                        className="flex-1 h-8 px-2.5 rounded-[8px] border border-emerald-300 dark:border-emerald-800 bg-[#FCFBF8] dark:bg-[#1C1821] font-mono text-xs text-[#29252D] dark:text-[#F3F0EA]"
                       />
                       <button
                         type="button"
                         onClick={() => void handleCopyRowLink(createdResult.id, createdResult.publicToken)}
-                        className="h-8 inline-flex items-center justify-center gap-1.5 px-3 rounded-[7px] text-xs font-medium bg-emerald-700 text-white hover:bg-emerald-800 cursor-pointer shrink-0"
+                        className="h-8 inline-flex items-center justify-center gap-1.5 px-3 rounded-[8px] text-xs font-medium bg-emerald-700 text-white hover:bg-emerald-800 cursor-pointer shrink-0"
                       >
                         {copiedId === createdResult.id ? (
                           <Check className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
@@ -1720,7 +1821,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                       <button
                         type="button"
                         onClick={() => onNavigate(`/portal/${createdResult.publicToken}`)}
-                        className="h-8 px-3 rounded-[7px] text-xs font-medium border border-emerald-300 dark:border-emerald-800 bg-[#FCFBF8] dark:bg-[#1C1821] hover:bg-emerald-50 dark:hover:bg-emerald-950/40 cursor-pointer shrink-0"
+                        className="h-8 px-3 rounded-[8px] text-xs font-medium border border-emerald-300 dark:border-emerald-800 bg-[#FCFBF8] dark:bg-[#1C1821] hover:bg-emerald-50 dark:hover:bg-emerald-950/40 cursor-pointer shrink-0"
                       >
                         Abrir portal
                       </button>
@@ -1871,7 +1972,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                   <div className="px-5 sm:px-6 py-3.5 border-t border-[#E5E0D6] dark:border-[#2D2736] bg-[#F7F5F0] dark:bg-[#18141D] flex justify-end">
                     <button
                       type="submit"
-                      className="h-8 px-3.5 rounded-[7px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer"
+                      className="h-8 px-3.5 rounded-[8px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer"
                     >
                       Salvar termo do fluxo
                     </button>
@@ -2071,7 +2172,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                           <button
                             type="button"
                             onClick={handleAddSupplier}
-                            className="h-9 px-3 rounded-[7px] text-xs font-medium bg-[#55449A] hover:bg-[#40336F] text-white cursor-pointer whitespace-nowrap"
+                            className="h-9 px-3 rounded-[8px] text-xs font-medium bg-[#55449A] hover:bg-[#40336F] text-white cursor-pointer whitespace-nowrap"
                           >
                             Adicionar
                           </button>
@@ -2168,7 +2269,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                   <div className="px-5 sm:px-6 py-3.5 border-t border-[#E5E0D6] dark:border-[#2D2736] bg-[#F7F5F0] dark:bg-[#18141D] flex justify-end">
                     <button
                       type="submit"
-                      className="h-8 px-3.5 rounded-[7px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer"
+                      className="h-8 px-3.5 rounded-[8px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer"
                     >
                       Salvar políticas e segurança
                     </button>
@@ -2250,7 +2351,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                         </FormField>
                         <button
                           type="submit"
-                          className="h-8 px-3.5 rounded-[7px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer"
+                          className="h-8 px-3.5 rounded-[8px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer"
                         >
                           Confirmar e ativar MFA
                         </button>
@@ -2269,7 +2370,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                       <button
                         type="button"
                         onClick={() => void handleStartSelfMfa()}
-                        className="h-8 px-3.5 rounded-[7px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer shrink-0"
+                        className="h-8 px-3.5 rounded-[8px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer shrink-0"
                       >
                         Configurar autenticador
                       </button>
@@ -2300,7 +2401,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                     </FormField>
                     <button
                       type="submit"
-                      className="h-8 px-3.5 rounded-[7px] text-xs font-medium border border-red-200 dark:border-red-900/70 text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 cursor-pointer"
+                      className="h-8 px-3.5 rounded-[8px] text-xs font-medium border border-red-200 dark:border-red-900/70 text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 cursor-pointer"
                     >
                       Desativar MFA
                     </button>

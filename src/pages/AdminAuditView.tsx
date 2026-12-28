@@ -228,7 +228,7 @@ export function AdminAuditView({
             <button
               type="button"
               onClick={() => void loadLogs()}
-              className="h-8 inline-flex items-center gap-1.5 px-3 rounded-[7px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#29252D] dark:text-[#EBE6DF] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
+              className="h-8 inline-flex items-center gap-1.5 px-3 rounded-[8px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#29252D] dark:text-[#EBE6DF] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5 text-[#77716B] dark:text-[#A69FA0]" strokeWidth={1.75} aria-hidden="true" />
               Atualizar
@@ -340,7 +340,7 @@ export function AdminAuditView({
               <button
                 type="button"
                 onClick={clearFilters}
-                className="h-8 px-3 rounded-[7px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] cursor-pointer"
+                className="h-8 px-3 rounded-[8px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] cursor-pointer"
               >
                 Limpar filtros
               </button>
@@ -362,7 +362,7 @@ export function AdminAuditView({
           <button
             type="button"
             onClick={() => setSelectedLog(null)}
-            className="h-8 px-3 rounded-[7px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#29252D] dark:text-[#EBE6DF] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] cursor-pointer"
+            className="h-8 px-3 rounded-[8px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#29252D] dark:text-[#EBE6DF] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] cursor-pointer"
           >
             Fechar
           </button>
@@ -427,7 +427,7 @@ export function AdminAuditView({
             )}
             <div className="sm:col-span-2">
               <dt className="text-[#77716B] dark:text-[#A69FA0]">Hash SHA-256 encadeado</dt>
-              <dd className="font-mono text-[11px] break-all text-[#29252D] dark:text-[#F3F0EA] mt-1 p-2.5 rounded-[7px] bg-[#F7F5F0] dark:bg-[#18141D] border border-[#E5E0D6] dark:border-[#2D2736]">
+              <dd className="font-mono text-[11px] break-all text-[#29252D] dark:text-[#F3F0EA] mt-1 p-2.5 rounded-[8px] bg-[#F7F5F0] dark:bg-[#18141D] border border-[#E5E0D6] dark:border-[#2D2736]">
                 {selectedLog.entryHash}
               </dd>
             </div>

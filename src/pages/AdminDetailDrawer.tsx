@@ -317,7 +317,7 @@ export function AdminDetailDrawer({
               <button
                 type="button"
                 onClick={onClose}
-                className="h-8 px-3 rounded-[7px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#77716B] dark:text-[#A69FA0] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] cursor-pointer"
+                className="h-8 px-3 rounded-[8px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#77716B] dark:text-[#A69FA0] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] cursor-pointer"
               >
                 Fechar
               </button>
@@ -339,7 +339,7 @@ export function AdminDetailDrawer({
                     acceptance: displayedAcceptance,
                   })
                 }
-                className="h-8 inline-flex items-center gap-1.5 px-3 rounded-[7px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer"
+                className="h-8 inline-flex items-center gap-1.5 px-3 rounded-[8px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
                 Exportar PDF
@@ -920,7 +920,7 @@ export function AdminDetailDrawer({
                         <button
                           type="submit"
                           disabled={busy || noteInput.trim().length < 2}
-                          className="h-8 inline-flex items-center gap-1.5 px-3 rounded-[7px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover disabled:opacity-50 cursor-pointer"
+                          className="h-8 inline-flex items-center gap-1.5 px-3 rounded-[8px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover disabled:opacity-50 cursor-pointer"
                         >
                           <MessageSquarePlus className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
                           Registrar observação

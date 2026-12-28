@@ -173,7 +173,7 @@ export function Sidebar<T extends string>({
                 aria-current={active ? 'page' : undefined}
                 className={`relative w-full h-9 flex items-center ${
                   isCompact ? 'justify-center px-2' : 'justify-between gap-2 px-3'
-                } rounded-[7px] text-[12.5px] transition-colors duration-150 cursor-pointer ${
+                } rounded-[8px] text-[12.5px] transition-colors duration-150 cursor-pointer ${
                   active
                     ? 'bg-[#55449A]/35 text-[#F3F0EA] font-medium'
                     : 'font-normal text-[#AEA7BE] hover:bg-white/[0.05] hover:text-[#F3F0EA]'
@@ -197,7 +197,7 @@ export function Sidebar<T extends string>({
                 </span>
                 {!isCompact && typeof nav.badgeCount === 'number' && nav.badgeCount > 0 && (
                   <span
-                    className={`font-mono text-[10px] font-medium tabular-nums shrink-0 px-1.5 py-0.5 rounded-[4px] ${
+                    className={`font-mono text-[10px] font-medium tabular-nums shrink-0 px-2 py-0.5 rounded-full ${
                       active
                         ? 'bg-white/[0.14] text-white'
                         : 'bg-white/[0.07] text-[#B8B1C6]'
@@ -230,7 +230,7 @@ export function Sidebar<T extends string>({
             onClick={onLogout}
             title={isCompact ? 'Sair da conta' : undefined}
             aria-label="Sair da conta"
-            className="w-full h-8 inline-flex items-center justify-center gap-1.5 px-2.5 rounded-[7px] text-xs font-medium border border-white/[0.1] text-[#C4BDD3] hover:bg-white/[0.07] hover:text-white transition-colors cursor-pointer"
+            className="w-full h-8 inline-flex items-center justify-center gap-1.5 px-2.5 rounded-[8px] text-xs font-medium border border-white/[0.1] text-[#C4BDD3] hover:bg-white/[0.07] hover:text-white transition-colors cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5 shrink-0" strokeWidth={1.65} aria-hidden="true" />
             {!isCompact && <span>Sair</span>}
@@ -282,7 +282,7 @@ export function Topbar({
           type="button"
           onClick={onOpenMobileMenu}
           aria-label="Abrir menu lateral"
-          className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-[7px] border border-[#E5E0D6] dark:border-[#2D2736] bg-[#F0EDE5] dark:bg-[#18141D] text-[#77716B] dark:text-[#A69FA0] hover:bg-[#E5E0D6] dark:hover:bg-[#231E2A] cursor-pointer shrink-0"
+          className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-[8px] border border-[#E5E0D6] dark:border-[#2D2736] bg-[#F0EDE5] dark:bg-[#18141D] text-[#77716B] dark:text-[#A69FA0] hover:bg-[#E5E0D6] dark:hover:bg-[#231E2A] cursor-pointer shrink-0"
         >
           <Menu className="w-4 h-4" strokeWidth={1.65} />
         </button>

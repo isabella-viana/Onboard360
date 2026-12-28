@@ -3,50 +3,72 @@ import { Contrast, Moon, Sun } from 'lucide-react';
 
 export type ThemeMode = 'light' | 'dark' | 'black';
 
-export function Onboard360Mark({ className = 'w-6 h-6' }: { className?: string }) {
+export function Onboard360Mark({
+  className = 'w-8 h-8',
+  onDark = false,
+  animated = false,
+  arrowOnlySpin = false,
+}: {
+  className?: string;
+  onDark?: boolean;
+  animated?: boolean;
+  arrowOnlySpin?: boolean;
+}) {
+  const primaryArc = onDark ? '#9B8AE8' : '#55449A';
+  const secondaryArrow = onDark ? '#C7B9F4' : '#7C6BD6';
+  const textFill = onDark ? '#F3F0EA' : '#55449A';
+
   return (
     <svg
-      viewBox="0 0 48 48"
+      viewBox="0 0 64 64"
       fill="none"
       className={className}
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
-      <path
-        d="M8.5 22C9.6 14.3 16.1 8.5 24 8.5C29.6 8.5 34.5 11.4 37.3 15.9"
-        stroke="#D9D2F2"
-        strokeWidth="2.8"
-        strokeLinecap="round"
-      />
-      <path
-        d="M33.4 15.4L37.6 16.3L38.2 12.1"
-        stroke="#D9D2F2"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M39.5 26C38.4 33.7 31.9 39.5 24 39.5C18.4 39.5 13.5 36.6 10.7 32.1"
-        stroke="currentColor"
-        strokeWidth="2.8"
-        strokeLinecap="round"
-      />
-      <path
-        d="M14.6 32.6L10.4 31.7L9.8 35.9"
-        stroke="currentColor"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      {/* Outer wrap-around 360 arrow */}
+      <g
+        className={animated || arrowOnlySpin ? 'o360-spin-slow' : undefined}
+        style={{ transformOrigin: '30.5px 31.8px' }}
+      >
+        <path
+          d="M44.8 45.2C41.2 49.1 36.1 51.5 30.5 51.5C19.5 51.5 10.7 42.7 10.7 31.8C10.7 21 19.5 12.2 30.5 12.2C33.6 12.2 36.5 12.9 39.2 14.2"
+          stroke={primaryArc}
+          strokeWidth="4.6"
+          strokeLinecap="round"
+        />
+        <path
+          d="M34.8 7.8L43.8 14.5L34.2 19.5Z"
+          fill={primaryArc}
+        />
+      </g>
+
+      {/* Secondary rising curved arrow */}
+      <g
+        className={animated ? 'o360-arrow-lift' : undefined}
+      >
+        <path
+          d="M27.6 48.2C36.8 47.8 44.3 40.9 45.6 31.2L45.9 27.2"
+          stroke={secondaryArrow}
+          strokeWidth="4.6"
+          strokeLinecap="round"
+        />
+        <path
+          d="M39.2 29L46.4 18.2L52.8 29.5Z"
+          fill={secondaryArrow}
+        />
+      </g>
+
+      {/* Clean 360 core typography (stays upright while arrows rotate) */}
       <text
-        x="24"
-        y="28"
+        x="29.5"
+        y="36.2"
         textAnchor="middle"
-        fill="currentColor"
+        fill={textFill}
         fontFamily="Poppins, system-ui, sans-serif"
-        fontSize="12.6"
+        fontSize="14.2"
         fontWeight="700"
-        letterSpacing="-0.5"
+        letterSpacing="-0.6"
       >
         360
       </text>
@@ -69,46 +91,38 @@ export function BrandLogo({
   onClick?: () => void;
   title?: string;
 }) {
-  const boxClass =
-    size === 'sm'
-      ? 'h-8 w-8 rounded-[8px]'
-      : size === 'lg'
-        ? 'h-11 w-11 rounded-[10px]'
-        : 'h-9 w-9 rounded-[9px]';
-  const markClass = size === 'sm' ? 'h-6 w-6' : size === 'lg' ? 'h-8 w-8' : 'h-7 w-7';
+  const markClass =
+    size === 'sm' ? 'h-7 w-7' : size === 'lg' ? 'h-10 w-10' : 'h-8.5 w-8.5';
   const textClass = !showIcon
     ? size === 'sm'
       ? 'text-[18px]'
       : size === 'lg'
-        ? 'text-[23px]'
+        ? 'text-[24px]'
         : 'text-[21px]'
     : size === 'sm'
-      ? 'text-[16px]'
+      ? 'text-[17px]'
       : size === 'lg'
-        ? 'text-[21px]'
+        ? 'text-[24px]'
         : 'text-[19px]';
 
   const content = (
-    <span className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 select-none group">
+    <span className="inline-flex items-center gap-2 whitespace-nowrap shrink-0 select-none group">
       {showIcon && (
-        <span
-          className={`${boxClass} inline-flex items-center justify-center bg-[#55449A] border border-[#40336F]/30 text-white transition-colors duration-150 group-hover:bg-[#40336F] shrink-0`}
-          aria-hidden="true"
-        >
-          <Onboard360Mark className={markClass} />
+        <span className="inline-flex items-center justify-center shrink-0" aria-hidden="true">
+          <Onboard360Mark className={markClass} onDark={onDark} />
         </span>
       )}
       {!compact ? (
         <span className="inline-flex items-baseline leading-none">
           <span
-            className={`font-display tracking-[-0.03em] transition-opacity duration-150 group-hover:opacity-90 ${textClass} ${
-              !showIcon ? 'font-medium' : 'font-semibold'
-            } ${onDark ? 'text-[#F3F0EA]' : 'text-[#29252D] dark:text-[#F3F0EA]'}`}
+            className={`font-display tracking-[-0.03em] transition-opacity duration-150 group-hover:opacity-90 ${textClass} font-semibold ${
+              onDark ? 'text-[#F3F0EA]' : 'text-[#29252D] dark:text-[#F3F0EA]'
+            }`}
           >
             Onboard
             <span
               className={`font-semibold ${
-                onDark ? 'text-[#B5A6EE]' : 'text-[#55449A] dark:text-[#B3A3EC]'
+                onDark ? 'text-[#B3A3EC]' : 'text-[#55449A] dark:text-[#B3A3EC]'
               }`}
             >
               360
@@ -118,7 +132,7 @@ export function BrandLogo({
       ) : !showIcon ? (
         <span
           className={`font-display text-[15px] tracking-[-0.03em] leading-none font-semibold ${
-            onDark ? 'text-[#B5A6EE]' : 'text-[#55449A] dark:text-[#B3A3EC]'
+            onDark ? 'text-[#B3A3EC]' : 'text-[#55449A] dark:text-[#B3A3EC]'
           }`}
         >
           360
@@ -133,7 +147,7 @@ export function BrandLogo({
         type="button"
         onClick={onClick}
         title={title}
-        className="inline-flex items-center cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#55449A]"
+        className="inline-flex items-center cursor-pointer rounded-[8px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#55449A]"
       >
         {content}
       </button>

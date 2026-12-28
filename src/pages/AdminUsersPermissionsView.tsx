@@ -382,7 +382,7 @@ export function AdminUsersPermissionsView({
             <button
               type="button"
               onClick={openCreateDrawer}
-              className="h-8 inline-flex items-center gap-1.5 px-3 rounded-[7px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover transition-colors cursor-pointer whitespace-nowrap"
+              className="h-8 inline-flex items-center gap-1.5 px-3 rounded-[8px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover transition-colors cursor-pointer whitespace-nowrap"
             >
               <UserPlus className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
               Novo usuário
@@ -492,7 +492,7 @@ export function AdminUsersPermissionsView({
                   setRoleFilter('all');
                   setStatusFilter('all');
                 }}
-                className="h-8 px-3 rounded-[7px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] cursor-pointer"
+                className="h-8 px-3 rounded-[8px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] cursor-pointer"
               >
                 Limpar filtros
               </button>
@@ -500,7 +500,7 @@ export function AdminUsersPermissionsView({
               <button
                 type="button"
                 onClick={openCreateDrawer}
-                className="h-8 px-3 rounded-[7px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer"
+                className="h-8 px-3 rounded-[8px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer"
               >
                 Cadastrar primeiro usuário
               </button>
@@ -523,7 +523,7 @@ export function AdminUsersPermissionsView({
             <button
               type="button"
               onClick={() => setCreateOpen(false)}
-              className="h-8 px-3 rounded-[7px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#77716B] dark:text-[#A69FA0] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
+              className="h-8 px-3 rounded-[8px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#77716B] dark:text-[#A69FA0] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
             >
               Cancelar
             </button>
@@ -531,7 +531,7 @@ export function AdminUsersPermissionsView({
               type="submit"
               form="create-internal-user-form"
               disabled={creating}
-              className="h-8 px-3.5 rounded-[7px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover transition-colors cursor-pointer disabled:opacity-50"
+              className="h-8 px-3.5 rounded-[8px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover transition-colors cursor-pointer disabled:opacity-50"
             >
               {creating ? 'Cadastrando...' : 'Cadastrar usuário'}
             </button>
@@ -669,7 +669,7 @@ export function AdminUsersPermissionsView({
                     type="button"
                     disabled={savingEdit}
                     onClick={() => setConfirmAction({ type: 'revoke', user: editingUser })}
-                    className="h-8 inline-flex items-center gap-1.5 px-3 rounded-[7px] text-xs font-medium border border-red-200 dark:border-red-900/70 text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors cursor-pointer"
+                    className="h-8 inline-flex items-center gap-1.5 px-3 rounded-[8px] text-xs font-medium border border-red-200 dark:border-red-900/70 text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors cursor-pointer"
                   >
                     <ShieldOff className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
                     Revogar acesso
@@ -679,7 +679,7 @@ export function AdminUsersPermissionsView({
                     type="button"
                     disabled={savingEdit}
                     onClick={() => void handleSaveEdit({ active: true })}
-                    className="h-8 inline-flex items-center gap-1.5 px-3 rounded-[7px] text-xs font-medium border border-emerald-300 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 transition-colors cursor-pointer"
+                    className="h-8 inline-flex items-center gap-1.5 px-3 rounded-[8px] text-xs font-medium border border-emerald-300 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 transition-colors cursor-pointer"
                   >
                     <Shield className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
                     Reativar acesso
@@ -691,7 +691,7 @@ export function AdminUsersPermissionsView({
                     type="button"
                     disabled={savingEdit}
                     onClick={() => void handleSaveEdit({ unlockAccount: true })}
-                    className="h-8 inline-flex items-center gap-1.5 px-3 rounded-[7px] text-xs font-medium border border-amber-300 dark:border-amber-800/70 text-amber-800 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/30 transition-colors cursor-pointer"
+                    className="h-8 inline-flex items-center gap-1.5 px-3 rounded-[8px] text-xs font-medium border border-amber-300 dark:border-amber-800/70 text-amber-800 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/30 transition-colors cursor-pointer"
                   >
                     <Unlock className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
                     Desbloquear conta
@@ -703,7 +703,7 @@ export function AdminUsersPermissionsView({
                     type="button"
                     disabled={savingEdit}
                     onClick={() => setConfirmAction({ type: 'reset_mfa', user: editingUser })}
-                    className="h-8 px-3 rounded-[7px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] text-[#77716B] dark:text-[#A69FA0] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
+                    className="h-8 px-3 rounded-[8px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] text-[#77716B] dark:text-[#A69FA0] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
                   >
                     Redefinir MFA
                   </button>
@@ -714,7 +714,7 @@ export function AdminUsersPermissionsView({
                 <button
                   type="button"
                   onClick={() => setEditingUser(null)}
-                  className="h-8 px-3 rounded-[7px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#77716B] dark:text-[#A69FA0] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
+                  className="h-8 px-3 rounded-[8px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#77716B] dark:text-[#A69FA0] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
                 >
                   Cancelar
                 </button>
@@ -722,7 +722,7 @@ export function AdminUsersPermissionsView({
                   type="button"
                   disabled={savingEdit}
                   onClick={() => void handleSaveEdit()}
-                  className="h-8 px-3.5 rounded-[7px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover transition-colors cursor-pointer disabled:opacity-50"
+                  className="h-8 px-3.5 rounded-[8px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover transition-colors cursor-pointer disabled:opacity-50"
                 >
                   {savingEdit ? 'Salvando...' : 'Salvar alterações'}
                 </button>

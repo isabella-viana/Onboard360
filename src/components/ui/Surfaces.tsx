@@ -23,7 +23,7 @@ export function Badge({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-[5px] border text-[11px] font-medium leading-tight whitespace-nowrap shrink-0 ${BADGE_CLASSES[tone]} ${className}`}
+      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-[11px] font-medium leading-tight whitespace-nowrap shrink-0 ${BADGE_CLASSES[tone]} ${className}`}
     >
       {children}
     </span>
@@ -87,7 +87,7 @@ export function StatCard({
   iconTone?: 'violet' | 'amber' | 'blue' | 'emerald';
   onClick?: () => void;
 }) {
-  const baseClass = `text-left px-4 py-3.5 rounded-[10px] border transition-colors duration-150 ${
+  const baseClass = `text-left px-4 py-3.5 rounded-[12px] border transition-colors duration-150 ${
     active
       ? 'border-[#55449A] dark:border-[#B3A3EC] bg-[#FCFBF8] dark:bg-[#1C1821]'
       : 'border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821]'
@@ -199,7 +199,7 @@ export function EmptyState({
   return (
     <div className="py-12 px-6 text-center flex flex-col items-center justify-center space-y-2.5">
       {Icon && (
-        <div className="w-9 h-9 rounded-[8px] bg-[#F0EDE5] dark:bg-[#1C1821] border border-[#E5E0D6] dark:border-[#2D2736] flex items-center justify-center text-[#77716B] dark:text-[#A69FA0]">
+        <div className="w-9 h-9 rounded-full bg-[#F0EDE5] dark:bg-[#1C1821] border border-[#E5E0D6] dark:border-[#2D2736] flex items-center justify-center text-[#77716B] dark:text-[#A69FA0]">
           <Icon className="w-4 h-4" strokeWidth={1.65} aria-hidden="true" />
         </div>
       )}

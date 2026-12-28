@@ -177,7 +177,7 @@ export function SignaturePad({ value, onChange, disabled, defaultSignerName = ''
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div role="tablist" aria-label="Modo de assinatura eletrônica" className="inline-flex p-1 rounded-[10px] bg-[#F0EDE5] dark:bg-[#18141D] border border-[#E5E0D6] dark:border-[#2D2736]">
+        <div role="tablist" aria-label="Modo de assinatura eletrônica" className="inline-flex p-1 rounded-[12px] bg-[#F0EDE5] dark:bg-[#18141D] border border-[#E5E0D6] dark:border-[#2D2736]">
           <button
             type="button"
             role="tab"
@@ -212,7 +212,7 @@ export function SignaturePad({ value, onChange, disabled, defaultSignerName = ''
           type="button"
           onClick={handleClear}
           disabled={disabled || !hasStroke}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] text-xs font-medium text-[#77716B] dark:text-[#A69FA0] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] disabled:opacity-40 cursor-pointer transition-colors"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[12px] text-xs font-medium text-[#77716B] dark:text-[#A69FA0] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] disabled:opacity-40 cursor-pointer transition-colors"
         >
           <Eraser className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
           Limpar assinatura

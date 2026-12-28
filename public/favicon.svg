@@ -1,42 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="#51449B" />
-  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="13.25" stroke="#8F82E2" stroke-opacity="0.35" stroke-width="1.5" />
-  <!-- Upper continuous cycle arc -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#FCFBF8" />
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="13.25" stroke="#D5CDEA" stroke-width="1.5" />
+  <!-- Main circular wrap-around arrow (360) -->
   <path
-    d="M12.5 29.5C13.8 19.6 22.1 12 32 12C39.2 12 45.5 15.8 49 21.6"
-    stroke="#DCD6FA"
-    stroke-width="3.2"
+    d="M44.5 45.8C40.9 49.4 36 51.5 30.5 51.5C19.2 51.5 10.5 42.7 10.5 31.8C10.5 21 19.2 12.2 30.5 12.2C33.4 12.2 36.1 12.8 38.6 13.8"
+    stroke="#55449A"
+    stroke-width="4.4"
     stroke-linecap="round"
   />
   <path
-    d="M44.2 21.1L49.4 22.1L50.1 16.8"
-    stroke="#DCD6FA"
-    stroke-width="3.0"
-    stroke-linecap="round"
-    stroke-linejoin="round"
+    d="M34.6 8.2L42.8 14.3L33.8 18.8"
+    fill="#55449A"
   />
-  <!-- Lower continuous cycle arc -->
+  <!-- Rising right upward arrow -->
   <path
-    d="M51.5 34.5C50.2 44.4 41.9 52 32 52C24.8 52 18.5 48.2 15 42.4"
-    stroke="#FFFFFF"
-    stroke-width="3.2"
+    d="M27.8 48.6C36.6 48.2 44.2 41.2 45.6 31.6L45.9 27.6"
+    stroke="#7C6BD6"
+    stroke-width="4.6"
     stroke-linecap="round"
   />
   <path
-    d="M19.8 42.9L14.6 41.9L13.9 47.2"
-    stroke="#FFFFFF"
-    stroke-width="3.0"
-    stroke-linecap="round"
-    stroke-linejoin="round"
+    d="M39.5 29.2L46.4 18.8L52.6 29.7Z"
+    fill="#7C6BD6"
   />
-  <!-- Integrated 360 -->
+  <!-- Centered 360 -->
   <text
-    x="32"
-    y="37.2"
+    x="29.6"
+    y="36.2"
     text-anchor="middle"
-    fill="#FFFFFF"
-    font-family="Poppins, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-    font-size="16.5"
+    fill="#55449A"
+    font-family="Poppins, system-ui, sans-serif"
+    font-size="14.2"
     font-weight="700"
     letter-spacing="-0.6"
   >360</text>

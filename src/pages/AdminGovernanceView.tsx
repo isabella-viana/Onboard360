@@ -374,7 +374,7 @@ export function AdminGovernanceView({
             <button
               type="button"
               onClick={() => void loadAll()}
-              className="h-8 inline-flex items-center gap-1.5 px-3 rounded-[7px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#29252D] dark:text-[#EBE6DF] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
+              className="h-8 inline-flex items-center gap-1.5 px-3 rounded-[8px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#29252D] dark:text-[#EBE6DF] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5 text-[#77716B] dark:text-[#A69FA0]" strokeWidth={1.75} aria-hidden="true" />
               Atualizar
@@ -387,7 +387,7 @@ export function AdminGovernanceView({
                   setActiveTab('backups');
                   void handleCreateBackup();
                 }}
-                className="h-8 inline-flex items-center gap-1.5 px-3 rounded-[7px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover transition-colors cursor-pointer disabled:opacity-50"
+                className="h-8 inline-flex items-center gap-1.5 px-3 rounded-[8px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover transition-colors cursor-pointer disabled:opacity-50"
               >
                 <DatabaseBackup className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
                 Gerar backup
@@ -559,7 +559,7 @@ export function AdminGovernanceView({
                       type="button"
                       disabled={busyAction}
                       onClick={() => void handleCreateBackup()}
-                      className="h-8 px-3 rounded-[7px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer"
+                      className="h-8 px-3 rounded-[8px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer"
                     >
                       Gerar backup agora
                     </button>
@@ -607,7 +607,7 @@ export function AdminGovernanceView({
               <button
                 type="button"
                 onClick={() => setSelectedRequest(null)}
-                className="h-8 px-3 rounded-[7px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#77716B] dark:text-[#A69FA0] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] cursor-pointer"
+                className="h-8 px-3 rounded-[8px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#77716B] dark:text-[#A69FA0] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] cursor-pointer"
               >
                 Fechar
               </button>
@@ -616,7 +616,7 @@ export function AdminGovernanceView({
                   type="button"
                   disabled={busyAction}
                   onClick={() => void handleUpdatePrivacyRequest(selectedRequest.id, 'em_analise')}
-                  className="h-8 px-3 rounded-[7px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#29252D] dark:text-[#EBE6DF] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] cursor-pointer"
+                  className="h-8 px-3 rounded-[8px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#29252D] dark:text-[#EBE6DF] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] cursor-pointer"
                 >
                   Marcar em análise
                 </button>
@@ -624,7 +624,7 @@ export function AdminGovernanceView({
                   type="button"
                   disabled={busyAction}
                   onClick={() => void handleUpdatePrivacyRequest(selectedRequest.id, 'concluida')}
-                  className="h-8 px-3 rounded-[7px] text-xs font-medium bg-emerald-700 hover:bg-emerald-800 text-white cursor-pointer"
+                  className="h-8 px-3 rounded-[8px] text-xs font-medium bg-emerald-700 hover:bg-emerald-800 text-white cursor-pointer"
                 >
                   Concluir atendimento
                 </button>

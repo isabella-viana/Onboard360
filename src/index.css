@@ -284,31 +284,50 @@
 .ic-glow-breathe { animation: ic-glow-breathe 6s ease-in-out infinite; }
 .ic-beam-sweep { animation: ic-beam-sweep 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
 
-/* Flat Warm Minimalism surface & input primitives */
+.o360-spin-slow {
+  animation: ic-orbit-spin 12s linear infinite;
+  transform-box: view-box;
+}
+
+@keyframes o360-lift {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.4px);
+  }
+}
+
+.o360-arrow-lift {
+  animation: o360-lift 3.2s ease-in-out infinite;
+}
+
+/* Flat Warm Minimalism surface & input primitives — Standardized Radii */
+/* Cards: 12px | Inputs & Buttons: 8px | Modals: 16px | Badges: 999px | Tables: 0px */
 .ic-surface {
   background-color: var(--surface-elevated);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 12px;
   transition: border-color 140ms ease, background-color 140ms ease;
 }
 
 .ic-surface-elevated {
   background-color: var(--surface-elevated);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 12px;
   transition: border-color 140ms ease, background-color 140ms ease;
 }
 
 .ic-surface-subtle {
   background-color: var(--surface);
   border: 1px solid var(--line-subtle);
-  border-radius: 8px;
+  border-radius: 12px;
 }
 
 .ic-input {
   width: 100%;
-  min-height: 2.5rem;
-  padding: 0.5rem 0.75rem;
+  min-height: 2.375rem;
+  padding: 0.4375rem 0.75rem;
   border-radius: 8px;
   border: 1px solid var(--input-border);
   background-color: var(--input-bg);

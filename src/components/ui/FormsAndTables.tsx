@@ -247,7 +247,7 @@ export function DataTable<T>({
   return (
     <div>
       <div className="overflow-x-auto">
-        <table className="w-full text-left border-collapse text-xs">
+        <table className="w-full text-left border-collapse rounded-none text-xs">
           <thead>
             <tr className="border-b border-[#E5E0D6] dark:border-[#2D2736] bg-[#F0EDE5] dark:bg-[#18141D] text-[#77716B] dark:text-[#A69FA0]">
               {columns.map((col) => {
@@ -324,7 +324,7 @@ export function DataTable<T>({
               disabled={safePage <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               aria-label="Página anterior"
-              className="h-7 px-2.5 inline-flex items-center gap-1 rounded-[6px] border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#77716B] dark:text-[#A69FA0] hover:text-[#29252D] dark:hover:text-[#F3F0EA] hover:bg-[#ECE7DE] dark:hover:bg-[#231E2A] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer font-medium transition-colors"
+              className="h-7 px-2.5 inline-flex items-center gap-1 rounded-[8px] border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#77716B] dark:text-[#A69FA0] hover:text-[#29252D] dark:hover:text-[#F3F0EA] hover:bg-[#ECE7DE] dark:hover:bg-[#231E2A] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer font-medium transition-colors"
             >
               <ChevronLeft className="w-3.5 h-3.5" strokeWidth={1.75} />
               Anterior
@@ -337,7 +337,7 @@ export function DataTable<T>({
               disabled={safePage >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               aria-label="Próxima página"
-              className="h-7 px-2.5 inline-flex items-center gap-1 rounded-[6px] border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#77716B] dark:text-[#A69FA0] hover:text-[#29252D] dark:hover:text-[#F3F0EA] hover:bg-[#ECE7DE] dark:hover:bg-[#231E2A] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer font-medium transition-colors"
+              className="h-7 px-2.5 inline-flex items-center gap-1 rounded-[8px] border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#77716B] dark:text-[#A69FA0] hover:text-[#29252D] dark:hover:text-[#F3F0EA] hover:bg-[#ECE7DE] dark:hover:bg-[#231E2A] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer font-medium transition-colors"
             >
               Próxima
               <ChevronRight className="w-3.5 h-3.5" strokeWidth={1.75} />

@@ -186,7 +186,7 @@ export function LandingPage({ theme, onToggleTheme, onNavigate }: LandingPagePro
               <button
                 type="button"
                 onClick={() => onNavigate('/admin')}
-                className="inline-flex items-center justify-center h-[40px] px-4.5 rounded-[10px] text-[13px] font-extrabold text-white ic-gradient-bg ic-gradient-bg-hover whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center justify-center h-[40px] px-4.5 rounded-[12px] text-[13px] font-extrabold text-white ic-gradient-bg ic-gradient-bg-hover whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Painel Interno
               </button>
@@ -196,7 +196,7 @@ export function LandingPage({ theme, onToggleTheme, onNavigate }: LandingPagePro
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
               aria-expanded={mobileMenuOpen}
-              className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-[10px] border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#29252D] dark:text-[#F3F0EA] cursor-pointer"
+              className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-[12px] border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#29252D] dark:text-[#F3F0EA] cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-4.5 h-4.5" /> : <Menu className="w-4.5 h-4.5" />}
             </button>
@@ -229,7 +229,7 @@ export function LandingPage({ theme, onToggleTheme, onNavigate }: LandingPagePro
                   setMobileMenuOpen(false);
                   onNavigate('/admin');
                 }}
-                className="flex-1 h-10 rounded-[10px] text-xs font-extrabold text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer"
+                className="flex-1 h-10 rounded-[12px] text-xs font-extrabold text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer"
               >
                 Painel Interno
               </button>
@@ -306,7 +306,7 @@ export function LandingPage({ theme, onToggleTheme, onNavigate }: LandingPagePro
                   />
                   <button
                     type="submit"
-                    className="group inline-flex items-center justify-center gap-2 h-12 px-5 rounded-[10px] text-[13px] font-extrabold text-white ic-gradient-bg ic-gradient-bg-hover whitespace-nowrap shrink-0 cursor-pointer"
+                    className="group inline-flex items-center justify-center gap-2 h-12 px-5 rounded-[12px] text-[13px] font-extrabold text-white ic-gradient-bg ic-gradient-bg-hover whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     Acessar Portal
                     <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" strokeWidth={2} aria-hidden="true" />
@@ -561,7 +561,7 @@ export function LandingPage({ theme, onToggleTheme, onNavigate }: LandingPagePro
                 <ShieldCheck className="w-10 h-10 -rotate-6" strokeWidth={1.75} aria-hidden="true" />
               </div>
 
-              <div className="ic-float-surface ic-float-card absolute top-10 right-2 sm:right-6 flex items-center gap-2.5 px-3.5 py-2.5 rounded-[10px] border border-[#3E3363] bg-[#211C28] text-[#C7B9F4]">
+              <div className="ic-float-surface ic-float-card absolute top-10 right-2 sm:right-6 flex items-center gap-2.5 px-3.5 py-2.5 rounded-[12px] border border-[#3E3363] bg-[#211C28] text-[#C7B9F4]">
                 <Lock className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                 <div className="leading-tight">
                   <strong className="block text-[11px] text-[#F3F0EA]">Tokens não sequenciais</strong>
@@ -569,7 +569,7 @@ export function LandingPage({ theme, onToggleTheme, onNavigate }: LandingPagePro
                 </div>
               </div>
 
-              <div className="ic-float-surface ic-float-card-delayed absolute bottom-8 left-2 sm:left-4 flex items-center gap-2.5 px-3.5 py-2.5 rounded-[10px] border border-[#3E3363] bg-[#211C28] text-[#6BC9A3]">
+              <div className="ic-float-surface ic-float-card-delayed absolute bottom-8 left-2 sm:left-4 flex items-center gap-2.5 px-3.5 py-2.5 rounded-[12px] border border-[#3E3363] bg-[#211C28] text-[#6BC9A3]">
                 <History className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                 <div className="leading-tight">
                   <strong className="block text-[11px] text-[#F3F0EA]">Trilha encadeada SHA-256</strong>
@@ -602,7 +602,7 @@ export function LandingPage({ theme, onToggleTheme, onNavigate }: LandingPagePro
                       segurancaReveal.visible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-3'
                     }`}
                   >
-                    <span className="w-6 h-6 rounded-[7px] border border-[#4D497E] bg-[#242249] text-[#C7B9F4] inline-flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-6 h-6 rounded-[8px] border border-[#4D497E] bg-[#242249] text-[#C7B9F4] inline-flex items-center justify-center shrink-0 mt-0.5">
                       <Check className="w-3.5 h-3.5" strokeWidth={2.25} aria-hidden="true" />
                     </span>
                     <span>{item}</span>
@@ -736,7 +736,7 @@ export function LandingPage({ theme, onToggleTheme, onNavigate }: LandingPagePro
                           </small>
                         </div>
                         <span
-                          className={`w-6 h-6 rounded-[7px] inline-flex items-center justify-center shrink-0 transition-colors duration-200 ${
+                          className={`w-6 h-6 rounded-[8px] inline-flex items-center justify-center shrink-0 transition-colors duration-200 ${
                             isHighlighted
                               ? 'bg-[#55449A] text-white'
                               : 'border border-[#D5CDEA] dark:border-[#3E3363] bg-[#ECE8F6] dark:bg-[#28264C] text-[#55449A] dark:text-[#C7B9F4]'
@@ -772,14 +772,14 @@ export function LandingPage({ theme, onToggleTheme, onNavigate }: LandingPagePro
                 <button
                   type="button"
                   onClick={scrollToTokenAccess}
-                  className="h-12 px-5 rounded-[10px] bg-[#FCFBF8] text-[#111A2E] text-[13px] font-extrabold hover:bg-[#F7F5F0] transition-colors cursor-pointer"
+                  className="h-12 px-5 rounded-[12px] bg-[#FCFBF8] text-[#111A2E] text-[13px] font-extrabold hover:bg-[#F7F5F0] transition-colors cursor-pointer"
                 >
                   Informar código do portal
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('/admin')}
-                  className="h-12 px-5 rounded-[10px] border border-white/25 bg-white/10 text-white text-[13px] font-bold hover:bg-white/15 transition-colors cursor-pointer"
+                  className="h-12 px-5 rounded-[12px] border border-white/25 bg-white/10 text-white text-[13px] font-bold hover:bg-white/15 transition-colors cursor-pointer"
                 >
                   Acesso da equipe
                 </button>

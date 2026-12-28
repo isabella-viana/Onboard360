@@ -283,7 +283,7 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
             <button
               type="button"
               onClick={() => onNavigate('/')}
-              className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-[7px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#3D373D] dark:text-[#DDD7D4] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-[8px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#3D373D] dark:text-[#DDD7D4] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer whitespace-nowrap"
             >
               <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.65} aria-hidden="true" />
               Início
@@ -592,7 +592,7 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                 >
                   <div className="px-5 py-3.5 bg-[#55449A] text-white flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="w-7 h-7 rounded-[7px] bg-white/15 inline-flex items-center justify-center shrink-0">
+                      <span className="w-7 h-7 rounded-[8px] bg-white/15 inline-flex items-center justify-center shrink-0">
                         <Send className="w-3.5 h-3.5" strokeWidth={1.85} aria-hidden="true" />
                       </span>
                       <div className="min-w-0">
@@ -604,7 +604,7 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                         </p>
                       </div>
                     </div>
-                    <span className="hidden sm:inline-flex font-mono text-[10px] font-medium px-2 py-0.5 rounded-[5px] bg-white/15 text-[#F3F0EA] shrink-0">
+                    <span className="hidden sm:inline-flex font-mono text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-white/15 text-[#F3F0EA] shrink-0">
                       LGPD
                     </span>
                   </div>
@@ -842,7 +842,7 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
             >
               <div className="px-5 py-3.5 bg-[#55449A] text-white flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="w-7 h-7 rounded-[7px] bg-white/15 inline-flex items-center justify-center shrink-0">
+                  <span className="w-7 h-7 rounded-[8px] bg-white/15 inline-flex items-center justify-center shrink-0">
                     <FileCheck2 className="w-3.5 h-3.5" strokeWidth={1.85} aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
@@ -854,7 +854,7 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                     </p>
                   </div>
                 </div>
-                <span className="hidden sm:inline-flex font-mono text-[10px] font-medium px-2 py-0.5 rounded-[5px] bg-white/15 text-[#F3F0EA] shrink-0">
+                <span className="hidden sm:inline-flex font-mono text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-white/15 text-[#F3F0EA] shrink-0">
                   v{config?.termsOfUseVersion || '1.0'}
                 </span>
               </div>
@@ -968,7 +968,7 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                 <button
                   type="button"
                   onClick={openManager}
-                  className="h-8 px-3.5 rounded-[7px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer"
+                  className="h-8 px-3.5 rounded-[8px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer"
                 >
                   Gerenciar preferências
                 </button>
@@ -997,7 +997,7 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
               <div className="rounded-[12px] border border-[#C9BFE6] dark:border-[#3E3363] bg-[#FCFBF8] dark:bg-[#1C1821] overflow-hidden">
                 <div className="px-5 py-3.5 bg-[#18122B] dark:bg-[#120D21] text-[#F3F0EA] flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <span className="w-7 h-7 rounded-[7px] bg-[#55449A] text-white inline-flex items-center justify-center shrink-0">
+                    <span className="w-7 h-7 rounded-[8px] bg-[#55449A] text-white inline-flex items-center justify-center shrink-0">
                       <Database className="w-3.5 h-3.5" strokeWidth={1.85} aria-hidden="true" />
                     </span>
                     <div>
@@ -1009,13 +1009,13 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                       </p>
                     </div>
                   </div>
-                  <span className="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-[5px] bg-[#55449A]/35 border border-[#B5A6EE]/30 text-[#E6E0F8] tabular-nums">
+                  <span className="font-mono text-[11px] font-medium px-3 py-0.5 rounded-full bg-[#55449A]/35 border border-[#B5A6EE]/30 text-[#E6E0F8] tabular-nums">
                     3 chaves ativas
                   </span>
                 </div>
 
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left border-collapse text-xs">
+                  <table className="w-full text-left border-collapse rounded-none text-xs">
                     <thead>
                       <tr className="border-b border-[#E5E0D6] dark:border-[#2D2736] bg-[#F0EDE5] dark:bg-[#18141D] text-[#77716B] dark:text-[#A69FA0] text-[11px] uppercase tracking-[0.04em]">
                         <th className="py-3 px-4 font-semibold">Identificador</th>
@@ -1082,14 +1082,14 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                           </td>
                           <td className="py-3.5 px-4 whitespace-nowrap">
                             <span
-                              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] border text-[11px] font-medium ${categoryClass}`}
+                              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-medium ${categoryClass}`}
                             >
                               <span className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true" />
                               {category}
                             </span>
                           </td>
                           <td className="py-3.5 px-4 whitespace-nowrap">
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] border border-[#E5E0D6] dark:border-[#2D2736] bg-[#F0EDE5] dark:bg-[#18141D] font-mono text-[11px] text-[#29252D] dark:text-[#E5E0DB]">
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[#E5E0D6] dark:border-[#2D2736] bg-[#F0EDE5] dark:bg-[#18141D] font-mono text-[11px] text-[#29252D] dark:text-[#E5E0DB]">
                               <HardDrive className="w-3 h-3 text-[#55449A] dark:text-[#B3A3EC]" strokeWidth={1.75} aria-hidden="true" />
                               {mechanism}
                             </span>

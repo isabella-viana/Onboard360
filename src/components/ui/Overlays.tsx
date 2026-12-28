@@ -40,7 +40,7 @@ export function Modal({
     >
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
       <div
-        className={`relative z-10 w-full ${widthClass} max-h-[90vh] bg-[#FCFBF8] dark:bg-[#1C1821] border border-[#E5E0D6] dark:border-[#2D2736] rounded-[10px] shadow-[var(--shadow-lg)] flex flex-col overflow-hidden`}
+        className={`relative z-10 w-full ${widthClass} max-h-[90vh] bg-[#FCFBF8] dark:bg-[#1C1821] border border-[#E5E0D6] dark:border-[#2D2736] rounded-[16px] shadow-[var(--shadow-lg)] flex flex-col overflow-hidden`}
       >
         <div className="px-5 py-3.5 border-b border-[#E5E0D6] dark:border-[#2D2736] flex items-start justify-between gap-4 shrink-0">
           <div className="min-w-0">
@@ -191,7 +191,7 @@ export function ConfirmationDialog({
             type="button"
             disabled={busy}
             onClick={onCancel}
-            className="h-8 px-3.5 rounded-[7px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#29252D] dark:text-[#E5E0DB] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
+            className="h-8 px-3.5 rounded-[8px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#29252D] dark:text-[#E5E0DB] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
           >
             {cancelLabel}
           </button>
@@ -199,7 +199,7 @@ export function ConfirmationDialog({
             type="button"
             disabled={busy}
             onClick={onConfirm}
-            className={`h-8 px-3.5 rounded-[7px] text-xs font-medium transition-colors cursor-pointer disabled:opacity-50 ${btnClass}`}
+            className={`h-8 px-3.5 rounded-[8px] text-xs font-medium transition-colors cursor-pointer disabled:opacity-50 ${btnClass}`}
           >
             {busy ? 'Processando...' : confirmLabel}
           </button>
@@ -270,7 +270,7 @@ export function Dropdown({
         <div
           className={`absolute ${
             align === 'left' ? 'left-0' : 'right-0'
-          } mt-1.5 ${widthClass} bg-[#FCFBF8] dark:bg-[#1C1821] border border-[#E5E0D6] dark:border-[#2D2736] rounded-[8px] shadow-[var(--shadow-sm)] p-2.5 z-30`}
+          } mt-1.5 ${widthClass} bg-[#FCFBF8] dark:bg-[#1C1821] border border-[#E5E0D6] dark:border-[#2D2736] rounded-[12px] shadow-[var(--shadow-sm)] p-2.5 z-30`}
         >
           {children}
         </div>
