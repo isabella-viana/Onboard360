@@ -1,0 +1,32 @@
+# Dependências
+node_modules/
+
+# Builds e artefatos
+build/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Dados locais, banco SQLite, uploads e backups
+data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+*.bak
+
+# Variáveis de ambiente e segredos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.cert
+
+# Logs e sistema
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

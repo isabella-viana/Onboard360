@@ -1,0 +1,6 @@
+{
+  "name": "Onboard360",
+  "description": "Onboard360 — Gestão completa do onboarding. Plataforma independente para entrada estruturada, validação técnica, aceite eletrônico e governança de clientes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

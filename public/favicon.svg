@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#51449B" />
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="13.25" stroke="#8F82E2" stroke-opacity="0.35" stroke-width="1.5" />
+  <!-- Upper continuous cycle arc -->
+  <path
+    d="M12.5 29.5C13.8 19.6 22.1 12 32 12C39.2 12 45.5 15.8 49 21.6"
+    stroke="#DCD6FA"
+    stroke-width="3.2"
+    stroke-linecap="round"
+  />
+  <path
+    d="M44.2 21.1L49.4 22.1L50.1 16.8"
+    stroke="#DCD6FA"
+    stroke-width="3.0"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Lower continuous cycle arc -->
+  <path
+    d="M51.5 34.5C50.2 44.4 41.9 52 32 52C24.8 52 18.5 48.2 15 42.4"
+    stroke="#FFFFFF"
+    stroke-width="3.2"
+    stroke-linecap="round"
+  />
+  <path
+    d="M19.8 42.9L14.6 41.9L13.9 47.2"
+    stroke="#FFFFFF"
+    stroke-width="3.0"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Integrated 360 -->
+  <text
+    x="32"
+    y="37.2"
+    text-anchor="middle"
+    fill="#FFFFFF"
+    font-family="Poppins, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    font-size="16.5"
+    font-weight="700"
+    letter-spacing="-0.6"
+  >360</text>
+</svg>
