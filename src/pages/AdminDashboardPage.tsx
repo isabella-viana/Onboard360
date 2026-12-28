@@ -1,12 +1,14 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Activity,
+  ArrowLeft,
   Bell,
   Check,
   CheckCircle2,
   Clock,
   Copy,
   Eye,
+  EyeOff,
   FileText,
   History,
   KeyRound,
@@ -20,7 +22,7 @@ import {
   Trash2,
   Users,
 } from 'lucide-react';
-import { BrandLogo, ThemeToggle, type ThemeMode } from '../components/BrandLogo';
+import { BrandLogo, Onboard360Mark, ThemeToggle, type ThemeMode } from '../components/BrandLogo';
 import { DashboardCharts } from '../components/DashboardCharts';
 import { StatusIndicator } from '../components/StatusIndicator';
 import {
@@ -115,6 +117,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
   const [loginName, setLoginName] = useState('');
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loginPasscode, setLoginPasscode] = useState('');
   const [mfaChallengeToken, setMfaChallengeToken] = useState('');
   const [mfaSetupToken, setMfaSetupToken] = useState('');
@@ -667,252 +670,386 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
     return items;
   }, [items, statusFilter]);
 
-  // UNAUTHENTICATED SCREEN (BOOTSTRAP, LOGIN, MFA)
+  // UNAUTHENTICATED SCREEN (BOOTSTRAP, LOGIN, MFA) — FULL-SCREEN 35% / 65% SPLIT
   if (!authToken || !currentUser) {
+    const authHeading =
+      authStep === 'mfa_verify'
+        ? 'Verificação em duas etapas'
+        : authStep === 'mfa_enroll'
+          ? 'Configuração obrigatória de MFA'
+          : authStep === 'mfa_recovery'
+            ? 'Códigos de recuperação MFA'
+            : authStatus.needsBootstrap
+              ? 'Configurar primeiro Superadministrador'
+              : 'Acessar painel interno';
+
+    const authSubtitle =
+      authStep === 'mfa_verify'
+        ? 'Informe o código de 6 dígitos do seu aplicativo autenticador ou um código de recuperação.'
+        : authStep === 'mfa_enroll'
+          ? 'A política administrativa exige autenticação em duas etapas. Leia o QR Code e confirme o código.'
+          : authStep === 'mfa_recovery'
+            ? 'Guarde estes códigos de uso único em local seguro para recuperar o acesso se necessário.'
+            : authStatus.needsBootstrap
+              ? 'Defina a conta inicial de Superadministrador do Onboard360 para gerenciar usuários, acessos e onboardings.'
+              : 'Área restrita à equipe interna com controle de acesso por perfil e permissões.';
+
     return (
-      <div className="min-h-screen flex flex-col bg-[#FAFAFC] dark:bg-[#0D1017] text-[#111318] dark:text-[#F2F3F7]">
+      <div className="min-h-screen w-full grid grid-cols-1 md:grid-cols-[45%_55%] lg:grid-cols-[35%_65%] bg-[#F7F5F0] dark:bg-[#141118] text-[#29252D] dark:text-[#F3F0EA]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-1.5 focus:rounded-[6px] focus:bg-[#51449B] focus:text-white focus:text-xs focus:font-medium"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-1.5 focus:rounded-[6px] focus:bg-[#55449A] focus:text-white focus:text-xs focus:font-medium"
         >
           Pular para o conteúdo principal
         </a>
 
-        <header className="border-b border-[#E6E6EC] dark:border-[#232836] bg-white dark:bg-[#131722] px-6 h-14 flex items-center justify-between">
-          <BrandLogo size="md" title="Ir para o início do Onboard360" onClick={() => onNavigate('/')} />
-          <div className="flex items-center gap-2.5">
-            <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+        {/* Left Panel (35% desktop) — Warm Cream + Form */}
+        <section className="flex flex-col min-h-screen px-6 sm:px-10 xl:px-12 py-6 sm:py-8 bg-[#F7F5F0] dark:bg-[#141118] md:border-r md:border-[#E5E0D6] dark:md:border-[#2D2736]">
+          <div className="flex items-center justify-between gap-3">
             <button
               type="button"
               onClick={() => onNavigate('/')}
-              className="h-8 px-3 rounded-[7px] text-xs font-medium border border-[#E6E6EC] dark:border-[#232836] bg-white dark:bg-[#131722] text-[#5F6575] dark:text-[#9BA2B4] hover:bg-[#F6F6F9] dark:hover:bg-[#181C28] hover:text-[#111318] dark:hover:text-[#F2F3F7] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#77716B] dark:text-[#A69FA0] hover:text-[#29252D] dark:hover:text-[#F3F0EA] transition-colors cursor-pointer"
             >
+              <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
               Portal Inicial
             </button>
+            <ThemeToggle theme={theme} onToggle={onToggleTheme} />
           </div>
-        </header>
 
-        <main id="main-content" tabIndex={-1} className="flex-1 flex items-center justify-center p-6 focus:outline-none">
-          <div className="max-w-[400px] w-full p-6 sm:p-7 rounded-[10px] border border-[#E6E6EC] dark:border-[#232836] bg-white dark:bg-[#131722] space-y-5">
-            <div className="space-y-1.5">
-              <Shield className="w-4 h-4 text-[#51449B] dark:text-[#A99DEB] mb-2" strokeWidth={1.75} aria-hidden="true" />
-              <h1 className="font-display text-lg font-semibold tracking-tight text-[#111318] dark:text-[#F2F3F7]">
-                {authStep === 'mfa_verify'
-                  ? 'Verificação em duas etapas (MFA)'
-                  : authStep === 'mfa_enroll'
-                    ? 'Configuração obrigatória de MFA'
-                    : authStep === 'mfa_recovery'
-                      ? 'Códigos de recuperação MFA'
-                      : authStatus.needsBootstrap
-                        ? 'Configurar primeiro Superadministrador'
-                        : 'Onboard360 · Painel Interno'}
-              </h1>
-              <p className="text-xs text-[#5F6575] dark:text-[#9BA2B4] leading-relaxed">
-                {authStep === 'mfa_verify'
-                  ? 'Informe o código de 6 dígitos do seu aplicativo autenticador ou um código de recuperação.'
-                  : authStep === 'mfa_enroll'
-                    ? 'A política administrativa exige autenticação em duas etapas. Leia o QR Code com seu aplicativo autenticador (TOTP) e confirme o código.'
-                    : authStep === 'mfa_recovery'
-                      ? 'Anote estes códigos de uso único em local seguro para recuperar o acesso caso perca seu autenticador.'
-                      : authStatus.needsBootstrap
-                        ? 'Defina a conta inicial de Superadministrador do Onboard360 para gerenciar usuários, acessos e onboardings.'
-                        : 'Área restrita à equipe interna com controle de acesso por perfil e permissões.'}
-              </p>
-            </div>
+          <main
+            id="main-content"
+            tabIndex={-1}
+            className="flex-1 flex flex-col justify-center py-8 focus:outline-none"
+          >
+            <div className="w-full max-w-[360px] mx-auto space-y-6">
+              <div className="space-y-5">
+                <div className="flex justify-center md:justify-start">
+                  <BrandLogo size="lg" title="Ir para o início do Onboard360" onClick={() => onNavigate('/')} />
+                </div>
 
-            {authStatus.loading ? (
-              <p className="text-xs text-[#667085] dark:text-[#A9B3C7]">Verificando estado de autenticação...</p>
-            ) : authStep === 'mfa_verify' ? (
-              <form onSubmit={handleMfaVerify} className="space-y-4">
-                <FormField label="Código TOTP (6 dígitos) ou código de recuperação" required htmlFor="login-mfa-code">
-                  <input
-                    id="login-mfa-code"
-                    type="text"
-                    required
-                    autoFocus
-                    value={mfaCode}
-                    onChange={(e) => setMfaCode(e.target.value)}
-                    placeholder="000000"
-                    className="ic-input font-mono"
-                  />
-                </FormField>
-                {authError && <Alert tone="danger">{authError}</Alert>}
-                <div className="flex gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setAuthStep('credentials');
-                      setAuthError('');
-                    }}
-                    className="h-9 px-3.5 rounded-[7px] text-xs font-medium border border-[#E6E6EC] dark:border-[#232836] bg-white dark:bg-[#131722] text-[#5F6575] dark:text-[#9BA2B4] hover:bg-[#F6F6F9] dark:hover:bg-[#181C28] transition-colors cursor-pointer"
-                  >
-                    Voltar
-                  </button>
+                <div className="space-y-2 text-center md:text-left">
+                  <h1 className="font-display text-[24px] sm:text-[26px] font-semibold tracking-[-0.03em] leading-[1.18] text-[#29252D] dark:text-[#F3F0EA]">
+                    {authHeading}
+                  </h1>
+                  <p className="text-[13px] text-[#77716B] dark:text-[#A69FA0] leading-relaxed">
+                    {authSubtitle}
+                  </p>
+                </div>
+              </div>
+
+              {authStatus.loading ? (
+                <div className="py-6 space-y-3" aria-busy="true">
+                  <div className="h-10 rounded-[8px] bg-[#ECE7DE] dark:bg-[#211C28] animate-pulse" />
+                  <div className="h-10 rounded-[8px] bg-[#ECE7DE] dark:bg-[#211C28] animate-pulse" />
+                  <p className="text-xs text-[#77716B] dark:text-[#A69FA0]">Verificando estado de autenticação...</p>
+                </div>
+              ) : authStep === 'mfa_verify' ? (
+                <form onSubmit={handleMfaVerify} className="space-y-4">
+                  <FormField label="Código TOTP (6 dígitos) ou código de recuperação" required htmlFor="login-mfa-code">
+                    <input
+                      id="login-mfa-code"
+                      type="text"
+                      required
+                      autoFocus
+                      value={mfaCode}
+                      onChange={(e) => setMfaCode(e.target.value)}
+                      placeholder="000000"
+                      className="ic-input font-mono tracking-[0.14em]"
+                    />
+                  </FormField>
+                  {authError && <Alert tone="danger">{authError}</Alert>}
+                  <div className="flex gap-2.5 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAuthStep('credentials');
+                        setAuthError('');
+                        setShowPassword(false);
+                      }}
+                      className="h-10 px-4 rounded-[8px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#29252D] dark:text-[#E5E0DB] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
+                    >
+                      Voltar
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={authSubmitting}
+                      className="flex-1 h-10 rounded-[8px] text-[13px] font-medium text-white bg-[#55449A] hover:bg-[#40336F] disabled:opacity-55 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                    >
+                      {authSubmitting ? 'Validando...' : 'Confirmar acesso'}
+                    </button>
+                  </div>
+                </form>
+              ) : authStep === 'mfa_enroll' ? (
+                <form onSubmit={handleMfaEnrollConfirm} className="space-y-4">
+                  {mfaQrUrl && (
+                    <div className="p-4 rounded-[10px] bg-[#FCFBF8] border border-[#E5E0D6] flex flex-col items-center gap-2.5">
+                      <img src={mfaQrUrl} alt="QR Code para aplicativo autenticador TOTP" className="w-40 h-40" />
+                      <p className="text-[11px] text-[#77716B] font-mono text-center break-all">
+                        Chave manual: <strong className="text-[#29252D]">{mfaSecret}</strong>
+                      </p>
+                    </div>
+                  )}
+                  <FormField label="Código de 6 dígitos gerado pelo aplicativo" required htmlFor="enroll-mfa-code">
+                    <input
+                      id="enroll-mfa-code"
+                      type="text"
+                      required
+                      value={mfaCode}
+                      onChange={(e) => setMfaCode(e.target.value)}
+                      placeholder="000000"
+                      className="ic-input font-mono tracking-[0.14em]"
+                    />
+                  </FormField>
+                  {authError && <Alert tone="danger">{authError}</Alert>}
                   <button
                     type="submit"
                     disabled={authSubmitting}
-                    className="flex-1 h-9 rounded-[7px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer"
+                    className="w-full h-10 rounded-[8px] text-[13px] font-medium text-white bg-[#55449A] hover:bg-[#40336F] disabled:opacity-55 disabled:cursor-not-allowed transition-colors cursor-pointer"
                   >
-                    {authSubmitting ? 'Validando...' : 'Confirmar acesso'}
+                    {authSubmitting ? 'Validando...' : 'Ativar MFA e gerar códigos'}
+                  </button>
+                </form>
+              ) : authStep === 'mfa_recovery' ? (
+                <div className="space-y-4">
+                  <div className="p-3 rounded-[10px] bg-[#F0EDE5] dark:bg-[#1C1821] border border-[#E5E0D6] dark:border-[#2D2736] grid grid-cols-2 gap-2 font-mono text-xs">
+                    {recoveryCodes.map((rc) => (
+                      <div
+                        key={rc}
+                        className="py-2 px-2 rounded-[6px] bg-[#FCFBF8] dark:bg-[#141118] border border-[#E5E0D6] dark:border-[#2D2736] text-center font-medium text-[#29252D] dark:text-[#F3F0EA]"
+                      >
+                        {rc}
+                      </div>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (pendingToken && pendingUser) {
+                        applyAuthenticatedUser(pendingToken, pendingUser);
+                        setPendingToken('');
+                        setPendingUser(null);
+                        setRecoveryCodes([]);
+                      }
+                    }}
+                    className="w-full h-10 rounded-[8px] text-[13px] font-medium text-white bg-[#55449A] hover:bg-[#40336F] transition-colors cursor-pointer"
+                  >
+                    Armazenei os códigos, entrar no painel
                   </button>
                 </div>
-              </form>
-            ) : authStep === 'mfa_enroll' ? (
-              <form onSubmit={handleMfaEnrollConfirm} className="space-y-4">
-                {mfaQrUrl && (
-                  <div className="p-4 rounded-[8px] bg-white border border-[#E6E6EC] flex flex-col items-center gap-2">
-                    <img src={mfaQrUrl} alt="QR Code para aplicativo autenticador TOTP" className="w-40 h-40" />
-                    <p className="text-[11px] text-[#5F6575] font-mono text-center break-all">
-                      Chave manual: <strong className="text-[#111318]">{mfaSecret}</strong>
-                    </p>
-                  </div>
-                )}
-                <FormField label="Código de 6 dígitos gerado pelo aplicativo" required htmlFor="enroll-mfa-code">
-                  <input
-                    id="enroll-mfa-code"
-                    type="text"
-                    required
-                    value={mfaCode}
-                    onChange={(e) => setMfaCode(e.target.value)}
-                    placeholder="000000"
-                    className="ic-input font-mono"
-                  />
-                </FormField>
-                {authError && <Alert tone="danger">{authError}</Alert>}
-                <button
-                  type="submit"
-                  disabled={authSubmitting}
-                  className="w-full h-9 rounded-[7px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer"
-                >
-                  {authSubmitting ? 'Validando...' : 'Ativar MFA e gerar códigos'}
-                </button>
-              </form>
-            ) : authStep === 'mfa_recovery' ? (
-              <div className="space-y-4">
-                <div className="p-3 ic-surface-subtle grid grid-cols-2 gap-1.5 font-mono text-xs">
-                  {recoveryCodes.map((rc) => (
-                    <div key={rc} className="py-1.5 px-2 rounded-[6px] bg-white dark:bg-[#131722] border border-[#E6E6EC] dark:border-[#232836] text-center font-medium">
-                      {rc}
-                    </div>
-                  ))}
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (pendingToken && pendingUser) {
-                      applyAuthenticatedUser(pendingToken, pendingUser);
-                      setPendingToken('');
-                      setPendingUser(null);
-                      setRecoveryCodes([]);
-                    }
-                  }}
-                  className="w-full h-9 rounded-[7px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer"
-                >
-                  Armazenei os códigos, entrar no painel
-                </button>
-              </div>
-            ) : authStatus.needsBootstrap ? (
-              <form onSubmit={handleBootstrap} className="space-y-4">
-                <FormField label="Nome completo" required htmlFor="bootstrap-name">
-                  <input
-                    id="bootstrap-name"
-                    type="text"
-                    required
-                    value={loginName}
-                    onChange={(e) => setLoginName(e.target.value)}
-                    placeholder="Seu nome"
-                    className="ic-input"
-                  />
-                </FormField>
-                <FormField label="E-mail corporativo" required htmlFor="bootstrap-email">
-                  <input
-                    id="bootstrap-email"
-                    type="email"
-                    required
-                    value={loginEmail}
-                    onChange={(e) => setLoginEmail(e.target.value)}
-                    placeholder="nome@empresa.com.br"
-                    className="ic-input"
-                  />
-                </FormField>
-                <FormField
-                  label="Senha inicial"
-                  required
-                  htmlFor="bootstrap-password"
-                  hint="Mínimo 10 caracteres com letra maiúscula, minúscula e número."
-                >
-                  <input
-                    id="bootstrap-password"
-                    type="password"
-                    required
-                    minLength={10}
-                    value={loginPassword}
-                    onChange={(e) => setLoginPassword(e.target.value)}
-                    placeholder="••••••••••"
-                    className="ic-input"
-                  />
-                </FormField>
-                {authError && <Alert tone="danger">{authError}</Alert>}
-                <button
-                  type="submit"
-                  disabled={authSubmitting}
-                  className="w-full h-9 rounded-[7px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer"
-                >
-                  {authSubmitting ? 'Salvando...' : 'Criar Superadministrador'}
-                </button>
-              </form>
-            ) : (
-              <form onSubmit={handleLogin} className="space-y-4">
-                <FormField label="E-mail corporativo" required={!authStatus.envPasscodeConfigured} htmlFor="login-email">
-                  <input
-                    id="login-email"
-                    type="email"
-                    required={!authStatus.envPasscodeConfigured}
-                    value={loginEmail}
-                    onChange={(e) => setLoginEmail(e.target.value)}
-                    placeholder="equipe@empresa.com.br"
-                    className="ic-input"
-                  />
-                </FormField>
-                {authStatus.envPasscodeConfigured ? (
-                  <FormField label="Senha ou código de acesso" htmlFor="login-passcode">
+              ) : authStatus.needsBootstrap ? (
+                <form onSubmit={handleBootstrap} className="space-y-4">
+                  <FormField label="Nome completo" required htmlFor="bootstrap-name">
                     <input
-                      id="login-passcode"
-                      type="password"
-                      value={loginPasscode || loginPassword}
-                      onChange={(e) => {
-                        setLoginPasscode(e.target.value);
-                        setLoginPassword(e.target.value);
-                      }}
-                      placeholder="••••••••"
-                      className="ic-input"
-                    />
-                  </FormField>
-                ) : (
-                  <FormField label="Senha" required htmlFor="login-password">
-                    <input
-                      id="login-password"
-                      type="password"
+                      id="bootstrap-name"
+                      type="text"
                       required
-                      value={loginPassword}
-                      onChange={(e) => setLoginPassword(e.target.value)}
-                      placeholder="••••••••"
+                      value={loginName}
+                      onChange={(e) => setLoginName(e.target.value)}
+                      placeholder="Seu nome"
                       className="ic-input"
                     />
                   </FormField>
-                )}
-                {authError && <Alert tone="danger">{authError}</Alert>}
-                <button
-                  type="submit"
-                  disabled={authSubmitting}
-                  className="w-full h-9 rounded-[7px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer"
-                >
-                  {authSubmitting ? 'Autenticando...' : 'Entrar no painel'}
-                </button>
-              </form>
-            )}
+                  <FormField label="E-mail corporativo" required htmlFor="bootstrap-email">
+                    <input
+                      id="bootstrap-email"
+                      type="email"
+                      required
+                      value={loginEmail}
+                      onChange={(e) => setLoginEmail(e.target.value)}
+                      placeholder="nome@empresa.com.br"
+                      className="ic-input"
+                    />
+                  </FormField>
+                  <FormField
+                    label="Senha inicial"
+                    required
+                    htmlFor="bootstrap-password"
+                    hint="Mínimo 10 caracteres com letra maiúscula, minúscula e número."
+                  >
+                    <div className="relative">
+                      <input
+                        id="bootstrap-password"
+                        type={showPassword ? 'text' : 'password'}
+                        required
+                        minLength={10}
+                        value={loginPassword}
+                        onChange={(e) => setLoginPassword(e.target.value)}
+                        placeholder="••••••••••"
+                        className="ic-input pr-10"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword((prev) => !prev)}
+                        aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-[5px] text-[#77716B] dark:text-[#A69FA0] hover:text-[#55449A] dark:hover:text-[#B3A3EC] transition-colors cursor-pointer"
+                      >
+                        {showPassword ? (
+                          <EyeOff className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                        ) : (
+                          <Eye className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                        )}
+                      </button>
+                    </div>
+                  </FormField>
+                  {authError && <Alert tone="danger">{authError}</Alert>}
+                  <div className="pt-1">
+                    <button
+                      type="submit"
+                      disabled={authSubmitting}
+                      className="w-full h-10 rounded-[8px] text-[13px] font-medium text-white bg-[#55449A] hover:bg-[#40336F] disabled:opacity-55 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                    >
+                      {authSubmitting ? 'Salvando...' : 'Criar Superadministrador'}
+                    </button>
+                  </div>
+                </form>
+              ) : (
+                <form onSubmit={handleLogin} className="space-y-4">
+                  <FormField
+                    label="E-mail corporativo"
+                    required={!authStatus.envPasscodeConfigured}
+                    htmlFor="login-email"
+                  >
+                    <input
+                      id="login-email"
+                      type="email"
+                      required={!authStatus.envPasscodeConfigured}
+                      value={loginEmail}
+                      onChange={(e) => setLoginEmail(e.target.value)}
+                      placeholder="equipe@empresa.com.br"
+                      className="ic-input"
+                    />
+                  </FormField>
+                  {authStatus.envPasscodeConfigured ? (
+                    <FormField label="Senha ou código de acesso" htmlFor="login-passcode">
+                      <div className="relative">
+                        <input
+                          id="login-passcode"
+                          type={showPassword ? 'text' : 'password'}
+                          value={loginPasscode || loginPassword}
+                          onChange={(e) => {
+                            setLoginPasscode(e.target.value);
+                            setLoginPassword(e.target.value);
+                          }}
+                          placeholder="••••••••"
+                          className="ic-input pr-10"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowPassword((prev) => !prev)}
+                          aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
+                          className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-[5px] text-[#77716B] dark:text-[#A69FA0] hover:text-[#55449A] dark:hover:text-[#B3A3EC] transition-colors cursor-pointer"
+                        >
+                          {showPassword ? (
+                            <EyeOff className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                          ) : (
+                            <Eye className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                          )}
+                        </button>
+                      </div>
+                    </FormField>
+                  ) : (
+                    <FormField label="Senha" required htmlFor="login-password">
+                      <div className="relative">
+                        <input
+                          id="login-password"
+                          type={showPassword ? 'text' : 'password'}
+                          required
+                          value={loginPassword}
+                          onChange={(e) => setLoginPassword(e.target.value)}
+                          placeholder="••••••••"
+                          className="ic-input pr-10"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowPassword((prev) => !prev)}
+                          aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
+                          className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-[5px] text-[#77716B] dark:text-[#A69FA0] hover:text-[#55449A] dark:hover:text-[#B3A3EC] transition-colors cursor-pointer"
+                        >
+                          {showPassword ? (
+                            <EyeOff className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                          ) : (
+                            <Eye className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                          )}
+                        </button>
+                      </div>
+                    </FormField>
+                  )}
+                  {authError && <Alert tone="danger">{authError}</Alert>}
+                  <div className="pt-1">
+                    <button
+                      type="submit"
+                      disabled={authSubmitting}
+                      className="w-full h-10 rounded-[8px] text-[13px] font-medium text-white bg-[#55449A] hover:bg-[#40336F] disabled:opacity-55 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                    >
+                      {authSubmitting ? 'Autenticando...' : 'Entrar no painel'}
+                    </button>
+                  </div>
+                </form>
+              )}
+            </div>
+          </main>
+
+          <footer className="flex items-center justify-between gap-3 pt-4 text-[11px] text-[#96908A] dark:text-[#7B7479]">
+            <span>Onboard360</span>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => onNavigate('/privacidade')}
+                className="hover:text-[#29252D] dark:hover:text-[#F3F0EA] transition-colors cursor-pointer"
+              >
+                Privacidade
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('/termos')}
+                className="hover:text-[#29252D] dark:hover:text-[#F3F0EA] transition-colors cursor-pointer"
+              >
+                Termos
+              </button>
+            </div>
+          </footer>
+        </section>
+
+        {/* Right Panel (65% desktop) — Solid Flat Deep Purple Brand Canvas */}
+        <aside
+          aria-hidden="true"
+          className="hidden md:flex relative overflow-hidden bg-[#18122B] dark:bg-[#110C1F] flex-col items-center justify-center p-12 lg:p-16"
+        >
+          {/* Subtle flat geometric concentric hairline arcs (zero gradients, zero glows) */}
+          <svg
+            viewBox="0 0 900 900"
+            fill="none"
+            className="absolute inset-0 w-full h-full pointer-events-none"
+            preserveAspectRatio="xMidYMid slice"
+          >
+            <circle cx="450" cy="450" r="240" stroke="#B5A6EE" strokeOpacity="0.1" strokeWidth="1" />
+            <circle cx="450" cy="450" r="360" stroke="#B5A6EE" strokeOpacity="0.08" strokeWidth="1" />
+            <circle cx="450" cy="450" r="490" stroke="#B5A6EE" strokeOpacity="0.06" strokeWidth="1" />
+            <path d="M-80 680C120 470 360 390 980 540" stroke="#B5A6EE" strokeOpacity="0.09" strokeWidth="1" />
+            <path d="M120 -60C280 260 540 310 920 120" stroke="#B5A6EE" strokeOpacity="0.08" strokeWidth="1" />
+          </svg>
+
+          <div className="relative z-10 max-w-md w-full flex flex-col items-center md:items-start text-center md:text-left gap-10">
+            <div className="w-full flex justify-center">
+              <div className="text-[#B5A6EE]">
+                <Onboard360Mark className="w-44 h-44 lg:w-56 lg:h-56" />
+              </div>
+            </div>
+
+            <div className="space-y-4 w-full">
+              <h2 className="font-display text-[32px] lg:text-[42px] font-semibold tracking-[-0.03em] leading-[1.12] text-[#F3F0EA]">
+                Gestão completa
+                <br />
+                do <span className="text-[#B5A6EE]">onboarding</span>
+              </h2>
+              <div className="w-16 h-px bg-[#B5A6EE]/35 mx-auto md:mx-0" />
+              <p className="text-[14px] lg:text-[15px] text-[#C8C0DE] leading-relaxed max-w-sm mx-auto md:mx-0">
+                Mais controle, segurança e eficiência em um só lugar.
+              </p>
+            </div>
           </div>
-        </main>
+        </aside>
       </div>
     );
   }
@@ -1004,9 +1141,9 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
       sortValue: (r) => r.clientName,
       render: (r) => (
         <div className="min-w-[180px]">
-          <p className="font-medium text-[#111318] dark:text-[#F2F3F7]">{r.clientName}</p>
+          <p className="font-medium text-[#29252D] dark:text-[#F3F0EA]">{r.clientName}</p>
           {r.clientTradeName && (
-            <p className="text-[11px] text-[#5F6575] dark:text-[#9BA2B4]">{r.clientTradeName}</p>
+            <p className="text-[11px] text-[#77716B] dark:text-[#A69FA0]">{r.clientTradeName}</p>
           )}
         </div>
       ),
@@ -1016,7 +1153,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
       header: 'CNPJ',
       sortValue: (r) => r.cnpj || '',
       render: (r) => (
-        <span className="font-mono text-xs tabular-nums text-[#5F6575] dark:text-[#9BA2B4] whitespace-nowrap">
+        <span className="font-mono text-xs tabular-nums text-[#77716B] dark:text-[#A69FA0] whitespace-nowrap">
           {r.cnpj || 'Não informado'}
         </span>
       ),
@@ -1027,9 +1164,9 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
       sortValue: (r) => r.contactName || '',
       render: (r) => (
         <div>
-          <p className="text-[#111318] dark:text-[#E6E8EF]">{r.contactName || 'Não informado'}</p>
+          <p className="text-[#29252D] dark:text-[#EBE6DF]">{r.contactName || 'Não informado'}</p>
           {r.contactEmail && (
-            <p className="text-[11px] text-[#5F6575] dark:text-[#9BA2B4]">{r.contactEmail}</p>
+            <p className="text-[11px] text-[#77716B] dark:text-[#A69FA0]">{r.contactEmail}</p>
           )}
         </div>
       ),
@@ -1039,7 +1176,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
       header: 'Envio',
       sortValue: (r) => (r.submittedAt ? new Date(r.submittedAt).getTime() : 0),
       render: (r) => (
-        <span className="font-mono text-xs tabular-nums text-[#5F6575] dark:text-[#9BA2B4] whitespace-nowrap">
+        <span className="font-mono text-xs tabular-nums text-[#77716B] dark:text-[#A69FA0] whitespace-nowrap">
           {r.submittedAt ? new Date(r.submittedAt).toLocaleDateString('pt-BR') : 'Pendente'}
         </span>
       ),
@@ -1055,7 +1192,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
       header: 'Atualização',
       sortValue: (r) => new Date(r.updatedAt).getTime(),
       render: (r) => (
-        <span className="font-mono text-xs tabular-nums text-[#5F6575] dark:text-[#9BA2B4] whitespace-nowrap">
+        <span className="font-mono text-xs tabular-nums text-[#77716B] dark:text-[#A69FA0] whitespace-nowrap">
           {new Date(r.updatedAt).toLocaleDateString('pt-BR')}
         </span>
       ),
@@ -1066,14 +1203,14 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
       sortValue: (r) => r.assignedToName || '',
       render: (r) => {
         if (!r.assignedToName) {
-          return <span className="text-[#878D9E] dark:text-[#6E768A] whitespace-nowrap">Não atribuído</span>;
+          return <span className="text-[#96908A] dark:text-[#7B7479] whitespace-nowrap">Não atribuído</span>;
         }
         const toneSeed = r.assignedToName.charCodeAt(0) % 3;
         const avatarTone = toneSeed === 0 ? 'violet' : toneSeed === 1 ? 'lavender' : 'blue';
         return (
           <div className="inline-flex items-center gap-2 whitespace-nowrap">
             <InitialsAvatar name={r.assignedToName} tone={avatarTone} size="sm" />
-            <span className="text-[#111318] dark:text-[#E6E8EF]">{r.assignedToName}</span>
+            <span className="text-[#29252D] dark:text-[#EBE6DF]">{r.assignedToName}</span>
           </div>
         );
       },
@@ -1092,7 +1229,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                 void handleCopyRowLink(r.id, r.publicToken);
               }}
               aria-label={`Copiar link do cliente ${r.clientName}`}
-              className="h-7 w-7 inline-flex items-center justify-center rounded-[6px] border border-[#E6E6EC] dark:border-[#232836] bg-white dark:bg-[#131722] text-[#5F6575] dark:text-[#9BA2B4] hover:text-[#111318] dark:hover:text-[#F2F3F7] hover:bg-[#F6F6F9] dark:hover:bg-[#181C28] transition-colors cursor-pointer"
+              className="h-7 w-7 inline-flex items-center justify-center rounded-[6px] border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#77716B] dark:text-[#A69FA0] hover:text-[#29252D] dark:hover:text-[#F3F0EA] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
             >
               {copiedId === r.id ? (
                 <Check className="w-3.5 h-3.5 text-emerald-600" strokeWidth={1.75} aria-hidden="true" />
@@ -1104,9 +1241,9 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
           <button
             type="button"
             onClick={() => setSelectedOnboardingId(r.id)}
-            className="h-7 inline-flex items-center gap-1.5 px-2.5 rounded-[6px] text-xs font-medium border border-[#E6E6EC] dark:border-[#232836] text-[#111318] dark:text-[#E6E8EF] bg-white dark:bg-[#131722] hover:bg-[#F6F6F9] dark:hover:bg-[#181C28] hover:border-[#D4D4DC] dark:hover:border-[#2F3647] transition-colors cursor-pointer"
+            className="h-7 inline-flex items-center gap-1.5 px-2.5 rounded-[6px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] text-[#29252D] dark:text-[#EBE6DF] bg-[#FCFBF8] dark:bg-[#1C1821] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] hover:border-[#D6CFC2] dark:hover:border-[#3B3447] transition-colors cursor-pointer"
           >
-            <Eye className="w-3.5 h-3.5 text-[#5F6575] dark:text-[#9BA2B4]" strokeWidth={1.75} aria-hidden="true" />
+            <Eye className="w-3.5 h-3.5 text-[#77716B] dark:text-[#A69FA0]" strokeWidth={1.75} aria-hidden="true" />
             Detalhes
           </button>
         </div>
@@ -1125,10 +1262,10 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
   };
 
   return (
-    <div className="min-h-screen flex bg-[#FAFAFC] dark:bg-[#0D1017] text-[#111318] dark:text-[#F2F3F7] transition-colors">
+    <div className="min-h-screen flex bg-[#F7F5F0] dark:bg-[#141118] text-[#29252D] dark:text-[#F3F0EA] transition-colors">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 py-1.5 focus:rounded-[6px] focus:bg-[#51449B] focus:text-white focus:text-xs focus:font-medium"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 py-1.5 focus:rounded-[6px] focus:bg-[#55449A] focus:text-white focus:text-xs focus:font-medium"
       >
         Pular para o conteúdo principal
       </a>
@@ -1168,11 +1305,11 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                       type="button"
                       aria-label="Pendências de atenção imediata"
                       title="Pendências de atenção imediata"
-                      className="relative inline-flex items-center justify-center w-8 h-8 rounded-[7px] border border-[#E6E6EC] dark:border-[#232836] bg-white dark:bg-[#131722] text-[#5F6575] dark:text-[#9BA2B4] hover:text-[#111318] dark:hover:text-[#F2F3F7] hover:bg-[#F6F6F9] dark:hover:bg-[#181C28] transition-colors cursor-pointer"
+                      className="relative inline-flex items-center justify-center w-8 h-8 rounded-[7px] border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#77716B] dark:text-[#A69FA0] hover:text-[#29252D] dark:hover:text-[#F3F0EA] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
                     >
                       <Bell className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                       {totalAlertCount > 0 && (
-                        <span className="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-[5px] bg-[#51449B] text-white font-mono text-[10px] font-medium flex items-center justify-center">
+                        <span className="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-[5px] bg-[#55449A] text-white font-mono text-[10px] font-medium flex items-center justify-center">
                           {totalAlertCount}
                         </span>
                       )}
@@ -1180,14 +1317,14 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                   }
                 >
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between border-b border-[#EFEFF3] dark:border-[#1B202C] pb-2">
-                      <span className="text-xs font-medium text-[#111318] dark:text-[#F2F3F7]">Fila de atenção</span>
-                      <span className="text-[11px] font-medium text-[#5F6575] dark:text-[#9BA2B4] tabular-nums">
+                    <div className="flex items-center justify-between border-b border-[#ECE7DE] dark:border-[#241F2C] pb-2">
+                      <span className="text-xs font-medium text-[#29252D] dark:text-[#F3F0EA]">Fila de atenção</span>
+                      <span className="text-[11px] font-medium text-[#77716B] dark:text-[#A69FA0] tabular-nums">
                         {totalAlertCount} pendente(s)
                       </span>
                     </div>
                     {pendingAlerts.length === 0 ? (
-                      <p className="text-xs text-[#5F6575] dark:text-[#9BA2B4] py-2">
+                      <p className="text-xs text-[#77716B] dark:text-[#A69FA0] py-2">
                         Nenhum envio aguardando triagem ou complementação no momento.
                       </p>
                     ) : (
@@ -1201,10 +1338,10 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                               setStatusFilter(item.filter);
                               setNotificationsOpen(false);
                             }}
-                            className="w-full text-left px-2.5 py-2 rounded-[6px] hover:bg-[#F6F6F9] dark:hover:bg-[#181C28] flex items-center justify-between gap-2 text-xs transition-colors cursor-pointer"
+                            className="w-full text-left px-2.5 py-2 rounded-[6px] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] flex items-center justify-between gap-2 text-xs transition-colors cursor-pointer"
                           >
-                            <span className="text-[#5F6575] dark:text-[#9BA2B4]">{item.label}</span>
-                            <span className="font-mono font-semibold text-[#51449B] dark:text-[#A99DEB] tabular-nums">
+                            <span className="text-[#77716B] dark:text-[#A69FA0]">{item.label}</span>
+                            <span className="font-mono font-semibold text-[#55449A] dark:text-[#B3A3EC] tabular-nums">
                               {item.count}
                             </span>
                           </button>
@@ -1242,7 +1379,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                     <button
                       type="button"
                       onClick={() => setShowStageBreakdown((v) => !v)}
-                      className="h-8 px-3 rounded-[7px] text-xs font-medium border border-[#E6E6EC] dark:border-[#232836] bg-white dark:bg-[#131722] text-[#5F6575] dark:text-[#9BA2B4] hover:text-[#111318] dark:hover:text-[#F2F3F7] hover:bg-[#F6F6F9] dark:hover:bg-[#181C28] transition-colors cursor-pointer"
+                      className="h-8 px-3 rounded-[7px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#77716B] dark:text-[#A69FA0] hover:text-[#29252D] dark:hover:text-[#F3F0EA] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
                     >
                       {showStageBreakdown ? 'Ocultar distribuição' : 'Distribuição por etapa'}
                     </button>
@@ -1395,7 +1532,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                       <button
                         type="button"
                         onClick={resetOverviewFilters}
-                        className="h-8 px-3 rounded-[7px] text-xs font-medium border border-[#E6E6EC] dark:border-[#232836] hover:bg-[#F6F6F9] dark:hover:bg-[#181C28] cursor-pointer"
+                        className="h-8 px-3 rounded-[7px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] cursor-pointer"
                       >
                         Limpar filtros
                       </button>
@@ -1435,11 +1572,11 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                 <form onSubmit={handleCreateOnboarding} className="ic-surface overflow-hidden">
                   <div className="p-5 sm:p-6 space-y-6">
                     <div className="space-y-4">
-                      <div className="border-b border-[#EFEFF3] dark:border-[#1B202C] pb-2.5">
-                        <h2 className="font-display text-[13px] font-semibold text-[#111318] dark:text-[#F2F3F7]">
+                      <div className="border-b border-[#ECE7DE] dark:border-[#241F2C] pb-2.5">
+                        <h2 className="font-display text-[13px] font-semibold text-[#29252D] dark:text-[#F3F0EA]">
                           1. Dados da empresa contratante
                         </h2>
-                        <p className="text-xs text-[#5F6575] dark:text-[#9BA2B4] mt-0.5">
+                        <p className="text-xs text-[#77716B] dark:text-[#A69FA0] mt-0.5">
                           Informações iniciais exibidas no portal do cliente.
                         </p>
                       </div>
@@ -1490,11 +1627,11 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                     </div>
 
                     <div className="space-y-4">
-                      <div className="border-b border-[#EFEFF3] dark:border-[#1B202C] pb-2.5">
-                        <h2 className="font-display text-[13px] font-semibold text-[#111318] dark:text-[#F2F3F7]">
+                      <div className="border-b border-[#ECE7DE] dark:border-[#241F2C] pb-2.5">
+                        <h2 className="font-display text-[13px] font-semibold text-[#29252D] dark:text-[#F3F0EA]">
                           2. Contato principal e responsável interno
                         </h2>
-                        <p className="text-xs text-[#5F6575] dark:text-[#9BA2B4] mt-0.5">
+                        <p className="text-xs text-[#77716B] dark:text-[#A69FA0] mt-0.5">
                           Ponto focal do cliente e responsável interno pelo processo.
                         </p>
                       </div>
@@ -1538,12 +1675,12 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                     {newError && <Alert tone="danger">{newError}</Alert>}
                   </div>
 
-                  <div className="px-5 sm:px-6 py-3.5 border-t border-[#E6E6EC] dark:border-[#232836] bg-[#FAFAFC] dark:bg-[#10131C] flex flex-wrap items-center justify-end gap-2.5">
+                  <div className="px-5 sm:px-6 py-3.5 border-t border-[#E5E0D6] dark:border-[#2D2736] bg-[#F7F5F0] dark:bg-[#18141D] flex flex-wrap items-center justify-end gap-2.5">
                     {canViewOnboardings && (
                       <button
                         type="button"
                         onClick={() => setActiveNav('overview')}
-                        className="h-8 px-3 rounded-[7px] text-xs font-medium border border-[#E6E6EC] dark:border-[#232836] bg-white dark:bg-[#131722] text-[#5F6575] dark:text-[#9BA2B4] hover:text-[#111318] dark:hover:text-[#F2F3F7] hover:bg-[#F6F6F9] dark:hover:bg-[#181C28] cursor-pointer"
+                        className="h-8 px-3 rounded-[7px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#77716B] dark:text-[#A69FA0] hover:text-[#29252D] dark:hover:text-[#F3F0EA] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] cursor-pointer"
                       >
                         Voltar para listagem
                       </button>
@@ -1566,7 +1703,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                         readOnly
                         aria-label="Link exclusivo gerado"
                         value={`${window.location.origin}/portal/${createdResult.publicToken}`}
-                        className="flex-1 h-8 px-2.5 rounded-[7px] border border-emerald-300 dark:border-emerald-800 bg-white dark:bg-[#131722] font-mono text-xs text-[#111318] dark:text-[#F2F3F7]"
+                        className="flex-1 h-8 px-2.5 rounded-[7px] border border-emerald-300 dark:border-emerald-800 bg-[#FCFBF8] dark:bg-[#1C1821] font-mono text-xs text-[#29252D] dark:text-[#F3F0EA]"
                       />
                       <button
                         type="button"
@@ -1583,7 +1720,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                       <button
                         type="button"
                         onClick={() => onNavigate(`/portal/${createdResult.publicToken}`)}
-                        className="h-8 px-3 rounded-[7px] text-xs font-medium border border-emerald-300 dark:border-emerald-800 bg-white dark:bg-[#131722] hover:bg-emerald-50 dark:hover:bg-emerald-950/40 cursor-pointer shrink-0"
+                        className="h-8 px-3 rounded-[7px] text-xs font-medium border border-emerald-300 dark:border-emerald-800 bg-[#FCFBF8] dark:bg-[#1C1821] hover:bg-emerald-50 dark:hover:bg-emerald-950/40 cursor-pointer shrink-0"
                       >
                         Abrir portal
                       </button>
@@ -1625,15 +1762,15 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
               />
 
               {/* Flat Underline Tabs */}
-              <div className="flex flex-wrap items-center gap-5 border-b border-[#E6E6EC] dark:border-[#232836]">
+              <div className="flex flex-wrap items-center gap-5 border-b border-[#E5E0D6] dark:border-[#2D2736]">
                 {hasPermission(userPermissions, 'flows.configure') && (
                   <button
                     type="button"
                     onClick={() => setSettingsTab('terms')}
                     className={`pb-2.5 -mb-px text-xs font-medium border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
                       settingsTab === 'terms'
-                        ? 'border-[#51449B] dark:border-[#9C8EEB] text-[#111318] dark:text-[#F2F3F7]'
-                        : 'border-transparent text-[#5F6575] dark:text-[#9BA2B4] hover:text-[#111318] dark:hover:text-[#F2F3F7]'
+                        ? 'border-[#55449A] dark:border-[#B3A3EC] text-[#29252D] dark:text-[#F3F0EA]'
+                        : 'border-transparent text-[#77716B] dark:text-[#A69FA0] hover:text-[#29252D] dark:hover:text-[#F3F0EA]'
                     }`}
                   >
                     Termo de Ciência (Etapa 5)
@@ -1645,8 +1782,8 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                     onClick={() => setSettingsTab('legal')}
                     className={`pb-2.5 -mb-px text-xs font-medium border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
                       settingsTab === 'legal'
-                        ? 'border-[#51449B] dark:border-[#9C8EEB] text-[#111318] dark:text-[#F2F3F7]'
-                        : 'border-transparent text-[#5F6575] dark:text-[#9BA2B4] hover:text-[#111318] dark:hover:text-[#F2F3F7]'
+                        ? 'border-[#55449A] dark:border-[#B3A3EC] text-[#29252D] dark:text-[#F3F0EA]'
+                        : 'border-transparent text-[#77716B] dark:text-[#A69FA0] hover:text-[#29252D] dark:hover:text-[#F3F0EA]'
                     }`}
                   >
                     Controlador LGPD e Segurança
@@ -1657,13 +1794,13 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
               {settingsTab === 'terms' && hasPermission(userPermissions, 'flows.configure') && settings && (
                 <form onSubmit={handleSaveSettings} className="max-w-4xl ic-surface overflow-hidden">
                   <div className="p-5 sm:p-6 space-y-5">
-                    <div className="border-b border-[#EFEFF3] dark:border-[#1B202C] pb-3 flex items-center gap-2">
-                      <FileText className="w-4 h-4 text-[#5F6575] dark:text-[#9BA2B4]" strokeWidth={1.75} aria-hidden="true" />
+                    <div className="border-b border-[#ECE7DE] dark:border-[#241F2C] pb-3 flex items-center gap-2">
+                      <FileText className="w-4 h-4 text-[#77716B] dark:text-[#A69FA0]" strokeWidth={1.75} aria-hidden="true" />
                       <div>
-                        <h2 className="font-display text-[13px] font-semibold text-[#111318] dark:text-[#F2F3F7]">
+                        <h2 className="font-display text-[13px] font-semibold text-[#29252D] dark:text-[#F3F0EA]">
                           Texto institucional e prazo de retenção
                         </h2>
-                        <p className="text-xs text-[#5F6575] dark:text-[#9BA2B4]">
+                        <p className="text-xs text-[#77716B] dark:text-[#A69FA0]">
                           Versão exibida ao cliente antes da assinatura eletrônica.
                         </p>
                       </div>
@@ -1731,7 +1868,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                     {settingsSavedMsg && <Alert tone="success">{settingsSavedMsg}</Alert>}
                   </div>
 
-                  <div className="px-5 sm:px-6 py-3.5 border-t border-[#E6E6EC] dark:border-[#232836] bg-[#FAFAFC] dark:bg-[#10131C] flex justify-end">
+                  <div className="px-5 sm:px-6 py-3.5 border-t border-[#E5E0D6] dark:border-[#2D2736] bg-[#F7F5F0] dark:bg-[#18141D] flex justify-end">
                     <button
                       type="submit"
                       className="h-8 px-3.5 rounded-[7px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer"
@@ -1747,11 +1884,11 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                   <div className="p-5 sm:p-6 space-y-6">
                     {/* Subsection 1: Controller */}
                     <div className="space-y-4">
-                      <div className="border-b border-[#EFEFF3] dark:border-[#1B202C] pb-2.5">
-                        <h2 className="font-display text-[13px] font-semibold text-[#111318] dark:text-[#F2F3F7]">
+                      <div className="border-b border-[#ECE7DE] dark:border-[#241F2C] pb-2.5">
+                        <h2 className="font-display text-[13px] font-semibold text-[#29252D] dark:text-[#F3F0EA]">
                           1. Identificação jurídica do Controlador e Encarregado (DPO)
                         </h2>
-                        <p className="text-xs text-[#5F6575] dark:text-[#9BA2B4] mt-0.5">
+                        <p className="text-xs text-[#77716B] dark:text-[#A69FA0] mt-0.5">
                           Campos em branco aparecem publicamente como pendentes de configuração.
                         </p>
                       </div>
@@ -1851,7 +1988,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
 
                     {/* Subsection 2: Versions */}
                     <div className="space-y-4">
-                      <h3 className="font-display text-[13px] font-semibold text-[#111318] dark:text-[#F2F3F7] border-b border-[#EFEFF3] dark:border-[#1B202C] pb-2">
+                      <h3 className="font-display text-[13px] font-semibold text-[#29252D] dark:text-[#F3F0EA] border-b border-[#ECE7DE] dark:border-[#241F2C] pb-2">
                         2. Versionamento dos documentos públicos
                       </h3>
                       <div className="grid sm:grid-cols-3 gap-4">
@@ -1887,7 +2024,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
 
                     {/* Subsection 3: Suppliers / Subprocessors */}
                     <div className="space-y-4">
-                      <h3 className="font-display text-[13px] font-semibold text-[#111318] dark:text-[#F2F3F7] border-b border-[#EFEFF3] dark:border-[#1B202C] pb-2">
+                      <h3 className="font-display text-[13px] font-semibold text-[#29252D] dark:text-[#F3F0EA] border-b border-[#ECE7DE] dark:border-[#241F2C] pb-2">
                         3. Fornecedores e operadores de dados
                       </h3>
                       <div className="grid sm:grid-cols-12 gap-3 items-end">
@@ -1922,19 +2059,19 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                           />
                         </FormField>
                         <div className="sm:col-span-2 flex items-center justify-between gap-2 h-9">
-                          <label className="inline-flex items-center gap-1.5 text-xs cursor-pointer text-[#5F6575] dark:text-[#9BA2B4]">
+                          <label className="inline-flex items-center gap-1.5 text-xs cursor-pointer text-[#77716B] dark:text-[#A69FA0]">
                             <input
                               type="checkbox"
                               checked={newSupplierIntl}
                               onChange={(e) => setNewSupplierIntl(e.target.checked)}
-                              className="w-3.5 h-3.5 accent-[#51449B]"
+                              className="w-3.5 h-3.5 accent-[#55449A]"
                             />
                             Intl.
                           </label>
                           <button
                             type="button"
                             onClick={handleAddSupplier}
-                            className="h-9 px-3 rounded-[7px] text-xs font-medium bg-[#51449B] hover:bg-[#463A8C] text-white cursor-pointer whitespace-nowrap"
+                            className="h-9 px-3 rounded-[7px] text-xs font-medium bg-[#55449A] hover:bg-[#40336F] text-white cursor-pointer whitespace-nowrap"
                           >
                             Adicionar
                           </button>
@@ -1942,10 +2079,10 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                       </div>
 
                       {legalConfig.suppliers.length > 0 && (
-                        <div className="border border-[#E6E6EC] dark:border-[#232836] rounded-[8px] overflow-hidden">
+                        <div className="border border-[#E5E0D6] dark:border-[#2D2736] rounded-[8px] overflow-hidden">
                           <table className="w-full text-left border-collapse text-xs">
                             <thead>
-                              <tr className="border-b border-[#E6E6EC] dark:border-[#232836] bg-[#FAFAFC] dark:bg-[#10131C] text-[#5F6575] dark:text-[#9BA2B4]">
+                              <tr className="border-b border-[#E5E0D6] dark:border-[#2D2736] bg-[#F7F5F0] dark:bg-[#18141D] text-[#77716B] dark:text-[#A69FA0]">
                                 <th className="py-2 px-4 font-medium">Fornecedor</th>
                                 <th className="py-2 px-4 font-medium">Finalidade</th>
                                 <th className="py-2 px-4 font-medium">Localidade</th>
@@ -1953,12 +2090,12 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                                 <th className="py-2 px-4 font-medium text-right">Ação</th>
                               </tr>
                             </thead>
-                            <tbody className="divide-y divide-[#EFEFF3] dark:divide-[#1B202C]">
+                            <tbody className="divide-y divide-[#ECE7DE] dark:divide-[#241F2C]">
                               {legalConfig.suppliers.map((s, idx) => (
-                                <tr key={`${s.name}-${idx}`} className="hover:bg-[#FAFAFC] dark:hover:bg-[#181C28] transition-colors">
-                                  <td className="py-2.5 px-4 font-medium text-[#111318] dark:text-[#F2F3F7]">{s.name}</td>
-                                  <td className="py-2.5 px-4 text-[#5F6575] dark:text-[#9BA2B4]">{s.purpose}</td>
-                                  <td className="py-2.5 px-4 text-[#5F6575] dark:text-[#9BA2B4]">{s.location || 'Não informada'}</td>
+                                <tr key={`${s.name}-${idx}`} className="hover:bg-[#F7F5F0] dark:hover:bg-[#231E2A] transition-colors">
+                                  <td className="py-2.5 px-4 font-medium text-[#29252D] dark:text-[#F3F0EA]">{s.name}</td>
+                                  <td className="py-2.5 px-4 text-[#77716B] dark:text-[#A69FA0]">{s.purpose}</td>
+                                  <td className="py-2.5 px-4 text-[#77716B] dark:text-[#A69FA0]">{s.location || 'Não informada'}</td>
                                   <td className="py-2.5 px-4">
                                     <Badge tone={s.internationalTransfer ? 'warning' : 'neutral'}>
                                       {s.internationalTransfer ? 'Internacional' : 'Nacional'}
@@ -1985,22 +2122,22 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
 
                     {/* Subsection 4: Security Policy */}
                     <div className="space-y-4">
-                      <h3 className="font-display text-[13px] font-semibold text-[#111318] dark:text-[#F2F3F7] border-b border-[#EFEFF3] dark:border-[#1B202C] pb-2">
+                      <h3 className="font-display text-[13px] font-semibold text-[#29252D] dark:text-[#F3F0EA] border-b border-[#ECE7DE] dark:border-[#241F2C] pb-2">
                         4. Política de segurança de acesso
                       </h3>
                       <div className="grid sm:grid-cols-2 gap-4 items-start">
-                        <label className="flex items-start gap-3 p-3.5 rounded-[8px] border border-[#E6E6EC] dark:border-[#232836] bg-[#FAFAFC] dark:bg-[#10131C] hover:border-[#D4D4DC] dark:hover:border-[#2F3647] cursor-pointer text-xs text-[#111318] dark:text-[#E6E8EF] transition-colors">
+                        <label className="flex items-start gap-3 p-3.5 rounded-[8px] border border-[#E5E0D6] dark:border-[#2D2736] bg-[#F7F5F0] dark:bg-[#18141D] hover:border-[#D6CFC2] dark:hover:border-[#3B3447] cursor-pointer text-xs text-[#29252D] dark:text-[#EBE6DF] transition-colors">
                           <input
                             type="checkbox"
                             checked={securityPolicy.requireAdminMfa}
                             onChange={(e) =>
                               setSecurityPolicy({ ...securityPolicy, requireAdminMfa: e.target.checked })
                             }
-                            className="mt-0.5 w-3.5 h-3.5 accent-[#51449B] shrink-0"
+                            className="mt-0.5 w-3.5 h-3.5 accent-[#55449A] shrink-0"
                           />
                           <span>
                             <strong className="block font-medium">MFA obrigatório para perfis administrativos</strong>
-                            <span className="text-[11px] text-[#5F6575] dark:text-[#9BA2B4]">
+                            <span className="text-[11px] text-[#77716B] dark:text-[#A69FA0]">
                               Exige autenticador TOTP para Administrador e Superadministrador.
                             </span>
                           </span>
@@ -2028,7 +2165,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                     {legalSavedMsg && <Alert tone="success">{legalSavedMsg}</Alert>}
                   </div>
 
-                  <div className="px-5 sm:px-6 py-3.5 border-t border-[#E6E6EC] dark:border-[#232836] bg-[#FAFAFC] dark:bg-[#10131C] flex justify-end">
+                  <div className="px-5 sm:px-6 py-3.5 border-t border-[#E5E0D6] dark:border-[#2D2736] bg-[#F7F5F0] dark:bg-[#18141D] flex justify-end">
                     <button
                       type="submit"
                       className="h-8 px-3.5 rounded-[7px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer"
@@ -2077,7 +2214,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                   <Alert tone="warning" title="Códigos de recuperação de uso único (salve agora)">
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 font-mono mt-2">
                       {selfMfaRecovery.map((c) => (
-                        <div key={c} className="py-1.5 px-2 rounded-[6px] bg-white dark:bg-[#131722] border border-amber-200 dark:border-amber-800/70 text-center font-medium">
+                        <div key={c} className="py-1.5 px-2 rounded-[6px] bg-[#FCFBF8] dark:bg-[#1C1821] border border-amber-200 dark:border-amber-800/70 text-center font-medium">
                           {c}
                         </div>
                       ))}
@@ -2088,10 +2225,10 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                 {!currentUser.mfaEnabled ? (
                   selfMfaQr ? (
                     <form onSubmit={handleConfirmSelfMfa} className="grid md:grid-cols-2 gap-6 items-start">
-                      <div className="p-4 rounded-[8px] bg-white border border-[#E6E6EC] flex flex-col items-center gap-2.5">
+                      <div className="p-4 rounded-[8px] bg-[#FCFBF8] border border-[#E5E0D6] flex flex-col items-center gap-2.5">
                         <img src={selfMfaQr} alt="QR Code MFA TOTP" className="w-40 h-40" />
-                        <p className="text-[11px] font-mono text-[#5F6575] text-center break-all">
-                          Chave manual: <strong className="text-[#111318]">{selfMfaSecret}</strong>
+                        <p className="text-[11px] font-mono text-[#77716B] text-center break-all">
+                          Chave manual: <strong className="text-[#29252D]">{selfMfaSecret}</strong>
                         </p>
                       </div>
                       <div className="space-y-4">
@@ -2122,10 +2259,10 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                   ) : (
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div className="space-y-0.5">
-                        <h2 className="font-display text-[13px] font-semibold text-[#111318] dark:text-[#F2F3F7]">
+                        <h2 className="font-display text-[13px] font-semibold text-[#29252D] dark:text-[#F3F0EA]">
                           Aplicativo autenticador TOTP
                         </h2>
-                        <p className="text-xs font-normal text-[#5F6575] dark:text-[#9BA2B4]">
+                        <p className="text-xs font-normal text-[#77716B] dark:text-[#A69FA0]">
                           Gere um QR Code exclusivo e códigos de recuperação de contingência.
                         </p>
                       </div>

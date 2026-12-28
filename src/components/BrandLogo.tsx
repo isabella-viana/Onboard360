@@ -14,13 +14,13 @@ export function Onboard360Mark({ className = 'w-6 h-6' }: { className?: string }
     >
       <path
         d="M8.5 22C9.6 14.3 16.1 8.5 24 8.5C29.6 8.5 34.5 11.4 37.3 15.9"
-        stroke="#DDD7FA"
+        stroke="#D9D2F2"
         strokeWidth="2.8"
         strokeLinecap="round"
       />
       <path
         d="M33.4 15.4L37.6 16.3L38.2 12.1"
-        stroke="#DDD7FA"
+        stroke="#D9D2F2"
         strokeWidth="2.6"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -43,7 +43,7 @@ export function Onboard360Mark({ className = 'w-6 h-6' }: { className?: string }
         y="28"
         textAnchor="middle"
         fill="currentColor"
-        fontFamily="Poppins, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        fontFamily="Poppins, system-ui, sans-serif"
         fontSize="12.6"
         fontWeight="700"
         letterSpacing="-0.5"
@@ -71,10 +71,10 @@ export function BrandLogo({
 }) {
   const boxClass =
     size === 'sm'
-      ? 'h-8 w-8 rounded-[9px]'
+      ? 'h-8 w-8 rounded-[8px]'
       : size === 'lg'
-        ? 'h-11 w-11 rounded-[12px]'
-        : 'h-9 w-9 rounded-[10px]';
+        ? 'h-11 w-11 rounded-[10px]'
+        : 'h-9 w-9 rounded-[9px]';
   const markClass = size === 'sm' ? 'h-6 w-6' : size === 'lg' ? 'h-8 w-8' : 'h-7 w-7';
   const textClass = !showIcon
     ? size === 'sm'
@@ -92,7 +92,7 @@ export function BrandLogo({
     <span className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 select-none group">
       {showIcon && (
         <span
-          className={`${boxClass} inline-flex items-center justify-center bg-[#51449B] border border-[#8F82E2]/35 shadow-[0_4px_14px_rgba(81,68,155,0.2)] text-white transition-transform duration-150 group-hover:scale-[1.03] shrink-0`}
+          className={`${boxClass} inline-flex items-center justify-center bg-[#55449A] border border-[#40336F]/30 text-white transition-colors duration-150 group-hover:bg-[#40336F] shrink-0`}
           aria-hidden="true"
         >
           <Onboard360Mark className={markClass} />
@@ -103,12 +103,12 @@ export function BrandLogo({
           <span
             className={`font-display tracking-[-0.03em] transition-opacity duration-150 group-hover:opacity-90 ${textClass} ${
               !showIcon ? 'font-medium' : 'font-semibold'
-            } ${onDark ? 'text-[#F4F5FA]' : 'text-[#172033] dark:text-[#F4F5F9]'}`}
+            } ${onDark ? 'text-[#F3F0EA]' : 'text-[#29252D] dark:text-[#F3F0EA]'}`}
           >
             Onboard
             <span
               className={`font-semibold ${
-                onDark ? 'text-[#B2A6F4]' : 'text-[#51449B] dark:text-[#B2A6F4]'
+                onDark ? 'text-[#B5A6EE]' : 'text-[#55449A] dark:text-[#B3A3EC]'
               }`}
             >
               360
@@ -118,7 +118,7 @@ export function BrandLogo({
       ) : !showIcon ? (
         <span
           className={`font-display text-[15px] tracking-[-0.03em] leading-none font-semibold ${
-            onDark ? 'text-[#B2A6F4]' : 'text-[#51449B] dark:text-[#B2A6F4]'
+            onDark ? 'text-[#B5A6EE]' : 'text-[#55449A] dark:text-[#B3A3EC]'
           }`}
         >
           360
@@ -133,7 +133,7 @@ export function BrandLogo({
         type="button"
         onClick={onClick}
         title={title}
-        className="inline-flex items-center cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#51449B]"
+        className="inline-flex items-center cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#55449A]"
       >
         {content}
       </button>
@@ -165,7 +165,7 @@ export function ThemeToggle({
     <div
       role="group"
       aria-label="Selecionar tema da interface"
-      className="inline-flex items-center p-1 gap-0.5 rounded-[10px] border border-[#DFDAF2] dark:border-[#2C3156] bg-white dark:bg-[#141F35] shrink-0"
+      className="inline-flex items-center p-0.5 gap-0.5 rounded-[8px] border border-[#E5E0D6] dark:border-[#2D2736] bg-[#F0EDE5] dark:bg-[#1C1821] shrink-0"
     >
       {THEME_OPTIONS.map(({ id, label, title, Icon }) => {
         const active = theme === id;
@@ -177,13 +177,13 @@ export function ThemeToggle({
             aria-pressed={active}
             aria-label={title}
             title={title}
-            className={`inline-flex items-center gap-1.5 h-7.5 px-2.5 rounded-[7px] text-[11px] font-semibold transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#51449B] ${
+            className={`inline-flex items-center gap-1.5 h-7 px-2 rounded-[6px] text-[11px] font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#55449A] ${
               active
-                ? 'bg-[#51449B] text-white shadow-xs'
-                : 'text-[#667085] dark:text-[#A9B3C7] hover:text-[#172033] dark:hover:text-[#F4F5F9] hover:bg-[#F4F3F8] dark:hover:bg-[#192640]'
+                ? 'bg-[#55449A] text-white'
+                : 'text-[#77716B] dark:text-[#A69FA0] hover:text-[#29252D] dark:hover:text-[#F3F0EA] hover:bg-[#FCFBF8] dark:hover:bg-[#231E2A]'
             }`}
           >
-            <Icon className="w-3.5 h-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+            <Icon className="w-3.5 h-3.5 shrink-0" strokeWidth={1.85} aria-hidden="true" />
             <span className="hidden sm:inline">{label}</span>
           </button>
         );

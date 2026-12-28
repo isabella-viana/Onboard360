@@ -23,23 +23,23 @@ export function FormField({
     <div className={`space-y-1.5 ${className}`}>
       <label
         htmlFor={htmlFor}
-        className="block text-xs font-medium text-[#2A2F3A] dark:text-[#D5DAE6]"
+        className="block text-xs font-medium text-[#29252D] dark:text-[#E5E0DB]"
       >
         {label}
         {required && (
-          <span className="text-[#51449B] dark:text-[#A99DEB] ml-0.5" aria-hidden="true">
+          <span className="text-[#55449A] dark:text-[#B3A3EC] ml-0.5" aria-hidden="true">
             *
           </span>
         )}
       </label>
       {children}
       {error && (
-        <p role="alert" className="text-[11px] font-medium text-[#A62218] dark:text-[#EE948D]">
+        <p role="alert" className="text-[11px] font-medium text-[#9A2820] dark:text-[#EBA099]">
           {error}
         </p>
       )}
       {!error && hint && (
-        <p className="text-[11px] font-normal text-[#878D9E] dark:text-[#6E768A] leading-snug">{hint}</p>
+        <p className="text-[11px] font-normal text-[#77716B] dark:text-[#A69FA0] leading-snug">{hint}</p>
       )}
     </div>
   );
@@ -96,7 +96,7 @@ export function SearchInput({
   return (
     <div className={`relative ${className}`}>
       <Search
-        className="w-3.5 h-3.5 text-[#878D9E] dark:text-[#6E768A] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+        className="w-3.5 h-3.5 text-[#77716B] dark:text-[#A69FA0] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
         strokeWidth={1.75}
         aria-hidden="true"
       />
@@ -113,7 +113,7 @@ export function SearchInput({
           type="button"
           onClick={() => onChange('')}
           aria-label="Limpar pesquisa"
-          className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 rounded text-[#878D9E] hover:text-[#111318] dark:hover:text-[#F2F3F7] cursor-pointer"
+          className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 rounded text-[#77716B] hover:text-[#29252D] dark:hover:text-[#F3F0EA] cursor-pointer"
         >
           <X className="w-3.5 h-3.5" strokeWidth={1.75} />
         </button>
@@ -134,18 +134,18 @@ export function FilterBar({
   summaryText?: string;
 }) {
   return (
-    <div className="px-4 py-3 border-b border-[#E6E6EC] dark:border-[#232836] bg-white dark:bg-[#131722] space-y-2.5">
+    <div className="px-4 py-3 border-b border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] space-y-2.5">
       <div className="flex flex-col lg:flex-row lg:items-center gap-2.5">{children}</div>
       {(hasActiveFilters || summaryText) && (
         <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-          <span className="text-[#878D9E] dark:text-[#6E768A] tabular-nums">
+          <span className="text-[#77716B] dark:text-[#A69FA0] tabular-nums">
             {summaryText || ''}
           </span>
           {hasActiveFilters && onReset && (
             <button
               type="button"
               onClick={onReset}
-              className="text-[11px] font-medium text-[#51449B] dark:text-[#A99DEB] hover:underline cursor-pointer"
+              className="text-[11px] font-medium text-[#55449A] dark:text-[#B3A3EC] hover:underline cursor-pointer"
             >
               Limpar filtros
             </button>
@@ -249,7 +249,7 @@ export function DataTable<T>({
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse text-xs">
           <thead>
-            <tr className="border-b border-[#E6E6EC] dark:border-[#232836] bg-[#FAFAFC] dark:bg-[#10131C] text-[#5F6575] dark:text-[#8E95A8]">
+            <tr className="border-b border-[#E5E0D6] dark:border-[#2D2736] bg-[#F0EDE5] dark:bg-[#18141D] text-[#77716B] dark:text-[#A69FA0]">
               {columns.map((col) => {
                 const isSortable = Boolean(col.sortValue);
                 const isActive = sortKey === col.key;
@@ -265,16 +265,16 @@ export function DataTable<T>({
                       <button
                         type="button"
                         onClick={() => handleSort(col.key)}
-                        className={`inline-flex items-center gap-1 hover:text-[#111318] dark:hover:text-[#F2F3F7] transition-colors cursor-pointer font-medium ${
+                        className={`inline-flex items-center gap-1 hover:text-[#29252D] dark:hover:text-[#F3F0EA] transition-colors cursor-pointer font-medium ${
                           col.align === 'right' ? 'flex-row-reverse' : ''
                         }`}
                       >
                         <span>{col.header}</span>
                         {isActive ? (
                           sortDir === 'asc' ? (
-                            <ArrowUp className="w-3 h-3 text-[#51449B] dark:text-[#A99DEB]" strokeWidth={2} />
+                            <ArrowUp className="w-3 h-3 text-[#55449A] dark:text-[#B3A3EC]" strokeWidth={2} />
                           ) : (
-                            <ArrowDown className="w-3 h-3 text-[#51449B] dark:text-[#A99DEB]" strokeWidth={2} />
+                            <ArrowDown className="w-3 h-3 text-[#55449A] dark:text-[#B3A3EC]" strokeWidth={2} />
                           )
                         ) : (
                           <ArrowUpDown className="w-3 h-3 opacity-35" strokeWidth={1.75} />
@@ -288,12 +288,12 @@ export function DataTable<T>({
               })}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#EFEFF3] dark:divide-[#1B202C]">
+          <tbody className="divide-y divide-[#ECE7DE] dark:divide-[#241F2C]">
             {pagedRows.map((row) => (
               <tr
                 key={rowKey(row)}
                 onClick={onRowClick ? () => onRowClick(row) : undefined}
-                className={`hover:bg-[#FAFAFC] dark:hover:bg-[#171B26] transition-colors duration-100 ${
+                className={`hover:bg-[#F7F5F0] dark:hover:bg-[#231E2A] transition-colors duration-100 ${
                   onRowClick ? 'cursor-pointer' : ''
                 }`}
               >
@@ -314,8 +314,8 @@ export function DataTable<T>({
       </div>
 
       {sortedRows.length > pageSize && (
-        <div className="px-4 py-2.5 border-t border-[#E6E6EC] dark:border-[#232836] bg-[#FAFAFC] dark:bg-[#10131C] flex flex-wrap items-center justify-between gap-3 text-[11px]">
-          <p className="text-[#5F6575] dark:text-[#8E95A8] tabular-nums">
+        <div className="px-4 py-2.5 border-t border-[#E5E0D6] dark:border-[#2D2736] bg-[#F0EDE5] dark:bg-[#18141D] flex flex-wrap items-center justify-between gap-3 text-[11px]">
+          <p className="text-[#77716B] dark:text-[#A69FA0] tabular-nums">
             {pageStart + 1}–{Math.min(pageStart + pageSize, sortedRows.length)} de {sortedRows.length}
           </p>
           <div className="flex items-center gap-1.5">
@@ -324,12 +324,12 @@ export function DataTable<T>({
               disabled={safePage <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               aria-label="Página anterior"
-              className="h-7 px-2.5 inline-flex items-center gap-1 rounded-[6px] border border-[#E6E6EC] dark:border-[#232836] bg-white dark:bg-[#131722] text-[#5F6575] dark:text-[#9BA2B4] hover:text-[#111318] dark:hover:text-[#F2F3F7] hover:bg-[#F6F6F9] dark:hover:bg-[#181C28] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer font-medium transition-colors"
+              className="h-7 px-2.5 inline-flex items-center gap-1 rounded-[6px] border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#77716B] dark:text-[#A69FA0] hover:text-[#29252D] dark:hover:text-[#F3F0EA] hover:bg-[#ECE7DE] dark:hover:bg-[#231E2A] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer font-medium transition-colors"
             >
               <ChevronLeft className="w-3.5 h-3.5" strokeWidth={1.75} />
               Anterior
             </button>
-            <span className="px-2 tabular-nums text-[#2A2F3A] dark:text-[#D5DAE6] font-medium">
+            <span className="px-2 tabular-nums text-[#29252D] dark:text-[#F3F0EA] font-medium">
               {safePage} / {totalPages}
             </span>
             <button
@@ -337,7 +337,7 @@ export function DataTable<T>({
               disabled={safePage >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               aria-label="Próxima página"
-              className="h-7 px-2.5 inline-flex items-center gap-1 rounded-[6px] border border-[#E6E6EC] dark:border-[#232836] bg-white dark:bg-[#131722] text-[#5F6575] dark:text-[#9BA2B4] hover:text-[#111318] dark:hover:text-[#F2F3F7] hover:bg-[#F6F6F9] dark:hover:bg-[#181C28] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer font-medium transition-colors"
+              className="h-7 px-2.5 inline-flex items-center gap-1 rounded-[6px] border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#77716B] dark:text-[#A69FA0] hover:text-[#29252D] dark:hover:text-[#F3F0EA] hover:bg-[#ECE7DE] dark:hover:bg-[#231E2A] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer font-medium transition-colors"
             >
               Próxima
               <ChevronRight className="w-3.5 h-3.5" strokeWidth={1.75} />

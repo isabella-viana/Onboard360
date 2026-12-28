@@ -287,10 +287,10 @@ export function AdminUsersPermissionsView({
           />
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="font-medium text-[#111318] dark:text-[#F2F3F7] truncate">{u.name}</span>
+              <span className="font-medium text-[#29252D] dark:text-[#F3F0EA] truncate">{u.name}</span>
               {u.id === currentUserId && <Badge tone="brand">Você</Badge>}
             </div>
-            <p className="text-[11px] font-normal text-[#5F6575] dark:text-[#9BA2B4] mt-0.5 tabular-nums">
+            <p className="text-[11px] font-normal text-[#77716B] dark:text-[#A69FA0] mt-0.5 tabular-nums">
               {u.permissions.length} de {ALL_PERMISSIONS.length} permissões
             </p>
           </div>
@@ -302,7 +302,7 @@ export function AdminUsersPermissionsView({
       header: 'E-mail',
       sortValue: (u) => u.email,
       render: (u) => (
-        <span className="text-[#5F6575] dark:text-[#9BA2B4] whitespace-nowrap">{u.email}</span>
+        <span className="text-[#77716B] dark:text-[#A69FA0] whitespace-nowrap">{u.email}</span>
       ),
     },
     {
@@ -343,7 +343,7 @@ export function AdminUsersPermissionsView({
       header: 'Último acesso',
       sortValue: (u) => (u.lastLoginAt ? new Date(u.lastLoginAt).getTime() : 0),
       render: (u) => (
-        <span className="font-mono text-xs tabular-nums text-[#5F6575] dark:text-[#9BA2B4] whitespace-nowrap">
+        <span className="font-mono text-xs tabular-nums text-[#77716B] dark:text-[#A69FA0] whitespace-nowrap">
           {u.lastLoginAt ? new Date(u.lastLoginAt).toLocaleString('pt-BR') : 'Nunca acessou'}
         </span>
       ),
@@ -356,9 +356,9 @@ export function AdminUsersPermissionsView({
         <button
           type="button"
           onClick={() => openEditor(u)}
-          className="h-7 inline-flex items-center gap-1.5 px-2.5 rounded-[6px] text-xs font-medium border border-[#E6E6EC] dark:border-[#232836] bg-white dark:bg-[#131722] text-[#111318] dark:text-[#E6E8EF] hover:bg-[#F6F6F9] dark:hover:bg-[#181C28] hover:border-[#D4D4DC] dark:hover:border-[#2F3647] transition-colors cursor-pointer whitespace-nowrap"
+          className="h-7 inline-flex items-center gap-1.5 px-2.5 rounded-[6px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#29252D] dark:text-[#EBE6DF] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] hover:border-[#D6CFC2] dark:hover:border-[#3B3447] transition-colors cursor-pointer whitespace-nowrap"
         >
-          <KeyRound className="w-3.5 h-3.5 text-[#5F6575] dark:text-[#9BA2B4]" strokeWidth={1.75} aria-hidden="true" />
+          <KeyRound className="w-3.5 h-3.5 text-[#77716B] dark:text-[#A69FA0]" strokeWidth={1.75} aria-hidden="true" />
           {canManageUsers ? 'Gerenciar acesso' : 'Ver permissões'}
         </button>
       ),
@@ -492,7 +492,7 @@ export function AdminUsersPermissionsView({
                   setRoleFilter('all');
                   setStatusFilter('all');
                 }}
-                className="h-8 px-3 rounded-[7px] text-xs font-medium border border-[#E6E6EC] dark:border-[#232836] hover:bg-[#F6F6F9] dark:hover:bg-[#181C28] cursor-pointer"
+                className="h-8 px-3 rounded-[7px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] cursor-pointer"
               >
                 Limpar filtros
               </button>
@@ -523,7 +523,7 @@ export function AdminUsersPermissionsView({
             <button
               type="button"
               onClick={() => setCreateOpen(false)}
-              className="h-8 px-3 rounded-[7px] text-xs font-medium border border-[#E6E6EC] dark:border-[#232836] bg-white dark:bg-[#131722] text-[#5F6575] dark:text-[#9BA2B4] hover:bg-[#F6F6F9] dark:hover:bg-[#181C28] transition-colors cursor-pointer"
+              className="h-8 px-3 rounded-[7px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#77716B] dark:text-[#A69FA0] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
             >
               Cancelar
             </button>
@@ -617,7 +617,7 @@ export function AdminUsersPermissionsView({
                   className={`flex items-center gap-1.5 ${
                     item.ok
                       ? 'text-emerald-700 dark:text-emerald-300 font-medium'
-                      : 'text-[#667085] dark:text-[#A9B3C7]'
+                      : 'text-[#77716B] dark:text-[#A69FA0]'
                   }`}
                 >
                   <Check className="w-3.5 h-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
@@ -703,7 +703,7 @@ export function AdminUsersPermissionsView({
                     type="button"
                     disabled={savingEdit}
                     onClick={() => setConfirmAction({ type: 'reset_mfa', user: editingUser })}
-                    className="h-8 px-3 rounded-[7px] text-xs font-medium border border-[#E6E6EC] dark:border-[#232836] text-[#5F6575] dark:text-[#9BA2B4] hover:bg-[#F6F6F9] dark:hover:bg-[#181C28] transition-colors cursor-pointer"
+                    className="h-8 px-3 rounded-[7px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] text-[#77716B] dark:text-[#A69FA0] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
                   >
                     Redefinir MFA
                   </button>
@@ -714,7 +714,7 @@ export function AdminUsersPermissionsView({
                 <button
                   type="button"
                   onClick={() => setEditingUser(null)}
-                  className="h-8 px-3 rounded-[7px] text-xs font-medium border border-[#E6E6EC] dark:border-[#232836] bg-white dark:bg-[#131722] text-[#5F6575] dark:text-[#9BA2B4] hover:bg-[#F6F6F9] dark:hover:bg-[#181C28] transition-colors cursor-pointer"
+                  className="h-8 px-3 rounded-[7px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#77716B] dark:text-[#A69FA0] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
                 >
                   Cancelar
                 </button>
@@ -736,7 +736,7 @@ export function AdminUsersPermissionsView({
             {editError && <Alert tone="danger">{editError}</Alert>}
 
             {/* Base Role & Audit Justification */}
-            <div className="grid sm:grid-cols-2 gap-4 pb-5 border-b border-[#EFEFF3] dark:border-[#1B202C]">
+            <div className="grid sm:grid-cols-2 gap-4 pb-5 border-b border-[#ECE7DE] dark:border-[#241F2C]">
               <FormField
                 label="Perfil base"
                 htmlFor="edit-user-role"
@@ -780,10 +780,10 @@ export function AdminUsersPermissionsView({
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h3 className="font-display text-[13px] font-semibold text-[#111318] dark:text-[#F2F3F7]">
+                  <h3 className="font-display text-[13px] font-semibold text-[#29252D] dark:text-[#F3F0EA]">
                     Matriz de permissões por módulo e ação
                   </h3>
-                  <p className="text-xs font-normal text-[#5F6575] dark:text-[#9BA2B4] mt-0.5">
+                  <p className="text-xs font-normal text-[#77716B] dark:text-[#A69FA0] mt-0.5">
                     {editPermissions.length} de {ALL_PERMISSIONS.length} permissões selecionadas{' '}
                     {!canManagePermissions && '· Modo somente consulta'}
                   </p>
@@ -793,9 +793,9 @@ export function AdminUsersPermissionsView({
                   <button
                     type="button"
                     onClick={() => setEditPermissions([...ROLE_DEFAULT_PERMISSIONS[editRole]])}
-                    className="h-7 inline-flex items-center gap-1.5 px-2.5 rounded-[6px] text-xs font-medium border border-[#E6E6EC] dark:border-[#232836] text-[#111318] dark:text-[#E6E8EF] hover:bg-[#F6F6F9] dark:hover:bg-[#181C28] transition-colors cursor-pointer"
+                    className="h-7 inline-flex items-center gap-1.5 px-2.5 rounded-[6px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] text-[#29252D] dark:text-[#EBE6DF] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
                   >
-                    <RotateCcw className="w-3 h-3 text-[#5F6575] dark:text-[#9BA2B4]" strokeWidth={1.75} aria-hidden="true" />
+                    <RotateCcw className="w-3 h-3 text-[#77716B] dark:text-[#A69FA0]" strokeWidth={1.75} aria-hidden="true" />
                     Restaurar padrão do perfil
                   </button>
                 )}
@@ -810,14 +810,14 @@ export function AdminUsersPermissionsView({
                   return (
                     <div
                       key={mod}
-                      className="rounded-[8px] border border-[#E6E6EC] dark:border-[#232836] overflow-hidden"
+                      className="rounded-[8px] border border-[#E5E0D6] dark:border-[#2D2736] overflow-hidden"
                     >
-                      <div className="px-4 py-2 bg-[#FAFAFC] dark:bg-[#10131C] border-b border-[#E6E6EC] dark:border-[#232836] flex items-center justify-between gap-3">
+                      <div className="px-4 py-2 bg-[#F7F5F0] dark:bg-[#18141D] border-b border-[#E5E0D6] dark:border-[#2D2736] flex items-center justify-between gap-3">
                         <div className="flex items-center gap-2">
-                          <h4 className="font-display text-xs font-semibold text-[#111318] dark:text-[#F2F3F7]">
+                          <h4 className="font-display text-xs font-semibold text-[#29252D] dark:text-[#F3F0EA]">
                             {mod}
                           </h4>
-                          <span className="font-mono text-[11px] text-[#5F6575] dark:text-[#9BA2B4] tabular-nums">
+                          <span className="font-mono text-[11px] text-[#77716B] dark:text-[#A69FA0] tabular-nums">
                             {activeCount}/{modPerms.length}
                           </span>
                         </div>
@@ -826,14 +826,14 @@ export function AdminUsersPermissionsView({
                           <button
                             type="button"
                             onClick={() => toggleModulePermissions(mod, !allChecked)}
-                            className="text-[11px] font-medium text-[#51449B] dark:text-[#A99DEB] hover:underline cursor-pointer"
+                            className="text-[11px] font-medium text-[#55449A] dark:text-[#B3A3EC] hover:underline cursor-pointer"
                           >
                             {allChecked ? 'Desmarcar módulo' : 'Selecionar módulo'}
                           </button>
                         )}
                       </div>
 
-                      <div className="divide-y divide-[#EFEFF3] dark:divide-[#1B202C] bg-white dark:bg-[#131722]">
+                      <div className="divide-y divide-[#ECE7DE] dark:divide-[#241F2C] bg-[#FCFBF8] dark:bg-[#1C1821]">
                         {modPerms.map((perm) => {
                           const checked = editPermissions.includes(perm.key);
                           const isCritical = CRITICAL_PERMISSIONS.has(perm.key);
@@ -842,7 +842,7 @@ export function AdminUsersPermissionsView({
                             <label
                               key={perm.key}
                               className={`px-4 py-2.5 flex items-start justify-between gap-4 transition-colors ${
-                                canManagePermissions ? 'cursor-pointer hover:bg-[#FAFAFC] dark:hover:bg-[#181C28]' : ''
+                                canManagePermissions ? 'cursor-pointer hover:bg-[#F7F5F0] dark:hover:bg-[#231E2A]' : ''
                               } ${isCritical && checked ? 'bg-amber-50/35 dark:bg-amber-950/15' : ''}`}
                             >
                               <div className="flex items-start gap-2.5 min-w-0">
@@ -851,11 +851,11 @@ export function AdminUsersPermissionsView({
                                   disabled={!canManagePermissions}
                                   checked={checked}
                                   onChange={() => togglePerm(perm.key)}
-                                  className="mt-0.5 w-3.5 h-3.5 accent-[#51449B] cursor-pointer disabled:opacity-60 shrink-0"
+                                  className="mt-0.5 w-3.5 h-3.5 accent-[#55449A] cursor-pointer disabled:opacity-60 shrink-0"
                                 />
                                 <div className="min-w-0">
                                   <div className="flex items-center gap-2 flex-wrap">
-                                    <span className="text-xs font-medium text-[#111318] dark:text-[#F2F3F7]">
+                                    <span className="text-xs font-medium text-[#29252D] dark:text-[#F3F0EA]">
                                       {perm.label}
                                     </span>
                                     {isCritical && (
@@ -865,13 +865,13 @@ export function AdminUsersPermissionsView({
                                       </Badge>
                                     )}
                                   </div>
-                                  <p className="text-[11px] text-[#5F6575] dark:text-[#9BA2B4] mt-0.5">
+                                  <p className="text-[11px] text-[#77716B] dark:text-[#A69FA0] mt-0.5">
                                     {perm.description}
                                   </p>
                                 </div>
                               </div>
 
-                              <span className="hidden sm:inline-block font-mono text-[11px] text-[#878D9E] dark:text-[#6E768A] shrink-0">
+                              <span className="hidden sm:inline-block font-mono text-[11px] text-[#96908A] dark:text-[#7B7479] shrink-0">
                                 {perm.key}
                               </span>
                             </label>

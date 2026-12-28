@@ -2,12 +2,12 @@ import React from 'react';
 import { ONBOARDING_STATUS_META, type OnboardingStatus } from '../shared/onboardingSchema';
 
 const TONE_DOT_CLASS: Record<string, string> = {
-  neutral: 'bg-[#878D9E] dark:bg-[#7A8296]',
-  info: 'bg-[#4F6FA8] dark:bg-[#7BA0E0]',
-  brand: 'bg-[#51449B] dark:bg-[#A294F4]',
-  warning: 'bg-[#C4821A] dark:bg-[#E8B85D]',
-  success: 'bg-[#1E8A63] dark:bg-[#4AC294]',
-  danger: 'bg-[#C03025] dark:bg-[#EE7E76]',
+  neutral: 'bg-[#96908A] dark:bg-[#827A7D]',
+  info: 'bg-[#5B6B94] dark:bg-[#89A2D4]',
+  brand: 'bg-[#55449A] dark:bg-[#B3A3EC]',
+  warning: 'bg-[#B57B20] dark:bg-[#E5BE74]',
+  success: 'bg-[#227051] dark:bg-[#56BF93]',
+  danger: 'bg-[#A82C22] dark:bg-[#EBA099]',
 };
 
 export function StatusIndicator({ status }: { status: OnboardingStatus }) {
@@ -15,7 +15,7 @@ export function StatusIndicator({ status }: { status: OnboardingStatus }) {
   const dotClass = TONE_DOT_CLASS[meta.tone] ?? TONE_DOT_CLASS.neutral;
 
   return (
-    <span className="inline-flex items-center gap-2 text-xs font-medium text-[#2A2F3A] dark:text-[#D5DAE6] whitespace-nowrap">
+    <span className="inline-flex items-center gap-2 text-xs font-medium text-[#29252D] dark:text-[#E5E0DB] whitespace-nowrap">
       <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dotClass}`} aria-hidden="true" />
       <span>{meta.label}</span>
     </span>

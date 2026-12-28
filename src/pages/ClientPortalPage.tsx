@@ -479,10 +479,10 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F4F3F8] dark:bg-[#0D1526]">
+      <div className="min-h-screen flex items-center justify-center bg-[#F7F5F0] dark:bg-[#141118]">
         <div className="text-center space-y-3">
           <BrandLogo size="lg" />
-          <p className="text-sm text-[#667085] dark:text-[#A9B3C7]">Carregando seu portal no Onboard360...</p>
+          <p className="text-sm text-[#77716B] dark:text-[#A69FA0]">Carregando seu portal no Onboard360...</p>
         </div>
       </div>
     );
@@ -490,8 +490,8 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
 
   if (loadError || !portal || !formData) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#F4F3F8] dark:bg-[#0D1526] text-[#172033] dark:text-[#F4F5F9]">
-        <header className="border-b border-[#E5E3EC] dark:border-[#26334E] bg-white dark:bg-[#0D1526] px-4 sm:px-8 h-16 flex items-center justify-between">
+      <div className="min-h-screen flex flex-col bg-[#F7F5F0] dark:bg-[#141118] text-[#29252D] dark:text-[#F3F0EA]">
+        <header className="border-b border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#141118] px-4 sm:px-8 h-16 flex items-center justify-between">
           <BrandLogo
             size="md"
             title="Voltar ao início do Onboard360"
@@ -504,8 +504,8 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
             <div className="w-11 h-11 rounded-lg bg-red-500/10 text-red-700 dark:text-red-300 mx-auto flex items-center justify-center">
               <Lock className="w-5 h-5" strokeWidth={1.75} />
             </div>
-            <h1 className="font-display text-lg font-bold text-[#172033] dark:text-white">Acesso indisponível</h1>
-            <p className="text-sm text-[#667085] dark:text-[#A9B3C7] leading-relaxed">{loadError}</p>
+            <h1 className="font-display text-lg font-bold text-[#29252D] dark:text-white">Acesso indisponível</h1>
+            <p className="text-sm text-[#77716B] dark:text-[#A69FA0] leading-relaxed">{loadError}</p>
             <button
               type="button"
               onClick={() => onNavigate('/')}
@@ -536,16 +536,16 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F3F8] dark:bg-[#0D1526] text-[#172033] dark:text-[#F4F5F9] transition-colors">
+    <div className="min-h-screen flex flex-col bg-[#F7F5F0] dark:bg-[#141118] text-[#29252D] dark:text-[#F3F0EA] transition-colors">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#51449B] focus:text-white focus:text-xs focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#55449A] focus:text-white focus:text-xs focus:font-semibold"
       >
         Pular para o conteúdo principal
       </a>
 
       {/* Slim Header */}
-      <header className="sticky top-0 z-30 border-b border-[#E5E3EC] dark:border-[#26334E] bg-white/95 dark:bg-[#0D1526]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#141118]">
         <div className="max-w-5xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
           <BrandLogo
             size="md"
@@ -557,8 +557,8 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
           />
-          <div className="hidden sm:flex items-center gap-3 text-xs text-[#667085] dark:text-[#A9B3C7] truncate">
-            <span className="font-medium text-[#172033] dark:text-[#E2E8F0] truncate max-w-[220px]">
+          <div className="hidden sm:flex items-center gap-3 text-xs text-[#77716B] dark:text-[#A69FA0] truncate">
+            <span className="font-medium text-[#29252D] dark:text-[#EBE6DF] truncate max-w-[220px]">
               {portal.clientName}
             </span>
             <span aria-hidden="true">·</span>
@@ -571,9 +571,9 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
                 type="button"
                 onClick={() => handleSaveDraft(false)}
                 disabled={saving}
-                className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg text-xs font-medium border border-[#D9D6E3] dark:border-[#34415E] bg-white dark:bg-[#141F35] text-[#172033] dark:text-[#E2E8F0] hover:bg-[#F8F8FB] dark:hover:bg-[#192640] transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg text-xs font-medium border border-[#D6CFC2] dark:border-[#3B3447] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#29252D] dark:text-[#EBE6DF] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer whitespace-nowrap"
               >
-                <Save className="w-3.5 h-3.5 text-[#6556BD] dark:text-[#9F91EC]" strokeWidth={1.75} aria-hidden="true" />
+                <Save className="w-3.5 h-3.5 text-[#55449A] dark:text-[#9F91EC]" strokeWidth={1.75} aria-hidden="true" />
                 {saving ? 'Salvando...' : 'Salvar rascunho'}
               </button>
             )}
@@ -601,8 +601,8 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
             <div className="ic-surface grid lg:grid-cols-12 gap-0 items-stretch overflow-hidden">
               <div className="lg:col-span-7 p-7 sm:p-9 flex flex-col justify-between space-y-6">
                 <div className="space-y-3.5">
-                  <div className="flex flex-wrap items-center gap-3 text-xs text-[#667085] dark:text-[#A9B3C7]">
-                    <span className="font-semibold text-[#51449B] dark:text-[#A89BEF]">Portal do Cliente · Onboard360</span>
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-[#77716B] dark:text-[#A69FA0]">
+                    <span className="font-semibold text-[#55449A] dark:text-[#A89BEF]">Portal do Cliente · Onboard360</span>
                     <span aria-hidden="true">·</span>
                     <span className="inline-flex items-center gap-1">
                       <Clock className="w-3.5 h-3.5" strokeWidth={1.75} /> Tempo estimado: ~{portal.termsConfig.estimatedMinutes} min
@@ -611,16 +611,16 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
                     <span className="font-mono">v{portal.currentVersion}</span>
                   </div>
 
-                  <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#172033] dark:text-white text-balance">
+                  <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#29252D] dark:text-white text-balance">
                     {WELCOME_CONTENT_FROM_CSV.headline}
                   </h1>
                   <p className="text-base font-semibold ic-gradient-text">
                     {WELCOME_CONTENT_FROM_CSV.subheadline}
                   </p>
-                  <p className="text-sm text-[#667085] dark:text-[#A9B3C7] leading-relaxed">
+                  <p className="text-sm text-[#77716B] dark:text-[#A69FA0] leading-relaxed">
                     {WELCOME_CONTENT_FROM_CSV.body}
                   </p>
-                  <p className="text-sm font-medium text-[#172033] dark:text-[#E2E8F0]">
+                  <p className="text-sm font-medium text-[#29252D] dark:text-[#EBE6DF]">
                     {WELCOME_CONTENT_FROM_CSV.instruction}
                   </p>
                 </div>
@@ -636,7 +636,7 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
                       : 'Começar onboarding'}
                     <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
                   </button>
-                  <span className="text-xs text-[#667085] dark:text-[#A9B3C7]">
+                  <span className="text-xs text-[#77716B] dark:text-[#A69FA0]">
                     Seus dados ficam salvos com segurança a cada etapa.
                   </span>
                 </div>
@@ -649,20 +649,20 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0D1526]/90 via-[#0D1526]/30 to-transparent" />
+                <div className="absolute inset-0 bg-[#18122B]/65" />
                 <div className="absolute bottom-5 inset-x-5 text-white text-xs space-y-1">
-                  <p className="font-semibold text-sm text-[#F4F5F9]">{portal.clientName}</p>
-                  {portal.cnpj && <p className="font-mono text-[#A9B3C7]">CNPJ: {portal.cnpj}</p>}
+                  <p className="font-semibold text-sm text-[#F3F0EA]">{portal.clientName}</p>
+                  {portal.cnpj && <p className="font-mono text-[#A69FA0]">CNPJ: {portal.cnpj}</p>}
                 </div>
               </div>
             </div>
 
             {/* Interactive numbered index matching CSV instruction */}
             <div className="space-y-3">
-              <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-[#667085] dark:text-[#A9B3C7]">
+              <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-[#77716B] dark:text-[#A69FA0]">
                 Etapas do questionário
               </h2>
-              <div className="ic-surface grid sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-[#E5E3EC] dark:divide-[#26334E] overflow-hidden">
+              <div className="ic-surface grid sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-[#E5E0D6] dark:divide-[#2D2736] overflow-hidden">
                 {STAGES.map((st) => (
                   <button
                     key={st.id}
@@ -671,12 +671,12 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
                       setCurrentStep(st.id);
                       setViewMode('wizard');
                     }}
-                    className="text-left p-4 hover:bg-[#F4F3F8] dark:hover:bg-[#111B2E] transition-colors cursor-pointer space-y-1"
+                    className="text-left p-4 hover:bg-[#F7F5F0] dark:hover:bg-[#18141D] transition-colors cursor-pointer space-y-1"
                   >
-                    <span className="font-mono text-xs font-semibold text-[#6556BD] dark:text-[#A89BEF]">
+                    <span className="font-mono text-xs font-semibold text-[#55449A] dark:text-[#A89BEF]">
                       Etapa 0{st.id}
                     </span>
-                    <p className="text-sm font-semibold text-[#172033] dark:text-white">{st.short}</p>
+                    <p className="text-sm font-semibold text-[#29252D] dark:text-white">{st.short}</p>
                   </button>
                 ))}
               </div>
@@ -691,17 +691,17 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
             <div className="ic-surface p-4 sm:p-5 space-y-4">
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <p className="text-xs font-medium text-[#667085] dark:text-[#A9B3C7]">
+                  <p className="text-xs font-medium text-[#77716B] dark:text-[#A69FA0]">
                     Etapa {currentStep} de 5 {lastSavedText ? `· ${lastSavedText}` : ''}
                   </p>
-                  <h1 className="font-display text-lg font-bold text-[#172033] dark:text-white">
+                  <h1 className="font-display text-lg font-bold text-[#29252D] dark:text-white">
                     {STAGES[currentStep - 1].title}
                   </h1>
                 </div>
                 <button
                   type="button"
                   onClick={() => setViewMode('welcome')}
-                  className="text-xs font-semibold text-[#51449B] dark:text-[#A89BEF] hover:underline cursor-pointer whitespace-nowrap"
+                  className="text-xs font-semibold text-[#55449A] dark:text-[#A89BEF] hover:underline cursor-pointer whitespace-nowrap"
                 >
                   Apresentação
                 </button>
@@ -718,10 +718,10 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
                       onClick={() => handleJumpStep(st.id)}
                       className={`min-w-[122px] sm:min-w-0 shrink-0 text-left px-3 py-2 rounded-lg border text-xs transition-colors cursor-pointer ${
                         isActive
-                          ? 'border-[#6556BD] bg-[#6556BD]/10 dark:bg-[#6556BD]/20 text-[#51449B] dark:text-[#D1C9FA] font-semibold'
+                          ? 'border-[#55449A] bg-[#55449A]/10 dark:bg-[#55449A]/20 text-[#55449A] dark:text-[#D1C9FA] font-semibold'
                           : isDone
                             ? 'border-[#4263A5]/30 bg-[#4263A5]/8 dark:bg-[#4263A5]/15 text-[#172554] dark:text-[#AFC6F5] font-medium'
-                            : 'border-[#E5E3EC] dark:border-[#26334E] text-[#667085] dark:text-[#A9B3C7] hover:bg-[#F4F3F8] dark:hover:bg-[#111B2E]'
+                            : 'border-[#E5E0D6] dark:border-[#2D2736] text-[#77716B] dark:text-[#A69FA0] hover:bg-[#F7F5F0] dark:hover:bg-[#18141D]'
                       }`}
                     >
                       <span className="font-mono block text-[11px]">0{st.id}</span>
@@ -730,7 +730,7 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
                   );
                 })}
               </div>
-              <div className="h-1 w-full rounded-full bg-[#E5E3EC] dark:bg-[#26334E] overflow-hidden">
+              <div className="h-1 w-full rounded-full bg-[#E5E0D6] dark:bg-[#2D2736] overflow-hidden">
                 <div
                   className="h-full ic-gradient-bg transition-all duration-200"
                   style={{ width: `${(currentStep / 5) * 100}%` }}
@@ -739,7 +739,7 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
             </div>
 
             {actionFeedback && (
-              <div className="p-3.5 rounded-lg bg-[#6556BD]/10 dark:bg-[#6556BD]/20 border border-[#6556BD]/30 text-xs font-medium text-[#51449B] dark:text-[#D1C9FA]">
+              <div className="p-3.5 rounded-lg bg-[#55449A]/10 dark:bg-[#55449A]/20 border border-[#55449A]/30 text-xs font-medium text-[#55449A] dark:text-[#D1C9FA]">
                 {actionFeedback}
               </div>
             )}
@@ -838,7 +838,7 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
                     </div>
                   </section>
 
-                  <hr className="border-[#E5E3EC] dark:border-[#26334E]" />
+                  <hr className="border-[#E5E0D6] dark:border-[#2D2736]" />
 
                   <section className="space-y-5">
                     <div>
@@ -852,7 +852,7 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
 
                     <div className="grid sm:grid-cols-6 gap-5">
                       <div className="sm:col-span-2 space-y-1.5">
-                        <span className="block text-xs font-semibold text-[#172033] dark:text-[#E2E8F0]">
+                        <span className="block text-xs font-semibold text-[#29252D] dark:text-[#EBE6DF]">
                           CEP (preenchimento automático)
                         </span>
                         <div className="flex gap-2">
@@ -868,7 +868,7 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
                             onClick={() => void lookupCep(formData.etapa1.cep)}
                             disabled={cepLookup.loading || formData.etapa1.cep.replace(/\D/g, '').length !== 8}
                             title="Buscar endereço pelo CEP"
-                            className="inline-flex items-center justify-center h-10 px-3.5 rounded-lg border border-[#D9D6E3] dark:border-[#34415E] bg-[#F4F3F8] dark:bg-[#111B2E] hover:bg-[#E5E3EC] dark:hover:bg-[#192640] text-xs font-semibold disabled:opacity-40 cursor-pointer shrink-0 transition-colors"
+                            className="inline-flex items-center justify-center h-10 px-3.5 rounded-lg border border-[#D6CFC2] dark:border-[#3B3447] bg-[#F7F5F0] dark:bg-[#18141D] hover:bg-[#E5E0D6] dark:hover:bg-[#231E2A] text-xs font-semibold disabled:opacity-40 cursor-pointer shrink-0 transition-colors"
                           >
                             <Search className="w-4 h-4" strokeWidth={1.75} />
                           </button>
@@ -1039,7 +1039,7 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
                     </div>
                   </section>
 
-                  <hr className="border-[#E5E3EC] dark:border-[#26334E]" />
+                  <hr className="border-[#E5E0D6] dark:border-[#2D2736]" />
 
                   <section className="space-y-5">
                     <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">
@@ -1102,7 +1102,7 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
                     />
                   </section>
 
-                  <hr className="border-[#E5E3EC] dark:border-[#26334E]" />
+                  <hr className="border-[#E5E0D6] dark:border-[#2D2736]" />
 
                   <section className="space-y-5">
                     <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">
@@ -1156,7 +1156,7 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
                     )}
                   </section>
 
-                  <hr className="border-[#E5E3EC] dark:border-[#26334E]" />
+                  <hr className="border-[#E5E0D6] dark:border-[#2D2736]" />
 
                   <section className="space-y-4">
                     <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">
@@ -1205,10 +1205,10 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
                           className="ic-surface-subtle p-4 sm:p-5 space-y-3"
                         >
                           <div>
-                            <h3 className="font-display text-sm font-semibold text-[#172033] dark:text-white">
+                            <h3 className="font-display text-sm font-semibold text-[#29252D] dark:text-white">
                               {grupo.title}
                             </h3>
-                            <p className="text-[11px] text-[#667085] dark:text-[#A9B3C7]">{grupo.subtitle}</p>
+                            <p className="text-[11px] text-[#77716B] dark:text-[#A69FA0]">{grupo.subtitle}</p>
                           </div>
                           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2">
                             {grupo.items.map((item) => {
@@ -1221,20 +1221,20 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
                                   onClick={() => toggleMultiOption('etapa3', 'servicosContratados', valueKey)}
                                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg border text-left text-xs transition-colors cursor-pointer ${
                                     checked
-                                      ? 'border-[#6556BD] bg-[#6556BD]/10 dark:bg-[#6556BD]/20 text-[#172033] dark:text-white font-semibold'
-                                      : 'border-[#E5E3EC] dark:border-[#26334E] bg-white dark:bg-[#141F35] text-[#667085] dark:text-[#A9B3C7] hover:border-[#B9C5DC] dark:hover:border-[#3A4D78]'
+                                      ? 'border-[#55449A] bg-[#55449A]/10 dark:bg-[#55449A]/20 text-[#29252D] dark:text-white font-semibold'
+                                      : 'border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#77716B] dark:text-[#A69FA0] hover:border-[#CFC6E8] dark:hover:border-[#463972]'
                                   }`}
                                 >
                                   <span
                                     className={`w-4 h-4 rounded flex items-center justify-center border shrink-0 ${
                                       checked
                                         ? 'ic-gradient-bg border-transparent text-white'
-                                        : 'border-[#A9B3C7] dark:border-[#3A4D78] bg-white dark:bg-[#12192B]'
+                                        : 'border-[#A69FA0] dark:border-[#463972] bg-[#FCFBF8] dark:bg-[#18141D]'
                                     }`}
                                   >
                                     {checked && <Check className="w-3 h-3" strokeWidth={2.25} />}
                                   </span>
-                                  <span className="font-mono text-[11px] font-semibold text-[#51449B] dark:text-[#A89BEF] shrink-0">
+                                  <span className="font-mono text-[11px] font-semibold text-[#55449A] dark:text-[#A89BEF] shrink-0">
                                     {item.code}
                                   </span>
                                   <span className="truncate">{item.name}</span>
@@ -1262,7 +1262,7 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
                     />
                   </section>
 
-                  <hr className="border-[#E5E3EC] dark:border-[#26334E]" />
+                  <hr className="border-[#E5E0D6] dark:border-[#2D2736]" />
 
                   {/* 3.1.1 Detalhamento Técnico dos Serviços */}
                   <section className="space-y-5">
@@ -1365,7 +1365,7 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
                     </div>
                   </section>
 
-                  <hr className="border-[#E5E3EC] dark:border-[#26334E]" />
+                  <hr className="border-[#E5E0D6] dark:border-[#2D2736]" />
 
                   {/* 3.2 Sustentação e Ambientes Múltiplos */}
                   <section className="space-y-5">
@@ -1389,7 +1389,7 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
                     />
 
                     {formData.etapa3.clienteSustentacao === 'Não' && (
-                      <div className="ic-surface-subtle p-4 text-xs text-[#667085] dark:text-[#A9B3C7]">
+                      <div className="ic-surface-subtle p-4 text-xs text-[#77716B] dark:text-[#A69FA0]">
                         Escopo sem sustentação contínua selecionado (ex.: projeto pontual, LPU, banco de horas ou bodyshop). O
                         detalhamento de ambientes de produção foi dispensado.
                       </div>
@@ -1398,7 +1398,7 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
                     {formData.etapa3.clienteSustentacao === 'Sim' && (
                       <div className="space-y-4">
                         <div className="flex flex-wrap items-center justify-between gap-3">
-                          <p className="text-xs font-semibold text-[#172033] dark:text-[#E2E8F0]">
+                          <p className="text-xs font-semibold text-[#29252D] dark:text-[#EBE6DF]">
                             Ambientes sob sustentação ({formData.etapa3.ambientes.length})
                           </p>
                           <button
@@ -1417,7 +1417,7 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
                             className="ic-surface-subtle p-5 space-y-5"
                           >
                             <div className="flex items-center justify-between gap-3">
-                              <span className="font-mono text-xs font-semibold text-[#51449B] dark:text-[#A89BEF]">
+                              <span className="font-mono text-xs font-semibold text-[#55449A] dark:text-[#A89BEF]">
                                 Ambiente #{idx + 1}
                               </span>
                                 {formData.etapa3.ambientes.length > 1 && (
@@ -1490,7 +1490,7 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
                     )}
                   </section>
 
-                  <hr className="border-[#E5E3EC] dark:border-[#26334E]" />
+                  <hr className="border-[#E5E0D6] dark:border-[#2D2736]" />
 
                   {/* 3.3 Conectividade, acessos e janela de manutenção */}
                   <section className="space-y-5">
@@ -1553,7 +1553,7 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
                     />
                   </section>
 
-                  <hr className="border-[#E5E3EC] dark:border-[#26334E]" />
+                  <hr className="border-[#E5E0D6] dark:border-[#2D2736]" />
 
                   {/* 3.4 Governança Operacional (Chamado, Requisição, PRB, GMUD) */}
                   <section className="space-y-6">
@@ -1913,13 +1913,13 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
                     )}
 
                     {/* Real File Upload */}
-                    <div className="p-5 rounded-lg border border-dashed border-[#A9B3C7] dark:border-[#33446B] bg-[#F4F3F8] dark:bg-[#111B2E] space-y-4">
+                    <div className="p-5 rounded-lg border border-dashed border-[#A69FA0] dark:border-[#33446B] bg-[#F7F5F0] dark:bg-[#18141D] space-y-4">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div className="space-y-1">
-                          <p className="text-sm font-semibold text-[#172033] dark:text-white">
+                          <p className="text-sm font-semibold text-[#29252D] dark:text-white">
                             Enviar documentos e anexos
                           </p>
-                          <p className="text-xs text-[#667085] dark:text-[#A9B3C7]">
+                          <p className="text-xs text-[#77716B] dark:text-[#A69FA0]">
                             Formatos aceitos: PDF, PNG, JPG, DOCX, XLSX, CSV ou TXT (máx. 10 MB por arquivo).
                           </p>
                         </div>
@@ -1937,22 +1937,22 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
                       </div>
 
                       {portal.attachments.length > 0 && (
-                        <ul className="divide-y divide-[#E5E3EC] dark:divide-[#26334E] rounded-lg border border-[#E5E3EC] dark:border-[#26334E] bg-white dark:bg-[#141F35]">
+                        <ul className="divide-y divide-[#E5E0D6] dark:divide-[#2D2736] rounded-lg border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821]">
                           {portal.attachments.map((att) => (
                             <li key={att.id} className="px-4 py-2.5 flex items-center justify-between gap-3 text-xs">
                               <div className="flex items-center gap-2.5 min-w-0">
-                                <Paperclip className="w-3.5 h-3.5 text-[#6556BD] dark:text-[#9F91EC] shrink-0" strokeWidth={1.75} />
-                                <span className="font-medium text-[#172033] dark:text-[#E2E8F0] truncate">
+                                <Paperclip className="w-3.5 h-3.5 text-[#55449A] dark:text-[#9F91EC] shrink-0" strokeWidth={1.75} />
+                                <span className="font-medium text-[#29252D] dark:text-[#EBE6DF] truncate">
                                   {att.originalName}
                                 </span>
-                                <span className="font-mono text-[#667085] dark:text-[#A9B3C7] shrink-0">
+                                <span className="font-mono text-[#77716B] dark:text-[#A69FA0] shrink-0">
                                   {(att.sizeBytes / 1024).toFixed(1)} KB
                                 </span>
                               </div>
                               <div className="flex items-center gap-2 shrink-0">
                                 <a
                                   href={`/api/portal/${encodeURIComponent(token)}/attachments/${att.id}`}
-                                  className="text-[#51449B] dark:text-[#A89BEF] hover:underline font-medium"
+                                  className="text-[#55449A] dark:text-[#A89BEF] hover:underline font-medium"
                                 >
                                   Baixar
                                 </a>
@@ -1972,7 +1972,7 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
                     </div>
                   </section>
 
-                  <hr className="border-[#E5E3EC] dark:border-[#26334E]" />
+                  <hr className="border-[#E5E0D6] dark:border-[#2D2736]" />
 
                   <section className="space-y-5">
                     <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">
@@ -2104,34 +2104,34 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
                     </div>
                   </div>
 
-                  <hr className="border-[#E5E3EC] dark:border-[#26334E]" />
+                  <hr className="border-[#E5E0D6] dark:border-[#2D2736]" />
 
                   {/* Termo de Ciência e Concordância */}
                   <div className="space-y-5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <h2 className="font-display text-base font-bold text-[#172033] dark:text-white">
+                        <h2 className="font-display text-base font-bold text-[#29252D] dark:text-white">
                           5.2 {portal.termsConfig.title}
                         </h2>
-                        <p className="text-xs text-[#667085] dark:text-[#A9B3C7]">
+                        <p className="text-xs text-[#77716B] dark:text-[#A69FA0]">
                           Versão do Termo: <span className="font-mono font-semibold">v{portal.termsConfig.version}</span> ·
                           Leia atentamente antes de formalizar o envio.
                         </p>
                       </div>
                     </div>
 
-                    <div className="p-5 rounded-lg border border-[#E5E3EC] dark:border-[#26334E] bg-[#F4F3F8] dark:bg-[#111B2E] max-h-60 overflow-y-auto text-xs sm:text-sm leading-relaxed text-[#667085] dark:text-[#A9B3C7] whitespace-pre-line">
+                    <div className="p-5 rounded-lg border border-[#E5E0D6] dark:border-[#2D2736] bg-[#F7F5F0] dark:bg-[#18141D] max-h-60 overflow-y-auto text-xs sm:text-sm leading-relaxed text-[#77716B] dark:text-[#A69FA0] whitespace-pre-line">
                       {portal.termsConfig.body}
                     </div>
 
-                    <label className="flex items-start gap-3 p-4 rounded-lg border border-[#E5E3EC] dark:border-[#26334E] bg-[#F4F3F8] dark:bg-[#111B2E] cursor-pointer">
+                    <label className="flex items-start gap-3 p-4 rounded-lg border border-[#E5E0D6] dark:border-[#2D2736] bg-[#F7F5F0] dark:bg-[#18141D] cursor-pointer">
                       <input
                         type="checkbox"
                         checked={termsAccepted}
                         onChange={(e) => setTermsAccepted(e.target.checked)}
-                        className="mt-0.5 w-4 h-4 rounded accent-[#6556BD] cursor-pointer"
+                        className="mt-0.5 w-4 h-4 rounded accent-[#55449A] cursor-pointer"
                       />
-                      <span className="text-xs sm:text-sm font-medium text-[#172033] dark:text-[#E2E8F0] leading-relaxed">
+                      <span className="text-xs sm:text-sm font-medium text-[#29252D] dark:text-[#EBE6DF] leading-relaxed">
                         Declaro que li integralmente o Termo de Ciência e Concordância (v{portal.termsConfig.version}) e
                         confirmo que as informações prestadas neste formulário são verdadeiras e autorizadas pela empresa.
                       </span>
@@ -2171,8 +2171,8 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
                       }}
                     />
 
-                    <div className="p-4 rounded-lg bg-[#F4F3F8] dark:bg-[#111B2E] border border-[#E5E3EC] dark:border-[#26334E] text-[11px] text-[#667085] dark:text-[#A9B3C7] leading-relaxed space-y-1">
-                      <p className="font-semibold text-[#172033] dark:text-[#E2E8F0]">
+                    <div className="p-4 rounded-lg bg-[#F7F5F0] dark:bg-[#18141D] border border-[#E5E0D6] dark:border-[#2D2736] text-[11px] text-[#77716B] dark:text-[#A69FA0] leading-relaxed space-y-1">
+                      <p className="font-semibold text-[#29252D] dark:text-[#EBE6DF]">
                         Registro de integridade e rastreabilidade do aceite eletrônico
                       </p>
                       <p>
@@ -2192,11 +2192,11 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
                   </div>
 
                   {/* Step 5 Footer Actions */}
-                  <div className="pt-4 border-t border-[#E5E3EC] dark:border-[#26334E] flex flex-wrap items-center justify-between gap-4">
+                  <div className="pt-4 border-t border-[#E5E0D6] dark:border-[#2D2736] flex flex-wrap items-center justify-between gap-4">
                     <button
                       type="button"
                       onClick={handlePrevStep}
-                      className="inline-flex items-center gap-2 h-10 px-4 rounded-lg text-xs sm:text-sm font-medium border border-[#D9D6E3] dark:border-[#34415E] hover:bg-[#F8F8FB] dark:hover:bg-[#192640] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 h-10 px-4 rounded-lg text-xs sm:text-sm font-medium border border-[#D6CFC2] dark:border-[#3B3447] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
                     >
                       <ArrowLeft className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                       Voltar
@@ -2215,11 +2215,11 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
 
               {/* Steps 1 a 4 Footer Navigation */}
               {currentStep < 5 && (
-                <div className="pt-4 border-t border-[#E5E3EC] dark:border-[#26334E] flex flex-wrap items-center justify-between gap-4">
+                <div className="pt-4 border-t border-[#E5E0D6] dark:border-[#2D2736] flex flex-wrap items-center justify-between gap-4">
                   <button
                     type="button"
                     onClick={currentStep === 1 ? () => setViewMode('welcome') : handlePrevStep}
-                    className="inline-flex items-center gap-2 h-10 px-4 rounded-lg text-xs sm:text-sm font-medium border border-[#D9D6E3] dark:border-[#34415E] hover:bg-[#F8F8FB] dark:hover:bg-[#192640] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 h-10 px-4 rounded-lg text-xs sm:text-sm font-medium border border-[#D6CFC2] dark:border-[#3B3447] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
                   >
                     <ArrowLeft className="w-4 h-4" strokeWidth={1.75} />
                     {currentStep === 1 ? 'Voltar à apresentação' : 'Etapa anterior'}
@@ -2230,7 +2230,7 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
                       type="button"
                       onClick={() => handleSaveDraft(false)}
                       disabled={saving}
-                      className="inline-flex items-center gap-2 h-10 px-4 rounded-lg text-xs sm:text-sm font-medium text-[#51449B] dark:text-[#A89BEF] hover:bg-[#6556BD]/8 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 h-10 px-4 rounded-lg text-xs sm:text-sm font-medium text-[#55449A] dark:text-[#A89BEF] hover:bg-[#55449A]/8 transition-colors cursor-pointer"
                     >
                       <Save className="w-4 h-4" strokeWidth={1.75} />
                       Salvar progresso
@@ -2261,14 +2261,14 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
                   </div>
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-3">
-                      <h1 className="font-display text-xl sm:text-2xl font-bold text-[#172033] dark:text-white">
+                      <h1 className="font-display text-xl sm:text-2xl font-bold text-[#29252D] dark:text-white">
                         Onboarding Formalizado
                       </h1>
                       <StatusIndicator status={portal.status} />
                     </div>
-                    <p className="text-sm text-[#667085] dark:text-[#A9B3C7]">
+                    <p className="text-sm text-[#77716B] dark:text-[#A69FA0]">
                       Obrigado! A equipe responsável recebeu o formulário completo de{' '}
-                      <span className="font-semibold text-[#172033] dark:text-white">{portal.clientName}</span>.
+                      <span className="font-semibold text-[#29252D] dark:text-white">{portal.clientName}</span>.
                     </p>
                   </div>
                 </div>
@@ -2283,54 +2283,54 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
               </div>
 
               {portal.latestAcceptance && (
-                <div className="grid md:grid-cols-12 gap-6 pt-5 border-t border-[#E5E3EC] dark:border-[#26334E]">
+                <div className="grid md:grid-cols-12 gap-6 pt-5 border-t border-[#E5E0D6] dark:border-[#2D2736]">
                   <div className="md:col-span-7 space-y-3 text-xs">
-                    <h2 className="font-display text-sm font-semibold text-[#172033] dark:text-white">
+                    <h2 className="font-display text-sm font-semibold text-[#29252D] dark:text-white">
                       Evidências do Aceite Eletrônico (v{portal.latestAcceptance.versionNumber})
                     </h2>
                     <dl className="grid sm:grid-cols-2 gap-3">
                       <div>
-                        <dt className="text-[#667085] dark:text-[#A9B3C7]">Signatário</dt>
-                        <dd className="font-semibold text-[#172033] dark:text-white">
+                        <dt className="text-[#77716B] dark:text-[#A69FA0]">Signatário</dt>
+                        <dd className="font-semibold text-[#29252D] dark:text-white">
                           {portal.latestAcceptance.signerName}
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-[#667085] dark:text-[#A9B3C7]">Cargo / Função</dt>
-                        <dd className="font-semibold text-[#172033] dark:text-white">
+                        <dt className="text-[#77716B] dark:text-[#A69FA0]">Cargo / Função</dt>
+                        <dd className="font-semibold text-[#29252D] dark:text-white">
                           {portal.latestAcceptance.signerRole}
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-[#667085] dark:text-[#A9B3C7]">E-mail confirmado</dt>
-                        <dd className="font-medium text-[#172033] dark:text-[#E2E8F0]">
+                        <dt className="text-[#77716B] dark:text-[#A69FA0]">E-mail confirmado</dt>
+                        <dd className="font-medium text-[#29252D] dark:text-[#EBE6DF]">
                           {portal.latestAcceptance.signerEmail}
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-[#667085] dark:text-[#A9B3C7]">Data e horário do envio</dt>
-                        <dd className="font-mono text-[#172033] dark:text-[#E2E8F0]">
+                        <dt className="text-[#77716B] dark:text-[#A69FA0]">Data e horário do envio</dt>
+                        <dd className="font-mono text-[#29252D] dark:text-[#EBE6DF]">
                           {new Date(portal.latestAcceptance.submittedAt).toLocaleString('pt-BR')}
                         </dd>
                       </div>
                       <div className="sm:col-span-2">
-                        <dt className="text-[#667085] dark:text-[#A9B3C7]">Hash de integridade (SHA-256)</dt>
-                        <dd className="font-mono text-[11px] break-all text-[#667085] dark:text-[#A9B3C7]">
+                        <dt className="text-[#77716B] dark:text-[#A69FA0]">Hash de integridade (SHA-256)</dt>
+                        <dd className="font-mono text-[11px] break-all text-[#77716B] dark:text-[#A69FA0]">
                           {portal.latestAcceptance.payloadSha256}
                         </dd>
                       </div>
                     </dl>
                   </div>
                   <div className="md:col-span-5 space-y-2">
-                    <p className="text-xs font-semibold text-[#172033] dark:text-[#E2E8F0]">Assinatura vinculada</p>
-                    <div className="rounded-lg border border-[#E5E3EC] dark:border-[#26334E] bg-white p-3">
+                    <p className="text-xs font-semibold text-[#29252D] dark:text-[#EBE6DF]">Assinatura vinculada</p>
+                    <div className="rounded-lg border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] p-3">
                       <img
                         src={portal.latestAcceptance.signatureDataUrl}
                         alt="Assinatura eletrônica do responsável"
                         className="w-full h-28 object-contain"
                       />
                     </div>
-                    <p className="text-[11px] text-[#667085] dark:text-[#A9B3C7]">
+                    <p className="text-[11px] text-[#77716B] dark:text-[#A69FA0]">
                       Termo v{portal.latestAcceptance.termsVersion} aceito em{' '}
                       {new Date(portal.latestAcceptance.acceptedAt).toLocaleString('pt-BR')}.
                     </p>
@@ -2338,8 +2338,8 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
                 </div>
               )}
 
-              <div className="ic-surface-subtle p-4 flex items-center gap-3 text-xs text-[#667085] dark:text-[#A9B3C7]">
-                <ShieldCheck className="w-5 h-5 text-[#6556BD] dark:text-[#9F91EC] shrink-0" strokeWidth={1.75} />
+              <div className="ic-surface-subtle p-4 flex items-center gap-3 text-xs text-[#77716B] dark:text-[#A69FA0]">
+                <ShieldCheck className="w-5 h-5 text-[#55449A] dark:text-[#9F91EC] shrink-0" strokeWidth={1.75} />
                 <span>
                   Caso a equipe responsável solicite alguma complementação ou ajuste, este mesmo link será reaberto
                   automaticamente para edição mantendo o histórico da versão anterior.
@@ -2350,23 +2350,23 @@ export function ClientPortalPage({ token, theme, onToggleTheme, onNavigate }: Cl
         )}
       </main>
 
-      <footer className="border-t border-[#E5E3EC] dark:border-[#26334E] bg-white dark:bg-[#0D1526] py-6">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4 text-xs text-[#667085] dark:text-[#A9B3C7]">
+      <footer className="border-t border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#141118] py-6">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4 text-xs text-[#77716B] dark:text-[#A69FA0]">
           <span>Onboard360 · Gestão completa do onboarding</span>
           <div className="flex flex-wrap items-center gap-4">
-            <button type="button" onClick={() => onNavigate('/privacidade')} className="hover:text-[#172033] dark:hover:text-white hover:underline cursor-pointer">
+            <button type="button" onClick={() => onNavigate('/privacidade')} className="hover:text-[#29252D] dark:hover:text-white hover:underline cursor-pointer">
               Política de Privacidade
             </button>
-            <button type="button" onClick={() => onNavigate('/termos')} className="hover:text-[#172033] dark:hover:text-white hover:underline cursor-pointer">
+            <button type="button" onClick={() => onNavigate('/termos')} className="hover:text-[#29252D] dark:hover:text-white hover:underline cursor-pointer">
               Termos de Uso
             </button>
-            <button type="button" onClick={() => onNavigate('/cookies')} className="hover:text-[#172033] dark:hover:text-white hover:underline cursor-pointer">
+            <button type="button" onClick={() => onNavigate('/cookies')} className="hover:text-[#29252D] dark:hover:text-white hover:underline cursor-pointer">
               Cookies
             </button>
             <button
               type="button"
               onClick={openManager}
-              className="font-semibold text-[#51449B] dark:text-[#A89BEF] hover:underline cursor-pointer"
+              className="font-semibold text-[#55449A] dark:text-[#A89BEF] hover:underline cursor-pointer"
             >
               Gerenciar cookies
             </button>
@@ -2402,8 +2402,8 @@ function FormField({
 }) {
   return (
     <label className="block space-y-1.5">
-      <span className="block text-xs font-semibold text-[#172033] dark:text-[#E2E8F0]">
-        {label} {required && <span className="text-[#6556BD] dark:text-[#A89BEF]" aria-hidden="true">*</span>}
+      <span className="block text-xs font-semibold text-[#29252D] dark:text-[#EBE6DF]">
+        {label} {required && <span className="text-[#55449A] dark:text-[#A89BEF]" aria-hidden="true">*</span>}
       </span>
       <input
         type={type}
@@ -2442,8 +2442,8 @@ function SelectField({
 }) {
   return (
     <label className="block space-y-1.5">
-      <span className="block text-xs font-semibold text-[#172033] dark:text-[#E2E8F0]">
-        {label} {required && <span className="text-[#6556BD] dark:text-[#A89BEF]" aria-hidden="true">*</span>}
+      <span className="block text-xs font-semibold text-[#29252D] dark:text-[#EBE6DF]">
+        {label} {required && <span className="text-[#55449A] dark:text-[#A89BEF]" aria-hidden="true">*</span>}
       </span>
       <select
         value={value}
@@ -2485,8 +2485,8 @@ function TextAreaField({
 }) {
   return (
     <label className="block space-y-1.5">
-      <span className="block text-xs font-semibold text-[#172033] dark:text-[#E2E8F0]">
-        {label} {required && <span className="text-[#6556BD] dark:text-[#A89BEF]" aria-hidden="true">*</span>}
+      <span className="block text-xs font-semibold text-[#29252D] dark:text-[#EBE6DF]">
+        {label} {required && <span className="text-[#55449A] dark:text-[#A89BEF]" aria-hidden="true">*</span>}
       </span>
       <textarea
         rows={3}
@@ -2521,8 +2521,8 @@ function YesNoField({
 }) {
   return (
     <div className="space-y-1.5">
-      <span className="block text-xs font-semibold text-[#172033] dark:text-[#E2E8F0]">
-        {label} {required && <span className="text-[#6556BD] dark:text-[#A89BEF]">*</span>}
+      <span className="block text-xs font-semibold text-[#29252D] dark:text-[#EBE6DF]">
+        {label} {required && <span className="text-[#55449A] dark:text-[#A89BEF]">*</span>}
       </span>
       <div className="grid grid-cols-2 gap-2 max-w-xs">
         {(['Sim', 'Não'] as const).map((opt) => {
@@ -2534,8 +2534,8 @@ function YesNoField({
               onClick={() => onChange(opt)}
               className={`h-10 px-4 rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
                 active
-                  ? 'border-[#6556BD] bg-[#6556BD]/10 dark:bg-[#6556BD]/20 text-[#51449B] dark:text-[#D1C9FA]'
-                  : 'border-[#D9D6E3] dark:border-[#34415E] bg-white dark:bg-[#141F35] text-[#667085] dark:text-[#A9B3C7] hover:bg-[#F8F8FB] dark:hover:bg-[#192640]'
+                  ? 'border-[#55449A] bg-[#55449A]/10 dark:bg-[#55449A]/20 text-[#55449A] dark:text-[#D1C9FA]'
+                  : 'border-[#D6CFC2] dark:border-[#3B3447] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#77716B] dark:text-[#A69FA0] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A]'
               }`}
             >
               {opt}
@@ -2563,7 +2563,7 @@ function CheckboxGrid({
 }) {
   return (
     <div className="space-y-2">
-      <span className="block text-xs font-semibold text-[#172033] dark:text-[#E2E8F0]">{label}</span>
+      <span className="block text-xs font-semibold text-[#29252D] dark:text-[#EBE6DF]">{label}</span>
       <div className="grid sm:grid-cols-2 gap-2">
         {options.map((opt) => {
           const checked = selected.includes(opt);
@@ -2574,15 +2574,15 @@ function CheckboxGrid({
               onClick={() => onToggle(opt)}
               className={`flex items-center gap-2.5 px-3.5 py-2 rounded-lg border text-left text-xs transition-colors cursor-pointer ${
                 checked
-                  ? 'border-[#6556BD] bg-[#6556BD]/10 dark:bg-[#6556BD]/20 text-[#172033] dark:text-white font-semibold'
-                  : 'border-[#E5E3EC] dark:border-[#26334E] bg-white dark:bg-[#141F35] text-[#667085] dark:text-[#A9B3C7] hover:border-[#B9C5DC] dark:hover:border-[#3A4D78]'
+                  ? 'border-[#55449A] bg-[#55449A]/10 dark:bg-[#55449A]/20 text-[#29252D] dark:text-white font-semibold'
+                  : 'border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#77716B] dark:text-[#A69FA0] hover:border-[#CFC6E8] dark:hover:border-[#463972]'
               }`}
             >
               <span
                 className={`w-4 h-4 rounded flex items-center justify-center border shrink-0 ${
                   checked
                     ? 'ic-gradient-bg border-transparent text-white'
-                    : 'border-[#A9B3C7] dark:border-[#3A4D78] bg-white dark:bg-[#12192B]'
+                    : 'border-[#A69FA0] dark:border-[#463972] bg-[#FCFBF8] dark:bg-[#18141D]'
                 }`}
               >
                 {checked && <Check className="w-3 h-3" strokeWidth={2.25} />}
@@ -2609,14 +2609,14 @@ function ReviewCard({
   return (
     <div className="ic-surface-subtle p-4 space-y-3">
       <div className="flex items-center justify-between gap-2">
-        <h3 className="font-display text-xs font-semibold text-[#172033] dark:text-white flex items-center gap-1.5">
-          <FileText className="w-3.5 h-3.5 text-[#6556BD] dark:text-[#9F91EC]" strokeWidth={1.75} />
+        <h3 className="font-display text-xs font-semibold text-[#29252D] dark:text-white flex items-center gap-1.5">
+          <FileText className="w-3.5 h-3.5 text-[#55449A] dark:text-[#9F91EC]" strokeWidth={1.75} />
           {title}
         </h3>
         <button
           type="button"
           onClick={onEdit}
-          className="text-[11px] font-semibold text-[#51449B] dark:text-[#A89BEF] hover:underline cursor-pointer"
+          className="text-[11px] font-semibold text-[#55449A] dark:text-[#A89BEF] hover:underline cursor-pointer"
         >
           Editar etapa
         </button>
@@ -2624,8 +2624,8 @@ function ReviewCard({
       <dl className="space-y-1.5 text-xs">
         {rows.map(([k, v]) => (
           <div key={k} className="flex flex-col">
-            <dt className="text-[#667085] dark:text-[#A9B3C7]">{k}</dt>
-            <dd className="font-medium text-[#172033] dark:text-[#F4F5F9] break-words">{v || 'Não informado'}</dd>
+            <dt className="text-[#77716B] dark:text-[#A69FA0]">{k}</dt>
+            <dd className="font-medium text-[#29252D] dark:text-[#F3F0EA] break-words">{v || 'Não informado'}</dd>
           </div>
         ))}
       </dl>

@@ -35,7 +35,7 @@ export function SignaturePad({ value, onChange, disabled, defaultSignerName = ''
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    ctx.strokeStyle = '#A9B3C7';
+    ctx.strokeStyle = '#A69FA0';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(24, canvas.height - 34);
@@ -117,7 +117,7 @@ export function SignaturePad({ value, onChange, disabled, defaultSignerName = ''
       if (ctx) {
         ctx.fillStyle = '#FFFFFF';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.strokeStyle = '#A9B3C7';
+        ctx.strokeStyle = '#A69FA0';
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(24, canvas.height - 34);
@@ -149,7 +149,7 @@ export function SignaturePad({ value, onChange, disabled, defaultSignerName = ''
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(0, 0, offscreen.width, offscreen.height);
 
-    ctx.strokeStyle = '#A9B3C7';
+    ctx.strokeStyle = '#A69FA0';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(24, offscreen.height - 38);
@@ -160,7 +160,7 @@ export function SignaturePad({ value, onChange, disabled, defaultSignerName = ''
     ctx.font = 'italic 36px Georgia, "Times New Roman", serif';
     ctx.fillText(trimmed.slice(0, 38), 32, 108);
 
-    ctx.fillStyle = '#667085';
+    ctx.fillStyle = '#77716B';
     ctx.font = '12px sans-serif';
     ctx.fillText(
       `Assinatura eletrônica acessível confirmada via teclado em ${new Date().toLocaleString('pt-BR')}`,
@@ -177,7 +177,7 @@ export function SignaturePad({ value, onChange, disabled, defaultSignerName = ''
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div role="tablist" aria-label="Modo de assinatura eletrônica" className="inline-flex p-1 rounded-[10px] bg-[#F8F8FB] dark:bg-[#111B2E] border border-[#E5E3EC] dark:border-[#26334E]">
+        <div role="tablist" aria-label="Modo de assinatura eletrônica" className="inline-flex p-1 rounded-[10px] bg-[#F0EDE5] dark:bg-[#18141D] border border-[#E5E0D6] dark:border-[#2D2736]">
           <button
             type="button"
             role="tab"
@@ -185,8 +185,8 @@ export function SignaturePad({ value, onChange, disabled, defaultSignerName = ''
             onClick={() => setMode('canvas')}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors duration-150 cursor-pointer ${
               mode === 'canvas'
-                ? 'bg-white dark:bg-[#141F35] text-[#172033] dark:text-white border border-[#E5E3EC] dark:border-[#34415E]'
-                : 'text-[#667085] dark:text-[#A9B3C7] hover:text-[#172033] dark:hover:text-white'
+                ? 'bg-white dark:bg-[#1C1821] text-[#29252D] dark:text-white border border-[#E5E0D6] dark:border-[#3B3447]'
+                : 'text-[#77716B] dark:text-[#A69FA0] hover:text-[#29252D] dark:hover:text-white'
             }`}
           >
             <PenTool className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
@@ -199,8 +199,8 @@ export function SignaturePad({ value, onChange, disabled, defaultSignerName = ''
             onClick={() => setMode('keyboard')}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors duration-150 cursor-pointer ${
               mode === 'keyboard'
-                ? 'bg-white dark:bg-[#141F35] text-[#172033] dark:text-white border border-[#E5E3EC] dark:border-[#34415E]'
-                : 'text-[#667085] dark:text-[#A9B3C7] hover:text-[#172033] dark:hover:text-white'
+                ? 'bg-white dark:bg-[#1C1821] text-[#29252D] dark:text-white border border-[#E5E0D6] dark:border-[#3B3447]'
+                : 'text-[#77716B] dark:text-[#A69FA0] hover:text-[#29252D] dark:hover:text-white'
             }`}
           >
             <Keyboard className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
@@ -212,7 +212,7 @@ export function SignaturePad({ value, onChange, disabled, defaultSignerName = ''
           type="button"
           onClick={handleClear}
           disabled={disabled || !hasStroke}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] text-xs font-medium text-[#667085] dark:text-[#A9B3C7] hover:bg-[#F8F8FB] dark:hover:bg-[#192640] disabled:opacity-40 cursor-pointer transition-colors"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] text-xs font-medium text-[#77716B] dark:text-[#A69FA0] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] disabled:opacity-40 cursor-pointer transition-colors"
         >
           <Eraser className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
           Limpar assinatura
@@ -221,10 +221,10 @@ export function SignaturePad({ value, onChange, disabled, defaultSignerName = ''
 
       {mode === 'canvas' ? (
         <div className="space-y-1.5">
-          <p className="text-xs text-[#667085] dark:text-[#A9B3C7]">
+          <p className="text-xs text-[#77716B] dark:text-[#A69FA0]">
             Assine no quadro abaixo com o mouse ou toque na tela. Caso prefira usar apenas o teclado, selecione a guia "Alternativa por teclado".
           </p>
-          <div className="rounded-lg overflow-hidden border border-[#D9D6E3] dark:border-[#34415E] bg-white">
+          <div className="rounded-lg overflow-hidden border border-[#D6CFC2] dark:border-[#3B3447] bg-white">
             <canvas
               ref={canvasRef}
               width={680}
@@ -239,9 +239,9 @@ export function SignaturePad({ value, onChange, disabled, defaultSignerName = ''
           </div>
         </div>
       ) : (
-        <div className="p-4 rounded-lg border border-[#E5E3EC] dark:border-[#26334E] bg-[#F4F3F8] dark:bg-[#111B2E] space-y-3">
+        <div className="p-4 rounded-lg border border-[#E5E0D6] dark:border-[#2D2736] bg-[#F7F5F0] dark:bg-[#18141D] space-y-3">
           <label htmlFor={typedId} className="block space-y-1.5">
-            <span className="block text-xs font-semibold text-[#172033] dark:text-[#E2E8F0]">
+            <span className="block text-xs font-semibold text-[#29252D] dark:text-[#EBE6DF]">
               Nome completo para assinatura eletrônica acessível
             </span>
             <input
@@ -269,9 +269,9 @@ export function SignaturePad({ value, onChange, disabled, defaultSignerName = ''
                 setKeyboardConfirmed(e.target.checked);
                 generateAccessibleSignature(typedName, e.target.checked);
               }}
-              className="mt-0.5 w-4 h-4 accent-[#6556BD] cursor-pointer"
+              className="mt-0.5 w-4 h-4 accent-[#55449A] cursor-pointer"
             />
-            <span className="text-xs text-[#667085] dark:text-[#A9B3C7] leading-relaxed">
+            <span className="text-xs text-[#77716B] dark:text-[#A69FA0] leading-relaxed">
               Confirmo via teclado que este nome representa minha assinatura eletrônica vinculada a este processo de onboarding.
             </span>
           </label>

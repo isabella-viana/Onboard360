@@ -7,95 +7,111 @@
     --font-sans: "Poppins", system-ui, -apple-system, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-    /* Refined neutral palette (Linear / Stripe / Vercel inspired) */
-    --navy-950: #0C0E14;
-    --navy-900: #11131A;
-    --navy-800: #191D28;
-    --navy-700: #232836;
+    /* Warm dark anchors */
+    --navy-950: #130F21;
+    --navy-900: #18122B;
+    --navy-800: #211938;
+    --navy-700: #2D234A;
 
-    /* Surgical violet brand accent */
-    --violet-700: #51449B;
-    --violet-600: #463A8C;
-    --violet-500: #6E5FC7;
-    --violet-200: #DCD7F4;
-    --violet-100: #F2F0FA;
-    --blue-500: #4F6FA8;
+    /* Onboard360 Warm Minimalism purple palette */
+    --violet-700: #55449A;
+    --violet-600: #40336F;
+    --violet-500: #6E5DB3;
+    --violet-200: #D5CDEA;
+    --violet-100: #ECE8F6;
+    --blue-500: #5B6B94;
 
-    --off-white: #FAFAFC;
-    --surface: #FFFFFF;
-    --surface-soft: #F6F6F9;
-    --line: #E6E6EC;
-    --line-subtle: #EFEFF3;
-    --line-violet: #CFC9EC;
-    --line-strong: #D4D4DC;
-    --text: #111318;
-    --muted: #5F6575;
-    --muted-light: #878D9E;
-    --success: #1B7A57;
-    --success-bg: #ECF7F2;
+    /* Warm cream surfaces & borders */
+    --off-white: #F7F5F0;
+    --surface: #F0EDE5;
+    --surface-elevated: #FCFBF8;
+    --surface-soft: #EDE9E0;
+    --line: #E5E0D6;
+    --line-subtle: #ECE7DE;
+    --line-violet: #C8BFE3;
+    --line-strong: #D6CFC2;
+    --input-bg: #FCFBF8;
+    --input-border: rgba(85, 68, 154, 0.36);
 
-    --shadow-sm: 0 2px 8px rgba(17, 19, 24, 0.04);
-    --shadow-lg: 0 16px 40px rgba(17, 19, 24, 0.12);
+    /* Warm typography */
+    --text: #29252D;
+    --muted: #77716B;
+    --muted-light: #96908A;
+
+    /* Semantic tones */
+    --success: #227051;
+    --success-bg: #EAF4EE;
+
+    --shadow-sm: 0 1px 3px rgba(41, 37, 45, 0.06);
+    --shadow-lg: 0 10px 28px rgba(41, 37, 45, 0.12);
 
     /* Semantic aliases */
-    --ic-violet: #51449B;
-    --ic-deep-purple: #463A8C;
-    --ic-dark-blue: #11131A;
-    --ic-navy: #111318;
-    --ic-blue: #4F6FA8;
-    --ic-gray: #5F6575;
-    --ic-border: #E6E6EC;
-    --ic-bg: #FAFAFC;
-    --ic-surface: #FFFFFF;
-    --ic-surface-subtle: #F6F6F9;
+    --ic-violet: #55449A;
+    --ic-deep-purple: #40336F;
+    --ic-dark-blue: #18122B;
+    --ic-navy: #29252D;
+    --ic-blue: #5B6B94;
+    --ic-gray: #77716B;
+    --ic-border: #E5E0D6;
+    --ic-bg: #F7F5F0;
+    --ic-surface: #FCFBF8;
+    --ic-surface-subtle: #F0EDE5;
     color-scheme: light;
   }
 
   .dark {
-    --off-white: #0D1017;
-    --surface: #131722;
-    --surface-soft: #10131C;
-    --line: #232836;
-    --line-subtle: #1B202C;
-    --line-violet: #3F396D;
-    --line-strong: #2F3647;
-    --text: #F2F3F7;
-    --muted: #9BA2B4;
-    --muted-light: #6E768A;
-    --violet-100: #1F1C36;
-    --violet-200: #332E5C;
-    --success: #4AC294;
-    --success-bg: rgba(27, 122, 87, 0.16);
-    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.25);
-    --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.5);
+    --off-white: #141118;
+    --surface: #1C1821;
+    --surface-elevated: #211C28;
+    --surface-soft: #18141D;
+    --line: #2D2736;
+    --line-subtle: #241F2C;
+    --line-violet: #463972;
+    --line-strong: #3B3447;
+    --input-bg: #17131C;
+    --input-border: rgba(179, 163, 236, 0.30);
 
-    --ic-border: #232836;
-    --ic-bg: #0D1017;
-    --ic-surface: #131722;
-    --ic-surface-subtle: #10131C;
+    --text: #F3F0EA;
+    --muted: #A69FA0;
+    --muted-light: #7B7479;
+    --violet-100: #221C35;
+    --violet-200: #382E58;
+    --success: #56BF93;
+    --success-bg: rgba(34, 112, 81, 0.18);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+    --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.48);
+
+    --ic-border: #2D2736;
+    --ic-bg: #141118;
+    --ic-surface: #1C1821;
+    --ic-surface-subtle: #18141D;
     color-scheme: dark;
   }
 
   .dark.dark-black {
     --off-white: #000000;
-    --surface: #09090B;
-    --surface-soft: #101014;
-    --line: #1F1F26;
-    --line-subtle: #17171D;
-    --line-violet: #393268;
-    --line-strong: #2C2C35;
-    --text: #F4F4F6;
-    --muted: #9A9CA8;
-    --muted-light: #686B78;
-    --violet-100: #19172E;
-    --violet-200: #2C2652;
-    --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.6);
-    --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.85);
+    --surface: #0B0A0D;
+    --surface-elevated: #110F14;
+    --surface-soft: #131116;
+    --line: #231F29;
+    --line-subtle: #1B1820;
+    --line-violet: #3E3363;
+    --line-strong: #322C3A;
+    --input-bg: #0D0B10;
+    --input-border: rgba(179, 163, 236, 0.28);
 
-    --ic-border: #1F1F26;
+    --text: #F4F1EC;
+    --muted: #A29C9E;
+    --muted-light: #746E71;
+    --violet-100: #1A1629;
+    --violet-200: #2E264A;
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.6);
+    --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.85);
+
+    --ic-border: #231F29;
     --ic-bg: #000000;
-    --ic-surface: #09090B;
-    --ic-surface-subtle: #101014;
+    --ic-surface: #0B0A0D;
+    --ic-surface-subtle: #131116;
     color-scheme: dark;
   }
 
@@ -143,16 +159,16 @@
   }
 
   :focus-visible {
-    outline: 2px solid #51449B;
+    outline: 2px solid #55449A;
     outline-offset: 2px;
   }
 
   .dark :focus-visible {
-    outline-color: #9C8EEB;
+    outline-color: #B3A3EC;
   }
 }
 
-/* Flat solid primary action button — zero gradient, zero heavy shadow */
+/* Flat solid primary action button — zero gradient, zero glow */
 .ic-gradient-bg {
   background-color: var(--violet-700);
 }
@@ -170,7 +186,7 @@
 }
 
 .dark .ic-gradient-text {
-  color: #A99DEB;
+  color: #B3A3EC;
 }
 
 /* Concentric architectural hero circle pattern */
@@ -201,7 +217,7 @@
   inset: 230px;
 }
 
-/* Landing hero animations */
+/* Landing motion keyframes */
 @keyframes ic-hero-pan {
   0%, 100% {
     transform: scale(1.03) translate3d(0, 0, 0);
@@ -268,65 +284,73 @@
 .ic-glow-breathe { animation: ic-glow-breathe 6s ease-in-out infinite; }
 .ic-beam-sweep { animation: ic-beam-sweep 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
 
-/* Flat hairline surface & input primitives */
+/* Flat Warm Minimalism surface & input primitives */
 .ic-surface {
-  background-color: var(--surface);
+  background-color: var(--surface-elevated);
   border: 1px solid var(--line);
   border-radius: 10px;
   transition: border-color 140ms ease, background-color 140ms ease;
 }
 
 .ic-surface-elevated {
-  background-color: var(--surface);
+  background-color: var(--surface-elevated);
   border: 1px solid var(--line);
   border-radius: 10px;
   transition: border-color 140ms ease, background-color 140ms ease;
 }
 
 .ic-surface-subtle {
-  background-color: var(--surface-soft);
+  background-color: var(--surface);
   border: 1px solid var(--line-subtle);
   border-radius: 8px;
 }
 
 .ic-input {
   width: 100%;
-  min-height: 2.375rem;
-  padding: 0.4375rem 0.75rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.75rem;
   border-radius: 8px;
-  border: 1px solid var(--line-strong);
-  background-color: var(--surface);
+  border: 1px solid var(--input-border);
+  background-color: var(--input-bg);
   color: var(--text);
   font-size: 0.8125rem;
   line-height: 1.4;
-  transition: border-color 140ms ease, box-shadow 140ms ease;
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
 }
 
 textarea.ic-input {
-  min-height: 5.25rem;
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem;
+  min-height: 5.5rem;
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
 }
 
 .ic-input::placeholder {
   color: var(--muted-light);
 }
 
+.ic-input:hover:not(:disabled):not(:focus) {
+  border-color: rgba(85, 68, 154, 0.55);
+}
+
+.dark .ic-input:hover:not(:disabled):not(:focus) {
+  border-color: rgba(179, 163, 236, 0.46);
+}
+
 .ic-input:focus {
   outline: none;
   border-color: var(--violet-700);
-  box-shadow: 0 0 0 2px rgba(81, 68, 155, 0.14);
+  box-shadow: 0 0 0 2px rgba(85, 68, 154, 0.14);
 }
 
 .ic-input:disabled {
   opacity: 0.6;
   cursor: not-allowed;
-  background-color: var(--surface-soft);
+  background-color: var(--surface);
 }
 
 .dark .ic-input:focus {
-  border-color: #9C8EEB;
-  box-shadow: 0 0 0 2px rgba(156, 142, 235, 0.18);
+  border-color: #B3A3EC;
+  box-shadow: 0 0 0 2px rgba(179, 163, 236, 0.18);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -339,6 +363,7 @@ textarea.ic-input {
 }
 
 /* Third Theme Mode: True Black Dark (.dark.dark-black) */
+.dark.dark-black .dark\:bg-\[\#141118\],
 .dark.dark-black .dark\:bg-\[\#0D1526\],
 .dark.dark-black .dark\:bg-\[\#0D1017\],
 .dark.dark-black .dark\:bg-\[\#0C1426\],
@@ -347,37 +372,45 @@ textarea.ic-input {
   background-color: #000000;
 }
 
+.dark.dark-black .dark\:bg-\[\#141118\]\/95,
 .dark.dark-black .dark\:bg-\[\#0D1526\]\/90,
 .dark.dark-black .dark\:bg-\[\#0D1017\]\/95 {
-  background-color: rgba(0, 0, 0, 0.94);
+  background-color: rgba(0, 0, 0, 0.96);
 }
 
+.dark.dark-black .dark\:bg-\[\#1C1821\],
+.dark.dark-black .dark\:bg-\[\#211C28\],
 .dark.dark-black .dark\:bg-\[\#141F35\],
 .dark.dark-black .dark\:bg-\[\#131722\],
 .dark.dark-black .dark\:bg-\[\#141420\],
 .dark.dark-black .dark\:bg-\[\#141322\] {
-  background-color: #09090B;
+  background-color: #0B0A0D;
 }
 
+.dark.dark-black .dark\:bg-\[\#1C1821\]\/95,
 .dark.dark-black .dark\:bg-\[\#141F35\]\/95,
 .dark.dark-black .dark\:bg-\[\#131722\]\/95,
 .dark.dark-black .dark\:bg-\[\#141F35\]\/94 {
-  background-color: rgba(9, 9, 11, 0.95);
+  background-color: rgba(11, 10, 13, 0.96);
 }
 
+.dark.dark-black .dark\:bg-\[\#18141D\],
 .dark.dark-black .dark\:bg-\[\#111B2E\],
 .dark.dark-black .dark\:bg-\[\#10131C\],
 .dark.dark-black .dark\:bg-\[\#12111D\],
 .dark.dark-black .dark\:bg-\[\#111118\],
 .dark.dark-black .ic-float-surface {
-  background-color: #101014;
+  background-color: #131116;
 }
 
+.dark.dark-black .dark\:bg-\[\#18141D\]\/70,
 .dark.dark-black .dark\:bg-\[\#111B2E\]\/60,
 .dark.dark-black .dark\:bg-\[\#10131C\]\/70 {
-  background-color: rgba(16, 16, 20, 0.72);
+  background-color: rgba(19, 17, 22, 0.78);
 }
 
+.dark.dark-black .dark\:bg-\[\#231E2A\],
+.dark.dark-black .dark\:hover\:bg-\[\#231E2A\]:hover,
 .dark.dark-black .dark\:bg-\[\#16223B\],
 .dark.dark-black .dark\:hover\:bg-\[\#16223B\]:hover,
 .dark.dark-black .dark\:bg-\[\#192640\],
@@ -387,47 +420,52 @@ textarea.ic-input {
 .dark.dark-black .dark\:bg-\[\#181628\],
 .dark.dark-black .dark\:hover\:bg-\[\#181628\]:hover,
 .dark.dark-black .dark\:bg-\[\#1B2742\] {
-  background-color: #16161C;
+  background-color: #19161E;
 }
 
+.dark.dark-black .dark\:border-\[\#2D2736\],
+.dark.dark-black .dark\:border-\[\#241F2C\],
 .dark.dark-black .dark\:border-\[\#26334E\],
 .dark.dark-black .dark\:border-\[\#232836\],
 .dark.dark-black .dark\:border-\[\#282D4D\],
 .dark.dark-black .dark\:border-\[\#2B2845\],
 .dark.dark-black .border-\[\#1E2B48\],
+.dark.dark-black .dark\:divide-\[\#2D2736\] > :not(:last-child),
+.dark.dark-black .dark\:divide-\[\#241F2C\] > :not(:last-child),
 .dark.dark-black .dark\:divide-\[\#26334E\] > :not(:last-child),
 .dark.dark-black .dark\:divide-\[\#232836\] > :not(:last-child),
 .dark.dark-black .dark\:divide-\[\#1B202C\] > :not(:last-child),
 .dark.dark-black .dark\:divide-\[\#282D4D\] > :not(:last-child) {
-  border-color: #1F1F26;
+  border-color: #231F29;
 }
 
+.dark.dark-black .dark\:border-\[\#3B3447\],
 .dark.dark-black .dark\:border-\[\#34415E\],
 .dark.dark-black .dark\:border-\[\#2F3647\],
 .dark.dark-black .dark\:border-\[\#2C3B5C\],
 .dark.dark-black .dark\:border-\[\#3E3970\] {
-  border-color: #2E2E38;
+  border-color: #322C3A;
 }
 
 .dark.dark-black .ic-float-surface {
-  background-color: rgba(10, 10, 14, 0.96);
-  border-color: #27272F;
+  background-color: #0B0A0D;
+  border-color: #231F29;
 }
 
 .dark.dark-black .ic-audit-header {
-  background-color: #09090B;
-  border-color: #24242E;
+  background-color: #0B0A0D;
+  border-color: #231F29;
 }
 
 .dark.dark-black .ic-hero-scrim-main {
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.95) 0%, rgba(4, 4, 7, 0.86) 52%, rgba(7, 7, 11, 0.62) 100%);
+  background: rgba(0, 0, 0, 0.86);
 }
 
 .dark.dark-black .ic-hero-scrim-bottom {
-  background: linear-gradient(0deg, rgba(0, 0, 0, 0.94) 0%, transparent 55%, rgba(0, 0, 0, 0.56) 100%);
+  background: rgba(0, 0, 0, 0.45);
 }
 
 .dark.dark-black .ic-hero-callout {
-  background-color: rgba(6, 6, 9, 0.84);
+  background-color: rgba(11, 10, 13, 0.92);
   border-color: rgba(255, 255, 255, 0.14);
 }
