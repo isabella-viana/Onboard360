@@ -14,9 +14,9 @@ export function Onboard360Mark({
   animated?: boolean;
   arrowOnlySpin?: boolean;
 }) {
-  const primaryArc = onDark ? '#9B8AE8' : '#55449A';
-  const secondaryArrow = onDark ? '#C7B9F4' : '#7C6BD6';
-  const textFill = onDark ? '#F3F0EA' : '#55449A';
+  const primaryArc = onDark ? '#23C9AF' : '#00A88F';
+  const secondaryArrow = onDark ? '#6E92F2' : '#365FD6';
+  const textFill = onDark ? '#FFFFFF' : '#17243B';
 
   return (
     <svg
@@ -26,7 +26,7 @@ export function Onboard360Mark({
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
-      {/* Outer wrap-around 360 arrow */}
+      {/* Outer wrap-around 360 arrow in Jade */}
       <g
         className={animated || arrowOnlySpin ? 'o360-spin-slow' : undefined}
         style={{ transformOrigin: '30.5px 31.8px' }}
@@ -43,10 +43,8 @@ export function Onboard360Mark({
         />
       </g>
 
-      {/* Secondary rising curved arrow */}
-      <g
-        className={animated ? 'o360-arrow-lift' : undefined}
-      >
+      {/* Secondary rising curved arrow in Electric Blue */}
+      <g className={animated ? 'o360-arrow-lift' : undefined}>
         <path
           d="M27.6 48.2C36.8 47.8 44.3 40.9 45.6 31.2L45.9 27.2"
           stroke={secondaryArrow}
@@ -59,7 +57,7 @@ export function Onboard360Mark({
         />
       </g>
 
-      {/* Clean 360 core typography (stays upright while arrows rotate) */}
+      {/* Clean 360 core typography in Navy / White */}
       <text
         x="29.5"
         y="36.2"
@@ -116,13 +114,13 @@ export function BrandLogo({
         <span className="inline-flex items-baseline leading-none">
           <span
             className={`font-display tracking-[-0.03em] transition-opacity duration-150 group-hover:opacity-90 ${textClass} font-semibold ${
-              onDark ? 'text-[#F3F0EA]' : 'text-[#29252D] dark:text-[#F3F0EA]'
+              onDark ? 'text-[#FFFFFF]' : 'text-[#17243B] dark:text-[#FFFFFF]'
             }`}
           >
             Onboard
             <span
               className={`font-semibold ${
-                onDark ? 'text-[#B3A3EC]' : 'text-[#55449A] dark:text-[#B3A3EC]'
+                onDark ? 'text-[#23C9AF]' : 'text-[#00A88F] dark:text-[#23C9AF]'
               }`}
             >
               360
@@ -132,7 +130,7 @@ export function BrandLogo({
       ) : !showIcon ? (
         <span
           className={`font-display text-[15px] tracking-[-0.03em] leading-none font-semibold ${
-            onDark ? 'text-[#B3A3EC]' : 'text-[#55449A] dark:text-[#B3A3EC]'
+            onDark ? 'text-[#23C9AF]' : 'text-[#00A88F] dark:text-[#23C9AF]'
           }`}
         >
           360
@@ -147,7 +145,7 @@ export function BrandLogo({
         type="button"
         onClick={onClick}
         title={title}
-        className="inline-flex items-center cursor-pointer rounded-[8px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#55449A]"
+        className="inline-flex items-center cursor-pointer rounded-[8px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A88F]"
       >
         {content}
       </button>
@@ -179,7 +177,7 @@ export function ThemeToggle({
     <div
       role="group"
       aria-label="Selecionar tema da interface"
-      className="inline-flex items-center p-0.5 gap-0.5 rounded-[8px] border border-[#E5E0D6] dark:border-[#2D2736] bg-[#F0EDE5] dark:bg-[#1C1821] shrink-0"
+      className="inline-flex items-center p-0.5 gap-0.5 rounded-[8px] border border-[#D4DFDA] dark:border-[#273957] bg-[#DCE9E4] dark:bg-[#121D31] shrink-0"
     >
       {THEME_OPTIONS.map(({ id, label, title, Icon }) => {
         const active = theme === id;
@@ -191,10 +189,10 @@ export function ThemeToggle({
             aria-pressed={active}
             aria-label={title}
             title={title}
-            className={`inline-flex items-center gap-1.5 h-7 px-2 rounded-[6px] text-[11px] font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#55449A] ${
+            className={`inline-flex items-center gap-1.5 h-7 px-2 rounded-[6px] text-[11px] font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A88F] ${
               active
-                ? 'bg-[#55449A] text-white'
-                : 'text-[#77716B] dark:text-[#A69FA0] hover:text-[#29252D] dark:hover:text-[#F3F0EA] hover:bg-[#FCFBF8] dark:hover:bg-[#231E2A]'
+                ? 'bg-[#17243B] dark:bg-[#00A88F] text-white'
+                : 'text-[#4B5B63] dark:text-[#A4B5C7] hover:text-[#17243B] dark:hover:text-[#FFFFFF] hover:bg-[#FFFFFF] dark:hover:bg-[#1F304D]'
             }`}
           >
             <Icon className="w-3.5 h-3.5 shrink-0" strokeWidth={1.85} aria-hidden="true" />

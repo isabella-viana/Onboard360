@@ -78,21 +78,21 @@ export function DashboardCharts({
       key: 'group_waiting_client',
       label: 'Aguardando cliente',
       count: waitingClientCount,
-      color: '#55449A',
+      color: '#00A88F',
       filter: 'group_waiting_client',
     },
     {
       key: 'group_in_review',
       label: 'Análise e triagem',
       count: inReviewCount,
-      color: '#5B6B94',
+      color: '#365FD6',
       filter: 'group_in_review',
     },
     {
       key: 'group_finished',
       label: 'Aprovados e concluídos',
       count: finishedCount,
-      color: '#227051',
+      color: '#17243B',
       filter: 'group_finished',
     },
     {
@@ -119,14 +119,14 @@ export function DashboardCharts({
       >
         <div className="flex items-baseline justify-between gap-3">
           <div className="min-w-0">
-            <h2 className="font-display text-[13px] font-semibold text-[#29252D] dark:text-[#F3F0EA]">
+            <h2 className="font-display text-[13px] font-semibold text-[#17243B] dark:text-[#FFFFFF]">
               Distribuição por etapa
             </h2>
-            <p className="text-[11px] text-[#96908A] dark:text-[#7B7479] mt-0.5">
+            <p className="text-[11px] text-[#5C646C] dark:text-[#A4B5C7] mt-0.5">
               Clique em uma barra para filtrar a listagem
             </p>
           </div>
-          <span className="text-[11px] font-mono font-medium text-[#77716B] dark:text-[#A69FA0] tabular-nums shrink-0">
+          <span className="text-[11px] font-mono font-medium text-[#5C646C] dark:text-[#A4B5C7] tabular-nums shrink-0">
             {totalCount} total
           </span>
         </div>
@@ -143,28 +143,28 @@ export function DashboardCharts({
                   type="button"
                   onClick={() => onSelectFilter(isSelected ? 'all' : st)}
                   title={`${ONBOARDING_STATUS_META[st].label}: ${count}`}
-                  className={`w-full text-left px-2 py-1 rounded-[6px] transition-colors cursor-pointer ${
+                  className={`w-full text-left px-2 py-1 rounded-[8px] transition-colors cursor-pointer ${
                     isSelected
-                      ? 'bg-[#ECE8F6] dark:bg-[#241E39]'
-                      : 'hover:bg-[#F7F5F0] dark:hover:bg-[#211C28]'
+                      ? 'bg-[#DCE9E4] dark:bg-[#0D3834]'
+                      : 'hover:bg-[#EBF2EF] dark:hover:bg-[#1F304D]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 text-xs mb-1">
-                    <span className={`truncate ${isSelected ? 'font-medium text-[#55449A] dark:text-[#C7B9F4]' : 'text-[#3D373D] dark:text-[#DDD7D4]'}`}>
+                    <span className={`truncate ${isSelected ? 'font-semibold text-[#006E5E] dark:text-[#34D1B8]' : 'text-[#30343B] dark:text-[#DCE6F0]'}`}>
                       {STAGE_SHORT_LABELS[st]}
                     </span>
-                    <span className="font-mono text-[11px] text-[#77716B] dark:text-[#A69FA0] tabular-nums shrink-0">
+                    <span className="font-mono text-[11px] text-[#5C646C] dark:text-[#A4B5C7] tabular-nums shrink-0">
                       {count}
                     </span>
                   </div>
-                  <div className="h-1.5 w-full rounded-[3px] bg-[#ECE7DE] dark:bg-[#26212E] overflow-hidden">
+                  <div className="h-1.5 w-full rounded-full bg-[#DCE9E4] dark:bg-[#223452] overflow-hidden">
                     <div
                       style={{ width: `${widthPct}%` }}
-                      className={`h-full rounded-[3px] transition-all duration-200 ${
+                      className={`h-full rounded-full transition-all duration-200 ${
                         isSelected
-                          ? 'bg-[#55449A] dark:bg-[#9C8AD9]'
+                          ? 'bg-[#00A88F] dark:bg-[#34D1B8]'
                           : count > 0
-                            ? 'bg-[#55449A]/80 dark:bg-[#7A6DC8]'
+                            ? 'bg-[#00A88F]/85 dark:bg-[#00A88F]'
                             : 'bg-transparent'
                       }`}
                     />
@@ -182,10 +182,10 @@ export function DashboardCharts({
               >
                 {[maxStageCount, Math.ceil(maxStageCount / 2), 0].map((tick, idx) => (
                   <div key={idx} className="flex items-center gap-2">
-                    <span className="w-5 text-right text-[10px] font-mono text-[#96908A] dark:text-[#7B7479] tabular-nums shrink-0">
+                    <span className="w-5 text-right text-[10px] font-mono text-[#7E868C] dark:text-[#758AA1] tabular-nums shrink-0">
                       {tick}
                     </span>
-                    <div className="flex-1 border-b border-[#ECE7DE] dark:border-[#26212E]" />
+                    <div className="flex-1 border-b border-[#E2EAE6] dark:border-[#1E2E47]" />
                   </div>
                 ))}
               </div>
@@ -208,10 +208,10 @@ export function DashboardCharts({
                       <span
                         className={`text-[10.5px] font-mono tabular-nums transition-colors ${
                           isSelected
-                            ? 'text-[#55449A] dark:text-[#C7B9F4] font-semibold'
+                            ? 'text-[#006E5E] dark:text-[#34D1B8] font-semibold'
                             : count > 0
-                              ? 'text-[#3D373D] dark:text-[#DDD7D4] font-medium'
-                              : 'text-[#9C958E] dark:text-[#6E676C]'
+                              ? 'text-[#30343B] dark:text-[#DCE6F0] font-medium'
+                              : 'text-[#8C9499] dark:text-[#65798E]'
                         }`}
                       >
                         {count}
@@ -221,10 +221,10 @@ export function DashboardCharts({
                           style={{ height: `${barHeightPct}%` }}
                           className={`w-full rounded-t-[4px] transition-colors duration-150 ${
                             isSelected
-                              ? 'bg-[#55449A] dark:bg-[#B3A3EC]'
+                              ? 'bg-[#365FD6] dark:bg-[#6E92F2]'
                               : count > 0
-                                ? 'bg-[#55449A]/80 dark:bg-[#7A6DC8] group-hover:bg-[#55449A] dark:group-hover:bg-[#B3A3EC]'
-                                : 'bg-[#E5E0D6] dark:bg-[#26212E]'
+                                ? 'bg-[#00A88F] group-hover:bg-[#008773] dark:bg-[#00A88F] dark:group-hover:bg-[#34D1B8]'
+                                : 'bg-[#DCE9E4] dark:bg-[#223452]'
                           }`}
                         />
                       </div>
@@ -247,8 +247,8 @@ export function DashboardCharts({
                       useCompactLabels ? 'break-words' : 'truncate'
                     } ${
                       isSelected
-                        ? 'text-[#55449A] dark:text-[#C7B9F4] font-medium'
-                        : 'text-[#77716B] dark:text-[#9A9395] hover:text-[#29252D] dark:hover:text-[#F3F0EA]'
+                        ? 'text-[#365FD6] dark:text-[#6E92F2] font-semibold'
+                        : 'text-[#5C646C] dark:text-[#A4B5C7] hover:text-[#17243B] dark:hover:text-[#FFFFFF]'
                     }`}
                   >
                     {STAGE_SHORT_LABELS[st]}
@@ -267,10 +267,10 @@ export function DashboardCharts({
       >
         <div className="flex items-baseline justify-between gap-2">
           <div>
-            <h2 className="font-display text-[13px] font-semibold text-[#29252D] dark:text-[#F3F0EA]">
+            <h2 className="font-display text-[13px] font-semibold text-[#17243B] dark:text-[#FFFFFF]">
               Composição por status
             </h2>
-            <p className="text-[11px] text-[#96908A] dark:text-[#7B7479] mt-0.5">
+            <p className="text-[11px] text-[#5C646C] dark:text-[#A4B5C7] mt-0.5">
               Proporção atual da fila
             </p>
           </div>
@@ -278,7 +278,7 @@ export function DashboardCharts({
             <button
               type="button"
               onClick={() => onSelectFilter('all')}
-              className="text-[11px] font-medium text-[#55449A] dark:text-[#B3A3EC] hover:underline cursor-pointer shrink-0"
+              className="text-[11px] font-medium text-[#365FD6] dark:text-[#6E92F2] hover:underline cursor-pointer shrink-0"
             >
               Limpar
             </button>
@@ -295,7 +295,7 @@ export function DashboardCharts({
                 fill="transparent"
                 stroke="currentColor"
                 strokeWidth="12"
-                className="text-[#ECE7DE] dark:text-[#26212E]"
+                className="text-[#DCE9E4] dark:text-[#223452]"
               />
               {donutTotal > 0 &&
                 donutSegments.map((seg) => {
@@ -322,16 +322,16 @@ export function DashboardCharts({
                 })}
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
-              <span className="font-display text-xl font-semibold text-[#29252D] dark:text-[#F3F0EA] tabular-nums leading-none">
+              <span className="font-display text-xl font-semibold text-[#17243B] dark:text-[#FFFFFF] tabular-nums leading-none">
                 {totalCount}
               </span>
-              <span className="text-[10.5px] text-[#96908A] dark:text-[#7B7479] mt-1">
+              <span className="text-[10.5px] text-[#5C646C] dark:text-[#A4B5C7] mt-1">
                 registros
               </span>
             </div>
           </div>
 
-          <div className="flex-1 w-full min-w-0 divide-y divide-[#ECE7DE] dark:divide-[#241F2C]">
+          <div className="flex-1 w-full min-w-0 divide-y divide-[#E2EAE6] dark:divide-[#1E2E47]">
             {donutSegments.map((seg) => {
               const pct = donutTotal > 0 ? Math.round((seg.count / donutTotal) * 100) : 0;
               const isActive = statusFilter === seg.filter;
@@ -342,8 +342,8 @@ export function DashboardCharts({
                   onClick={() => onSelectFilter(isActive ? 'all' : seg.filter)}
                   className={`w-full flex items-center justify-between gap-2.5 px-2 py-2 text-xs transition-colors cursor-pointer ${
                     isActive
-                      ? 'bg-[#ECE8F6] dark:bg-[#241E39]'
-                      : 'hover:bg-[#F7F5F0] dark:hover:bg-[#211C28]'
+                      ? 'bg-[#DCE9E4] dark:bg-[#0D3834]'
+                      : 'hover:bg-[#EBF2EF] dark:hover:bg-[#1F304D]'
                   }`}
                 >
                   <span className="flex items-center gap-2 min-w-0">
@@ -352,13 +352,13 @@ export function DashboardCharts({
                       style={{ backgroundColor: seg.color }}
                       aria-hidden="true"
                     />
-                    <span className={`truncate ${isActive ? 'font-medium text-[#55449A] dark:text-[#C7B9F4]' : 'text-[#3D373D] dark:text-[#DDD7D4]'}`}>
+                    <span className={`truncate ${isActive ? 'font-semibold text-[#006E5E] dark:text-[#34D1B8]' : 'text-[#30343B] dark:text-[#DCE6F0]'}`}>
                       {seg.label}
                     </span>
                   </span>
                   <span className="flex items-center gap-2 shrink-0 font-mono tabular-nums text-[11px]">
-                    <span className="text-[#96908A] dark:text-[#7B7479]">{seg.count}</span>
-                    <span className="font-medium text-[#29252D] dark:text-[#F3F0EA] min-w-[30px] text-right">
+                    <span className="text-[#5C646C] dark:text-[#A4B5C7]">{seg.count}</span>
+                    <span className="font-semibold text-[#17243B] dark:text-[#FFFFFF] min-w-[30px] text-right">
                       {pct}%
                     </span>
                   </span>

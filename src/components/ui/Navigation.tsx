@@ -10,24 +10,24 @@ export interface BreadcrumbItem {
 
 export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
   return (
-    <nav aria-label="Caminho de navegação" className="flex items-center gap-1.5 text-xs text-[#77716B] dark:text-[#A69FA0] min-w-0">
+    <nav aria-label="Caminho de navegação" className="flex items-center gap-1.5 text-xs text-[#5C646C] dark:text-[#A4B5C7] min-w-0">
       {items.map((item, idx) => {
         const isLast = idx === items.length - 1;
         return (
           <React.Fragment key={`${item.label}-${idx}`}>
-            {idx > 0 && <ChevronRight className="w-3 h-3 shrink-0 text-[#96908A] dark:text-[#7B7479]" strokeWidth={1.75} aria-hidden="true" />}
+            {idx > 0 && <ChevronRight className="w-3 h-3 shrink-0 text-[#7E868C] dark:text-[#758AA1]" strokeWidth={1.75} aria-hidden="true" />}
             {item.onClick && !isLast ? (
               <button
                 type="button"
                 onClick={item.onClick}
-                className="hover:text-[#29252D] dark:hover:text-[#F3F0EA] font-normal transition-colors truncate cursor-pointer"
+                className="hover:text-[#17243B] dark:hover:text-[#FFFFFF] font-normal transition-colors truncate cursor-pointer"
               >
                 {item.label}
               </button>
             ) : (
               <span
                 className={`truncate ${
-                  isLast ? 'font-medium text-[#29252D] dark:text-[#F3F0EA]' : 'font-normal'
+                  isLast ? 'font-medium text-[#17243B] dark:text-[#FFFFFF]' : 'font-normal'
                 }`}
               >
                 {item.label}
@@ -52,14 +52,14 @@ export function PageHeader({
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-4 border-b border-[#E5E0D6] dark:border-[#2D2736]">
+    <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-4 border-b border-[#D4DFDA] dark:border-[#273957]">
       <div className="space-y-1 min-w-0">
         {breadcrumbs && breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
-        <h1 className="font-display text-[20px] sm:text-[22px] font-semibold tracking-[-0.025em] text-[#29252D] dark:text-[#F3F0EA] text-balance leading-snug">
+        <h1 className="font-display text-[20px] sm:text-[22px] font-semibold tracking-[-0.025em] text-[#17243B] dark:text-[#FFFFFF] text-balance leading-snug">
           {title}
         </h1>
         {description && (
-          <p className="text-xs font-normal text-[#77716B] dark:text-[#A69FA0] max-w-2xl leading-relaxed">
+          <p className="text-xs font-normal text-[#5C646C] dark:text-[#A4B5C7] max-w-2xl leading-relaxed">
             {description}
           </p>
         )}
@@ -106,7 +106,7 @@ export function Sidebar<T extends string>({
     return (
       <>
         <div
-          className={`h-14 border-b border-white/[0.08] flex items-center shrink-0 ${
+          className={`h-14 border-b border-white/[0.09] flex items-center shrink-0 ${
             isCompact ? 'justify-center px-2' : 'justify-between px-4'
           }`}
         >
@@ -123,7 +123,7 @@ export function Sidebar<T extends string>({
               type="button"
               onClick={onCloseMobile}
               aria-label="Fechar menu"
-              className="p-1.5 rounded-[6px] text-[#A9A2B8] hover:text-white hover:bg-white/[0.07] transition-colors cursor-pointer"
+              className="p-1.5 rounded-[8px] text-[#9BB0C7] hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" strokeWidth={1.65} />
             </button>
@@ -134,7 +134,7 @@ export function Sidebar<T extends string>({
                 onClick={onToggleCollapse}
                 aria-label="Recolher menu lateral"
                 title="Recolher menu lateral"
-                className="p-1.5 rounded-[6px] text-[#8F87A3] hover:text-white hover:bg-white/[0.07] transition-colors cursor-pointer"
+                className="p-1.5 rounded-[8px] text-[#8FA5BD] hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
               >
                 <PanelLeftClose className="w-3.5 h-3.5" strokeWidth={1.65} />
               </button>
@@ -150,7 +150,7 @@ export function Sidebar<T extends string>({
                 onClick={onToggleCollapse}
                 aria-label="Expandir menu lateral"
                 title="Expandir menu lateral"
-                className="p-1.5 rounded-[6px] text-[#A9A2B8] hover:text-white hover:bg-white/[0.07] transition-colors cursor-pointer"
+                className="p-1.5 rounded-[8px] text-[#9BB0C7] hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
               >
                 <PanelLeftOpen className="w-3.5 h-3.5" strokeWidth={1.65} />
               </button>
@@ -175,20 +175,20 @@ export function Sidebar<T extends string>({
                   isCompact ? 'justify-center px-2' : 'justify-between gap-2 px-3'
                 } rounded-[8px] text-[12.5px] transition-colors duration-150 cursor-pointer ${
                   active
-                    ? 'bg-[#55449A]/35 text-[#F3F0EA] font-medium'
-                    : 'font-normal text-[#AEA7BE] hover:bg-white/[0.05] hover:text-[#F3F0EA]'
+                    ? 'bg-[#00A88F]/20 text-[#FFFFFF] font-medium'
+                    : 'font-normal text-[#AEC0D4] hover:bg-white/[0.06] hover:text-[#FFFFFF]'
                 }`}
               >
                 {active && !isCompact && (
                   <span
                     aria-hidden="true"
-                    className="absolute left-0 top-2 bottom-2 w-[2px] rounded-full bg-[#B5A6EE]"
+                    className="absolute left-0 top-2 bottom-2 w-[2.5px] rounded-full bg-[#00A88F]"
                   />
                 )}
                 <span className="flex items-center gap-2.5 min-w-0">
                   <Icon
                     className={`w-3.5 h-3.5 shrink-0 ${
-                      active ? 'text-[#C7B9F4]' : 'text-[#8F87A3]'
+                      active ? 'text-[#23C9AF]' : 'text-[#8FA5BD]'
                     }`}
                     strokeWidth={1.75}
                     aria-hidden="true"
@@ -199,8 +199,8 @@ export function Sidebar<T extends string>({
                   <span
                     className={`font-mono text-[10px] font-medium tabular-nums shrink-0 px-2 py-0.5 rounded-full ${
                       active
-                        ? 'bg-white/[0.14] text-white'
-                        : 'bg-white/[0.07] text-[#B8B1C6]'
+                        ? 'bg-[#00A88F] text-white'
+                        : 'bg-white/[0.09] text-[#C5D3E2]'
                     }`}
                   >
                     {nav.badgeCount}
@@ -211,13 +211,13 @@ export function Sidebar<T extends string>({
           })}
         </nav>
 
-        <div className="p-3 border-t border-white/[0.08] space-y-2 shrink-0">
+        <div className="p-3 border-t border-white/[0.09] space-y-2 shrink-0">
           {!isCompact ? (
             <div className="flex items-center gap-2.5 px-1 py-0.5">
               <InitialsAvatar name={userSummary.name} tone="sidebar" size="md" />
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-medium text-[#F3F0EA] truncate">{userSummary.name}</p>
-                <p className="text-[11px] font-normal text-[#938BA6] truncate">{userSummary.roleLabel}</p>
+                <p className="text-xs font-medium text-[#FFFFFF] truncate">{userSummary.name}</p>
+                <p className="text-[11px] font-normal text-[#8FA5BD] truncate">{userSummary.roleLabel}</p>
               </div>
             </div>
           ) : (
@@ -230,7 +230,7 @@ export function Sidebar<T extends string>({
             onClick={onLogout}
             title={isCompact ? 'Sair da conta' : undefined}
             aria-label="Sair da conta"
-            className="w-full h-8 inline-flex items-center justify-center gap-1.5 px-2.5 rounded-[8px] text-xs font-medium border border-white/[0.1] text-[#C4BDD3] hover:bg-white/[0.07] hover:text-white transition-colors cursor-pointer"
+            className="w-full h-8 inline-flex items-center justify-center gap-1.5 px-2.5 rounded-[8px] text-xs font-medium border border-white/[0.12] text-[#C5D3E2] hover:bg-white/[0.08] hover:text-white transition-colors cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5 shrink-0" strokeWidth={1.65} aria-hidden="true" />
             {!isCompact && <span>Sair</span>}
@@ -243,7 +243,7 @@ export function Sidebar<T extends string>({
   return (
     <>
       <aside
-        className={`hidden lg:flex flex-col border-r border-white/[0.08] bg-[#18122B] dark:bg-[#0D0A14] transition-[width] duration-200 shrink-0 sticky top-0 h-screen ${
+        className={`hidden lg:flex flex-col border-r border-white/[0.08] bg-[#17243B] dark:bg-[#101A2C] transition-[width] duration-200 shrink-0 sticky top-0 h-screen ${
           collapsed ? 'w-[64px]' : 'w-[244px]'
         }`}
       >
@@ -252,8 +252,8 @@ export function Sidebar<T extends string>({
 
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex" role="dialog" aria-modal="true" aria-label="Menu de navegação">
-          <div className="fixed inset-0 bg-black/60" onClick={onCloseMobile} />
-          <aside className="relative z-10 w-[252px] max-w-[85vw] h-full bg-[#18122B] dark:bg-[#0D0A14] border-r border-white/[0.09] flex flex-col">
+          <div className="fixed inset-0 bg-[#101A2C]/65" onClick={onCloseMobile} />
+          <aside className="relative z-10 w-[252px] max-w-[85vw] h-full bg-[#17243B] dark:bg-[#101A2C] border-r border-white/[0.1] flex flex-col">
             {renderNavBody(true)}
           </aside>
         </div>
@@ -276,13 +276,13 @@ export function Topbar({
   rightSlot?: React.ReactNode;
 }) {
   return (
-    <header className="h-14 px-4 sm:px-6 lg:px-8 border-b border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] flex items-center justify-between gap-4 sticky top-0 z-20 shrink-0">
+    <header className="h-14 px-4 sm:px-6 lg:px-8 border-b border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B] flex items-center justify-between gap-4 sticky top-0 z-20 shrink-0">
       <div className="flex items-center gap-3 min-w-0">
         <button
           type="button"
           onClick={onOpenMobileMenu}
           aria-label="Abrir menu lateral"
-          className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-[8px] border border-[#E5E0D6] dark:border-[#2D2736] bg-[#F0EDE5] dark:bg-[#18141D] text-[#77716B] dark:text-[#A69FA0] hover:bg-[#E5E0D6] dark:hover:bg-[#231E2A] cursor-pointer shrink-0"
+          className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-[8px] border border-[#D4DFDA] dark:border-[#273957] bg-[#EBF2EF] dark:bg-[#121D31] text-[#30343B] dark:text-[#A4B5C7] hover:bg-[#DCE9E4] dark:hover:bg-[#1F304D] cursor-pointer shrink-0"
         >
           <Menu className="w-4 h-4" strokeWidth={1.65} />
         </button>

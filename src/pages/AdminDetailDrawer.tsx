@@ -317,7 +317,7 @@ export function AdminDetailDrawer({
               <button
                 type="button"
                 onClick={onClose}
-                className="h-8 px-3 rounded-[8px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#77716B] dark:text-[#A69FA0] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] cursor-pointer"
+                className="h-8 px-3 rounded-[8px] text-xs font-medium border border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B] text-[#5C646C] dark:text-[#A4B5C7] hover:bg-[#EBF2EF] dark:hover:bg-[#1F304D] cursor-pointer"
               >
                 Fechar
               </button>
@@ -348,7 +348,7 @@ export function AdminDetailDrawer({
           ) : undefined
         }
       >
-        {loading && <p className="text-xs text-[#77716B] dark:text-[#A69FA0]">Carregando dados do onboarding...</p>}
+        {loading && <p className="text-xs text-[#5C646C] dark:text-[#A4B5C7]">Carregando dados do onboarding...</p>}
         {error && <Alert tone="danger">{error}</Alert>}
         {actionMsg && <Alert tone="info">{actionMsg}</Alert>}
 
@@ -358,19 +358,19 @@ export function AdminDetailDrawer({
             <div className="p-4 ic-surface-subtle space-y-3.5">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div className="space-y-0.5 min-w-0">
-                  <p className="text-xs font-medium text-[#29252D] dark:text-[#EBE6DF] flex items-center gap-1.5">
-                    <Link2 className="w-3.5 h-3.5 text-[#55449A] dark:text-[#B3A3EC]" strokeWidth={1.75} />
+                  <p className="text-xs font-medium text-[#30343B] dark:text-[#E6EEF5] flex items-center gap-1.5">
+                    <Link2 className="w-3.5 h-3.5 text-[#00A88F] dark:text-[#23C9AF]" strokeWidth={1.75} />
                     Link exclusivo do cliente
                     {detail.tokenRevoked && (
                       <span className="text-red-700 dark:text-red-400 font-medium">(Revogado)</span>
                     )}
                   </p>
-                  <p className="font-mono text-xs text-[#77716B] dark:text-[#A69FA0] truncate">
+                  <p className="font-mono text-xs text-[#5C646C] dark:text-[#A4B5C7] truncate">
                     {detail.publicToken
                       ? `${window.location.origin}/portal/${detail.publicToken}`
                       : 'Link exclusivo restrito ao perfil de gestão de links'}
                   </p>
-                  <p className="text-[11px] text-[#77716B] dark:text-[#A69FA0]">
+                  <p className="text-[11px] text-[#5C646C] dark:text-[#A4B5C7]">
                     Validade:{' '}
                     {detail.tokenExpiresAt
                       ? new Date(detail.tokenExpiresAt).toLocaleDateString('pt-BR')
@@ -384,17 +384,17 @@ export function AdminDetailDrawer({
                       <button
                         type="button"
                         onClick={() => void handleCopyPublicLink()}
-                        className="h-7 inline-flex items-center gap-1.5 px-2.5 rounded-[6px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#29252D] dark:text-[#EBE6DF] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
+                        className="h-7 inline-flex items-center gap-1.5 px-2.5 rounded-[6px] text-xs font-medium border border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B] text-[#30343B] dark:text-[#E6EEF5] hover:bg-[#EBF2EF] dark:hover:bg-[#1F304D] transition-colors cursor-pointer"
                       >
-                        {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-500" strokeWidth={1.75} /> : <Copy className="w-3.5 h-3.5 text-[#77716B] dark:text-[#A69FA0]" strokeWidth={1.75} />}
+                        {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-500" strokeWidth={1.75} /> : <Copy className="w-3.5 h-3.5 text-[#5C646C] dark:text-[#A4B5C7]" strokeWidth={1.75} />}
                         {copiedLink ? 'Copiado' : 'Copiar link'}
                       </button>
                       <button
                         type="button"
                         onClick={() => onNavigate(`/portal/${detail.publicToken}`)}
-                        className="h-7 inline-flex items-center gap-1.5 px-2.5 rounded-[6px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#29252D] dark:text-[#EBE6DF] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
+                        className="h-7 inline-flex items-center gap-1.5 px-2.5 rounded-[6px] text-xs font-medium border border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B] text-[#30343B] dark:text-[#E6EEF5] hover:bg-[#EBF2EF] dark:hover:bg-[#1F304D] transition-colors cursor-pointer"
                       >
-                        <ExternalLink className="w-3.5 h-3.5 text-[#77716B] dark:text-[#A69FA0]" strokeWidth={1.75} aria-hidden="true" />
+                        <ExternalLink className="w-3.5 h-3.5 text-[#5C646C] dark:text-[#A4B5C7]" strokeWidth={1.75} aria-hidden="true" />
                         Abrir portal
                       </button>
                     </>
@@ -405,7 +405,7 @@ export function AdminDetailDrawer({
                         type="button"
                         disabled={busy}
                         onClick={() => void handleLinkAction('extend')}
-                        className="h-7 px-2.5 rounded-[6px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#29252D] dark:text-[#EBE6DF] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] cursor-pointer"
+                        className="h-7 px-2.5 rounded-[6px] text-xs font-medium border border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B] text-[#30343B] dark:text-[#E6EEF5] hover:bg-[#EBF2EF] dark:hover:bg-[#1F304D] cursor-pointer"
                       >
                         +30 dias
                       </button>
@@ -413,9 +413,9 @@ export function AdminDetailDrawer({
                         type="button"
                         disabled={busy}
                         onClick={() => void handleLinkAction('regenerate')}
-                        className="h-7 inline-flex items-center gap-1 px-2.5 rounded-[6px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#29252D] dark:text-[#EBE6DF] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] cursor-pointer"
+                        className="h-7 inline-flex items-center gap-1 px-2.5 rounded-[6px] text-xs font-medium border border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B] text-[#30343B] dark:text-[#E6EEF5] hover:bg-[#EBF2EF] dark:hover:bg-[#1F304D] cursor-pointer"
                       >
-                        <RefreshCw className="w-3 h-3 text-[#77716B] dark:text-[#A69FA0]" strokeWidth={1.75} aria-hidden="true" />
+                        <RefreshCw className="w-3 h-3 text-[#5C646C] dark:text-[#A4B5C7]" strokeWidth={1.75} aria-hidden="true" />
                         Novo token
                       </button>
                       <button
@@ -432,10 +432,10 @@ export function AdminDetailDrawer({
               </div>
 
               {/* Owner + Status Transition Actions */}
-              <div className="pt-3 border-t border-[#E5E0D6] dark:border-[#2D2736] flex flex-wrap items-center justify-between gap-4">
+              <div className="pt-3 border-t border-[#D4DFDA] dark:border-[#273957] flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-2">
-                  <UserCheck className="w-3.5 h-3.5 text-[#77716B] dark:text-[#A69FA0]" strokeWidth={1.75} aria-hidden="true" />
-                  <label htmlFor="assign-select" className="text-xs font-medium text-[#77716B] dark:text-[#A69FA0] whitespace-nowrap">
+                  <UserCheck className="w-3.5 h-3.5 text-[#5C646C] dark:text-[#A4B5C7]" strokeWidth={1.75} aria-hidden="true" />
+                  <label htmlFor="assign-select" className="text-xs font-medium text-[#5C646C] dark:text-[#A4B5C7] whitespace-nowrap">
                     Responsável interno:
                   </label>
                   <Select
@@ -457,7 +457,7 @@ export function AdminDetailDrawer({
                       type="button"
                       disabled={busy}
                       onClick={() => void handleStatusChange('em_analise_interna')}
-                      className="h-8 px-3 rounded-lg text-xs font-semibold bg-[#4263A5] hover:bg-[#36528C] text-white cursor-pointer"
+                      className="h-8 px-3 rounded-lg text-xs font-semibold bg-[#365FD6] hover:bg-[#365FD6] text-white cursor-pointer"
                     >
                       Iniciar análise
                     </button>
@@ -540,7 +540,7 @@ export function AdminDetailDrawer({
             </div>
 
             {/* Flat Underline Tabs & Version Switcher */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E0D6] dark:border-[#2D2736]">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D4DFDA] dark:border-[#273957]">
               <div className="flex flex-wrap items-center gap-5">
                 {(
                   [
@@ -556,8 +556,8 @@ export function AdminDetailDrawer({
                     onClick={() => setActiveTab(key)}
                     className={`pb-2.5 -mb-px text-xs font-medium border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
                       activeTab === key
-                        ? 'border-[#55449A] dark:border-[#B3A3EC] text-[#29252D] dark:text-[#F3F0EA]'
-                        : 'border-transparent text-[#77716B] dark:text-[#A69FA0] hover:text-[#29252D] dark:hover:text-[#F3F0EA]'
+                        ? 'border-[#00A88F] dark:border-[#23C9AF] text-[#30343B] dark:text-[#FFFFFF]'
+                        : 'border-transparent text-[#5C646C] dark:text-[#A4B5C7] hover:text-[#30343B] dark:hover:text-[#FFFFFF]'
                     }`}
                   >
                     {label}
@@ -567,7 +567,7 @@ export function AdminDetailDrawer({
 
               {detail.versions.length > 0 && (
                 <div className="flex items-center gap-2 text-xs pb-2">
-                  <span className="text-[#77716B] dark:text-[#A69FA0]">Versão:</span>
+                  <span className="text-[#5C646C] dark:text-[#A4B5C7]">Versão:</span>
                   <Select
                     value={String(selectedVersion)}
                     onChange={(val) => setSelectedVersion(val === 'current' ? 'current' : Number(val))}
@@ -738,28 +738,28 @@ export function AdminDetailDrawer({
                   ]}
                 />
 
-                <div className="border border-[#E5E0D6] dark:border-[#2D2736] rounded-[8px] overflow-hidden">
-                  <div className="px-4 py-2 bg-[#F7F5F0] dark:bg-[#18141D] border-b border-[#E5E0D6] dark:border-[#2D2736]">
-                    <h3 className="font-display text-xs font-semibold text-[#29252D] dark:text-[#F3F0EA]">
+                <div className="border border-[#D4DFDA] dark:border-[#273957] rounded-[8px] overflow-hidden">
+                  <div className="px-4 py-2 bg-[#F7F5F0] dark:bg-[#121D31] border-b border-[#D4DFDA] dark:border-[#273957]">
+                    <h3 className="font-display text-xs font-semibold text-[#30343B] dark:text-[#FFFFFF]">
                       Documentos anexados ({detail.attachments.length})
                     </h3>
                   </div>
                   {detail.attachments.length === 0 ? (
-                    <p className="p-4 text-xs text-[#77716B] dark:text-[#A69FA0]">Nenhum anexo enviado pelo cliente.</p>
+                    <p className="p-4 text-xs text-[#5C646C] dark:text-[#A4B5C7]">Nenhum anexo enviado pelo cliente.</p>
                   ) : (
-                    <ul className="divide-y divide-[#ECE7DE] dark:divide-[#241F2C] bg-[#FCFBF8] dark:bg-[#1C1821]">
+                    <ul className="divide-y divide-[#E2EAE6] dark:divide-[#203049] bg-[#FFFFFF] dark:bg-[#17243B]">
                       {detail.attachments.map((att) => (
                         <li key={att.id} className="px-4 py-2.5 flex items-center justify-between gap-3 text-xs">
                           <div className="flex items-center gap-2 min-w-0">
-                            <Paperclip className="w-3.5 h-3.5 text-[#55449A] dark:text-[#B3A3EC] shrink-0" strokeWidth={1.75} />
-                            <span className="font-medium truncate text-[#29252D] dark:text-[#F3F0EA]">{att.originalName}</span>
-                            <span className="font-mono text-[#77716B] dark:text-[#A69FA0]">{(att.sizeBytes / 1024).toFixed(1)} KB</span>
+                            <Paperclip className="w-3.5 h-3.5 text-[#00A88F] dark:text-[#23C9AF] shrink-0" strokeWidth={1.75} />
+                            <span className="font-medium truncate text-[#30343B] dark:text-[#FFFFFF]">{att.originalName}</span>
+                            <span className="font-mono text-[#5C646C] dark:text-[#A4B5C7]">{(att.sizeBytes / 1024).toFixed(1)} KB</span>
                           </div>
                           {canDownload && (
                             <button
                               type="button"
                               onClick={() => void handleDownloadAttachment(att)}
-                              className="inline-flex items-center gap-1 text-[#55449A] dark:text-[#B3A3EC] font-medium hover:underline cursor-pointer shrink-0"
+                              className="inline-flex items-center gap-1 text-[#00A88F] dark:text-[#23C9AF] font-medium hover:underline cursor-pointer shrink-0"
                             >
                               <Download className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
                               Baixar
@@ -779,7 +779,7 @@ export function AdminDetailDrawer({
                 {!displayedAcceptance ? (
                   <Alert tone="info">O cliente ainda não formalizou o aceite eletrônico e a assinatura.</Alert>
                 ) : (
-                  <div className="p-5 border border-[#E5E0D6] dark:border-[#2D2736] rounded-[8px] space-y-5 bg-[#FCFBF8] dark:bg-[#1C1821]">
+                  <div className="p-5 border border-[#D4DFDA] dark:border-[#273957] rounded-[8px] space-y-5 bg-[#FFFFFF] dark:bg-[#17243B]">
                     <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-medium text-xs">
                       <ShieldCheck className="w-4 h-4" strokeWidth={1.75} />
                       Formalização eletrônica registrada (Versão v{displayedAcceptance.versionNumber})
@@ -787,46 +787,46 @@ export function AdminDetailDrawer({
 
                     <dl className="grid sm:grid-cols-2 gap-4 text-xs">
                       <div>
-                        <dt className="text-[#77716B] dark:text-[#A69FA0]">Nome do signatário</dt>
-                        <dd className="font-medium text-[#29252D] dark:text-[#F3F0EA] mt-0.5">{displayedAcceptance.signerName}</dd>
+                        <dt className="text-[#5C646C] dark:text-[#A4B5C7]">Nome do signatário</dt>
+                        <dd className="font-medium text-[#30343B] dark:text-[#FFFFFF] mt-0.5">{displayedAcceptance.signerName}</dd>
                       </div>
                       <div>
-                        <dt className="text-[#77716B] dark:text-[#A69FA0]">Cargo / Função</dt>
-                        <dd className="font-medium text-[#29252D] dark:text-[#F3F0EA] mt-0.5">{displayedAcceptance.signerRole}</dd>
+                        <dt className="text-[#5C646C] dark:text-[#A4B5C7]">Cargo / Função</dt>
+                        <dd className="font-medium text-[#30343B] dark:text-[#FFFFFF] mt-0.5">{displayedAcceptance.signerRole}</dd>
                       </div>
                       <div>
-                        <dt className="text-[#77716B] dark:text-[#A69FA0]">E-mail confirmado</dt>
-                        <dd className="font-medium text-[#29252D] dark:text-[#F3F0EA] mt-0.5">{displayedAcceptance.signerEmail}</dd>
+                        <dt className="text-[#5C646C] dark:text-[#A4B5C7]">E-mail confirmado</dt>
+                        <dd className="font-medium text-[#30343B] dark:text-[#FFFFFF] mt-0.5">{displayedAcceptance.signerEmail}</dd>
                       </div>
                       <div>
-                        <dt className="text-[#77716B] dark:text-[#A69FA0]">Versão do Termo aceito</dt>
-                        <dd className="font-mono font-medium text-[#29252D] dark:text-[#F3F0EA] mt-0.5">v{displayedAcceptance.termsVersion}</dd>
+                        <dt className="text-[#5C646C] dark:text-[#A4B5C7]">Versão do Termo aceito</dt>
+                        <dd className="font-mono font-medium text-[#30343B] dark:text-[#FFFFFF] mt-0.5">v{displayedAcceptance.termsVersion}</dd>
                       </div>
                       <div>
-                        <dt className="text-[#77716B] dark:text-[#A69FA0]">Data/hora do aceite</dt>
-                        <dd className="font-mono text-[#29252D] dark:text-[#F3F0EA] mt-0.5">{new Date(displayedAcceptance.acceptedAt).toLocaleString('pt-BR')}</dd>
+                        <dt className="text-[#5C646C] dark:text-[#A4B5C7]">Data/hora do aceite</dt>
+                        <dd className="font-mono text-[#30343B] dark:text-[#FFFFFF] mt-0.5">{new Date(displayedAcceptance.acceptedAt).toLocaleString('pt-BR')}</dd>
                       </div>
                       <div>
-                        <dt className="text-[#77716B] dark:text-[#A69FA0]">Data/hora do envio</dt>
-                        <dd className="font-mono text-[#29252D] dark:text-[#F3F0EA] mt-0.5">{new Date(displayedAcceptance.submittedAt).toLocaleString('pt-BR')}</dd>
+                        <dt className="text-[#5C646C] dark:text-[#A4B5C7]">Data/hora do envio</dt>
+                        <dd className="font-mono text-[#30343B] dark:text-[#FFFFFF] mt-0.5">{new Date(displayedAcceptance.submittedAt).toLocaleString('pt-BR')}</dd>
                       </div>
                       <div>
-                        <dt className="text-[#77716B] dark:text-[#A69FA0]">IP de origem</dt>
-                        <dd className="font-mono text-[#29252D] dark:text-[#F3F0EA] mt-0.5">{displayedAcceptance.clientIp}</dd>
+                        <dt className="text-[#5C646C] dark:text-[#A4B5C7]">IP de origem</dt>
+                        <dd className="font-mono text-[#30343B] dark:text-[#FFFFFF] mt-0.5">{displayedAcceptance.clientIp}</dd>
                       </div>
                       <div>
-                        <dt className="text-[#77716B] dark:text-[#A69FA0]">Agente do navegador</dt>
-                        <dd className="font-mono truncate text-[#29252D] dark:text-[#F3F0EA] mt-0.5">{displayedAcceptance.userAgent}</dd>
+                        <dt className="text-[#5C646C] dark:text-[#A4B5C7]">Agente do navegador</dt>
+                        <dd className="font-mono truncate text-[#30343B] dark:text-[#FFFFFF] mt-0.5">{displayedAcceptance.userAgent}</dd>
                       </div>
                       <div className="sm:col-span-2">
-                        <dt className="text-[#77716B] dark:text-[#A69FA0]">SHA-256 dos dados submetidos</dt>
-                        <dd className="font-mono text-[11px] break-all text-[#29252D] dark:text-[#F3F0EA] mt-0.5">{displayedAcceptance.payloadSha256}</dd>
+                        <dt className="text-[#5C646C] dark:text-[#A4B5C7]">SHA-256 dos dados submetidos</dt>
+                        <dd className="font-mono text-[11px] break-all text-[#30343B] dark:text-[#FFFFFF] mt-0.5">{displayedAcceptance.payloadSha256}</dd>
                       </div>
                     </dl>
 
                     <div className="space-y-2">
-                      <p className="text-xs font-medium text-[#77716B] dark:text-[#A69FA0]">Assinatura capturada:</p>
-                      <div className="max-w-md rounded-[8px] border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] p-3">
+                      <p className="text-xs font-medium text-[#5C646C] dark:text-[#A4B5C7]">Assinatura capturada:</p>
+                      <div className="max-w-md rounded-[8px] border border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] p-3">
                         <img
                           src={displayedAcceptance.signatureDataUrl}
                           alt="Assinatura capturada"
@@ -836,10 +836,10 @@ export function AdminDetailDrawer({
                     </div>
 
                     <div className="space-y-2">
-                      <p className="text-xs font-medium text-[#77716B] dark:text-[#A69FA0]">
+                      <p className="text-xs font-medium text-[#5C646C] dark:text-[#A4B5C7]">
                         Snapshot do Termo de Ciência aceito:
                       </p>
-                      <div className="p-4 ic-surface-subtle text-xs leading-relaxed whitespace-pre-line max-h-48 overflow-y-auto text-[#77716B] dark:text-[#A69FA0]">
+                      <div className="p-4 ic-surface-subtle text-xs leading-relaxed whitespace-pre-line max-h-48 overflow-y-auto text-[#5C646C] dark:text-[#A4B5C7]">
                         {displayedAcceptance.termsSnapshot}
                       </div>
                     </div>
@@ -859,23 +859,23 @@ export function AdminDetailDrawer({
                 </Alert>
 
                 <div className="space-y-2.5">
-                  <h3 className="font-display text-[13px] font-semibold text-[#29252D] dark:text-[#F3F0EA]">
+                  <h3 className="font-display text-[13px] font-semibold text-[#30343B] dark:text-[#FFFFFF]">
                     Checklist interno de conferência
                   </h3>
-                  <div className="border border-[#E5E0D6] dark:border-[#2D2736] rounded-[8px] divide-y divide-[#ECE7DE] dark:divide-[#241F2C] bg-[#FCFBF8] dark:bg-[#1C1821] overflow-hidden">
+                  <div className="border border-[#D4DFDA] dark:border-[#273957] rounded-[8px] divide-y divide-[#E2EAE6] dark:divide-[#203049] bg-[#FFFFFF] dark:bg-[#17243B] overflow-hidden">
                     {detail.internalChecklist.map((item) => (
                       <button
                         key={item.id}
                         type="button"
                         disabled={!canChecklist}
                         onClick={() => void handleToggleChecklist(item.id, !item.completed)}
-                        className="w-full flex items-start gap-3 px-4 py-2.5 hover:bg-[#F7F5F0] dark:hover:bg-[#231E2A] text-left transition-colors cursor-pointer disabled:opacity-75 disabled:cursor-default"
+                        className="w-full flex items-start gap-3 px-4 py-2.5 hover:bg-[#F7F5F0] dark:hover:bg-[#1F304D] text-left transition-colors cursor-pointer disabled:opacity-75 disabled:cursor-default"
                       >
                         <span
                           className={`mt-0.5 w-4 h-4 rounded-[4px] flex items-center justify-center border shrink-0 ${
                             item.completed
                               ? 'ic-gradient-bg border-transparent text-white'
-                              : 'border-[#D6CFC2] dark:border-[#3B3447]'
+                              : 'border-[#BCCBC5] dark:border-[#364D73]'
                           }`}
                         >
                           {item.completed && <Check className="w-3 h-3" strokeWidth={2.25} aria-hidden="true" />}
@@ -883,13 +883,13 @@ export function AdminDetailDrawer({
                         <div className="min-w-0 flex-1">
                           <p
                             className={`text-xs font-medium ${
-                              item.completed ? 'line-through text-[#96908A] dark:text-[#7B7479]' : 'text-[#29252D] dark:text-[#F3F0EA]'
+                              item.completed ? 'line-through text-[#7E868C] dark:text-[#758AA1]' : 'text-[#30343B] dark:text-[#FFFFFF]'
                             }`}
                           >
                             {item.label}
                           </p>
                           {item.updatedBy && item.updatedAt && (
-                            <p className="text-[11px] text-[#77716B] dark:text-[#A69FA0] mt-0.5">
+                            <p className="text-[11px] text-[#5C646C] dark:text-[#A4B5C7] mt-0.5">
                               {item.completed ? 'Concluído' : 'Atualizado'} por {item.updatedBy} em{' '}
                               {new Date(item.updatedAt).toLocaleString('pt-BR')}
                             </p>
@@ -901,8 +901,8 @@ export function AdminDetailDrawer({
                 </div>
 
                 <div className="space-y-3">
-                  <h3 className="font-display text-[13px] font-semibold text-[#29252D] dark:text-[#F3F0EA] flex items-center gap-2">
-                    <ShieldAlert className="w-4 h-4 text-[#77716B] dark:text-[#A69FA0]" strokeWidth={1.75} aria-hidden="true" />
+                  <h3 className="font-display text-[13px] font-semibold text-[#30343B] dark:text-[#FFFFFF] flex items-center gap-2">
+                    <ShieldAlert className="w-4 h-4 text-[#5C646C] dark:text-[#A4B5C7]" strokeWidth={1.75} aria-hidden="true" />
                     Observações internas da equipe
                   </h3>
 
@@ -930,19 +930,19 @@ export function AdminDetailDrawer({
                   )}
 
                   {detail.internalNotes.length === 0 ? (
-                    <p className="text-xs text-[#77716B] dark:text-[#A69FA0]">Nenhuma observação interna registrada ainda.</p>
+                    <p className="text-xs text-[#5C646C] dark:text-[#A4B5C7]">Nenhuma observação interna registrada ainda.</p>
                   ) : (
-                    <ul className="divide-y divide-[#ECE7DE] dark:divide-[#241F2C] border border-[#E5E0D6] dark:border-[#2D2736] rounded-[8px] overflow-hidden">
+                    <ul className="divide-y divide-[#E2EAE6] dark:divide-[#203049] border border-[#D4DFDA] dark:border-[#273957] rounded-[8px] overflow-hidden">
                       {detail.internalNotes.map((n) => (
-                        <li key={n.id} className="p-3.5 space-y-1.5 bg-[#FCFBF8] dark:bg-[#1C1821]">
-                          <div className="flex items-center justify-between gap-2 text-[11px] text-[#77716B] dark:text-[#A69FA0]">
+                        <li key={n.id} className="p-3.5 space-y-1.5 bg-[#FFFFFF] dark:bg-[#17243B]">
+                          <div className="flex items-center justify-between gap-2 text-[11px] text-[#5C646C] dark:text-[#A4B5C7]">
                             <span className="inline-flex items-center gap-2 min-w-0">
                               <InitialsAvatar name={n.authorName} tone="lavender" size="sm" />
-                              <span className="font-medium text-[#29252D] dark:text-[#F3F0EA] truncate">{n.authorName}</span>
+                              <span className="font-medium text-[#30343B] dark:text-[#FFFFFF] truncate">{n.authorName}</span>
                             </span>
                             <span className="font-mono shrink-0">{new Date(n.createdAt).toLocaleString('pt-BR')}</span>
                           </div>
-                          <p className="text-xs text-[#77716B] dark:text-[#A69FA0] whitespace-pre-line pl-9">{n.note}</p>
+                          <p className="text-xs text-[#5C646C] dark:text-[#A4B5C7] whitespace-pre-line pl-9">{n.note}</p>
                         </li>
                       ))}
                     </ul>
@@ -953,19 +953,19 @@ export function AdminDetailDrawer({
 
             {/* TAB 4: HISTÓRICO */}
             {activeTab === 'historico' && (
-              <div className="border border-[#E5E0D6] dark:border-[#2D2736] rounded-[8px] divide-y divide-[#ECE7DE] dark:divide-[#241F2C] overflow-hidden bg-[#FCFBF8] dark:bg-[#1C1821]">
+              <div className="border border-[#D4DFDA] dark:border-[#273957] rounded-[8px] divide-y divide-[#E2EAE6] dark:divide-[#203049] overflow-hidden bg-[#FFFFFF] dark:bg-[#17243B]">
                 {detail.history.map((h) => (
                   <div key={h.id} className="px-4 py-3 flex items-start gap-2.5">
-                    <History className="w-3.5 h-3.5 text-[#77716B] dark:text-[#A69FA0] mt-0.5 shrink-0" strokeWidth={1.75} />
+                    <History className="w-3.5 h-3.5 text-[#5C646C] dark:text-[#A4B5C7] mt-0.5 shrink-0" strokeWidth={1.75} />
                     <div className="min-w-0 flex-1 space-y-0.5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <p className="text-xs font-medium text-[#29252D] dark:text-[#F3F0EA]">{h.action}</p>
-                        <span className="font-mono text-[11px] text-[#77716B] dark:text-[#A69FA0]">
+                        <p className="text-xs font-medium text-[#30343B] dark:text-[#FFFFFF]">{h.action}</p>
+                        <span className="font-mono text-[11px] text-[#5C646C] dark:text-[#A4B5C7]">
                           {new Date(h.createdAt).toLocaleString('pt-BR')}
                         </span>
                       </div>
-                      <p className="text-xs text-[#77716B] dark:text-[#A69FA0]">{h.details}</p>
-                      <p className="text-[11px] text-[#96908A] dark:text-[#7B7479]">
+                      <p className="text-xs text-[#5C646C] dark:text-[#A4B5C7]">{h.details}</p>
+                      <p className="text-[11px] text-[#7E868C] dark:text-[#758AA1]">
                         Por: {h.actorName} ({h.actorType === 'client' ? 'Cliente' : 'Equipe Interna'})
                       </p>
                     </div>
@@ -997,15 +997,15 @@ export function AdminDetailDrawer({
 
 function DetailSection({ title, items }: { title: string; items: Array<[string, string]> }) {
   return (
-    <div className="border border-[#E5E0D6] dark:border-[#2D2736] rounded-[8px] overflow-hidden">
-      <div className="px-4 py-2 bg-[#F7F5F0] dark:bg-[#18141D] border-b border-[#E5E0D6] dark:border-[#2D2736]">
-        <h3 className="font-display text-xs font-semibold text-[#29252D] dark:text-[#F3F0EA]">{title}</h3>
+    <div className="border border-[#D4DFDA] dark:border-[#273957] rounded-[8px] overflow-hidden">
+      <div className="px-4 py-2 bg-[#F7F5F0] dark:bg-[#121D31] border-b border-[#D4DFDA] dark:border-[#273957]">
+        <h3 className="font-display text-xs font-semibold text-[#30343B] dark:text-[#FFFFFF]">{title}</h3>
       </div>
-      <dl className="grid sm:grid-cols-2 gap-x-6 gap-y-3 p-4 text-xs bg-[#FCFBF8] dark:bg-[#1C1821]">
+      <dl className="grid sm:grid-cols-2 gap-x-6 gap-y-3 p-4 text-xs bg-[#FFFFFF] dark:bg-[#17243B]">
         {items.map(([label, val]) => (
           <div key={label} className="space-y-0.5">
-            <dt className="text-[#77716B] dark:text-[#A69FA0] font-normal">{label}</dt>
-            <dd className="font-medium text-[#29252D] dark:text-[#F3F0EA] break-words">
+            <dt className="text-[#5C646C] dark:text-[#A4B5C7] font-normal">{label}</dt>
+            <dd className="font-medium text-[#30343B] dark:text-[#FFFFFF] break-words">
               {val && val.trim() ? val : 'Não informado'}
             </dd>
           </div>

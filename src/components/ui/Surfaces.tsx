@@ -4,12 +4,12 @@ import { AlertCircle, CheckCircle2, Info, ShieldAlert } from 'lucide-react';
 export type BadgeTone = 'neutral' | 'brand' | 'info' | 'success' | 'warning' | 'danger';
 
 const BADGE_CLASSES: Record<BadgeTone, string> = {
-  neutral: 'bg-[#F0EDE5] dark:bg-[#211C28] text-[#5C5652] dark:text-[#BEB7B8] border-[#E5E0D6] dark:border-[#2D2736]',
-  brand: 'bg-[#ECE8F6] dark:bg-[#241E39] text-[#40336F] dark:text-[#C7B9F4] border-[#D5CDEA] dark:border-[#3E3363]',
-  info: 'bg-[#EAEFF7] dark:bg-[#192133] text-[#354E7A] dark:text-[#A4BAE2] border-[#D2DCEF] dark:border-[#2A3956]',
-  success: 'bg-[#E9F3EC] dark:bg-[#13261E] text-[#1F6A4C] dark:text-[#6BC9A3] border-[#C9E2D2] dark:border-[#224536]',
-  warning: 'bg-[#F7EFE0] dark:bg-[#292014] text-[#855814] dark:text-[#E5BE74] border-[#E9D7B7] dark:border-[#493820]',
-  danger: 'bg-[#F7EAEA] dark:bg-[#2C181B] text-[#9A2820] dark:text-[#EBA099] border-[#EBD0CE] dark:border-[#4E282C]',
+  neutral: 'bg-[#EBF2EF] dark:bg-[#1E2E47] text-[#4B555B] dark:text-[#C1D0DF] border-[#D4DFDA] dark:border-[#2F4363]',
+  brand: 'bg-[#DCE9E4] dark:bg-[#0D3834] text-[#006E5E] dark:text-[#4ADBC3] border-[#9CD1C6] dark:border-[#1B665B]',
+  info: 'bg-[#E8EEFA] dark:bg-[#192A4F] text-[#2448AD] dark:text-[#8FB0F7] border-[#C2D1F4] dark:border-[#2F4C8A]',
+  success: 'bg-[#E3F3EE] dark:bg-[#0F312A] text-[#006E5E] dark:text-[#4ADBC3] border-[#A9D8C9] dark:border-[#1E5C4E]',
+  warning: 'bg-[#F8F0E1] dark:bg-[#2B2314] text-[#855814] dark:text-[#E8C27A] border-[#E7D4B2] dark:border-[#4D3B1D]',
+  danger: 'bg-[#F9EBEB] dark:bg-[#2D181C] text-[#9A2820] dark:text-[#F0A49D] border-[#ECCDCB] dark:border-[#52272D]',
 };
 
 export function Badge({
@@ -52,12 +52,12 @@ export function InitialsAvatar({
 
   const toneClass =
     tone === 'sidebar'
-      ? 'bg-white/[0.09] text-[#F3F0EA] border-white/[0.14]'
+      ? 'bg-[#00A88F]/20 text-[#FFFFFF] border-[#00A88F]/40'
       : tone === 'blue'
-        ? 'bg-[#EAEFF7] text-[#354E7A] border-[#D2DCEF] dark:bg-[#192133] dark:text-[#A4BAE2] dark:border-[#2A3956]'
-        : tone === 'violet'
-          ? 'bg-[#ECE8F6] text-[#40336F] border-[#D5CDEA] dark:bg-[#241E39] dark:text-[#C7B9F4] dark:border-[#3E3363]'
-          : 'bg-[#F0EDE5] text-[#5C5652] border-[#E5E0D6] dark:bg-[#211C28] dark:text-[#C9C2C0] dark:border-[#2D2736]';
+        ? 'bg-[#E8EEFA] text-[#2448AD] border-[#C2D1F4] dark:bg-[#192A4F] dark:text-[#8FB0F7] dark:border-[#2F4C8A]'
+        : tone === 'violet' || tone === 'lavender'
+          ? 'bg-[#DCE9E4] text-[#006E5E] border-[#9CD1C6] dark:bg-[#0D3834] dark:text-[#4ADBC3] dark:border-[#1B665B]'
+          : 'bg-[#EBF2EF] text-[#30343B] border-[#D4DFDA] dark:bg-[#1E2E47] dark:text-[#DCE6F0] dark:border-[#2F4363]';
 
   const sizeClass = size === 'md' ? 'w-8 h-8 text-[11px]' : 'w-6.5 h-6.5 text-[10px]';
 
@@ -89,35 +89,35 @@ export function StatCard({
 }) {
   const baseClass = `text-left px-4 py-3.5 rounded-[12px] border transition-colors duration-150 ${
     active
-      ? 'border-[#55449A] dark:border-[#B3A3EC] bg-[#FCFBF8] dark:bg-[#1C1821]'
-      : 'border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821]'
-  } ${onClick ? 'hover:border-[#C8BFE3] dark:hover:border-[#463972] cursor-pointer' : ''}`;
+      ? 'border-[#00A88F] dark:border-[#34D1B8] bg-[#FFFFFF] dark:bg-[#17243B]'
+      : 'border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B]'
+  } ${onClick ? 'hover:border-[#00A88F]/60 dark:hover:border-[#34D1B8]/60 cursor-pointer' : ''}`;
 
   const content = (
     <div className="space-y-1.5 min-w-0">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-[11px] font-medium text-[#77716B] dark:text-[#A69FA0] truncate">
+        <p className="text-[11px] font-medium text-[#5C646C] dark:text-[#A4B5C7] truncate">
           {label}
         </p>
         {Icon && (
           <Icon
             className={`w-3.5 h-3.5 shrink-0 ${
-              active ? 'text-[#55449A] dark:text-[#B3A3EC]' : 'text-[#96908A] dark:text-[#7B7479]'
+              active ? 'text-[#00A88F] dark:text-[#34D1B8]' : 'text-[#7E868C] dark:text-[#758AA1]'
             }`}
-            strokeWidth={1.65}
+            strokeWidth={1.75}
             aria-hidden="true"
           />
         )}
       </div>
       <p
         className={`font-display text-[22px] leading-none font-semibold tracking-[-0.025em] tabular-nums ${
-          active ? 'text-[#55449A] dark:text-[#C7B9F4]' : 'text-[#29252D] dark:text-[#F3F0EA]'
+          active ? 'text-[#006E5E] dark:text-[#34D1B8]' : 'text-[#17243B] dark:text-[#FFFFFF]'
         }`}
       >
         {value}
       </p>
       {hint && (
-        <p className="text-[11px] font-normal text-[#96908A] dark:text-[#7B7479] truncate">
+        <p className="text-[11px] font-normal text-[#7E868C] dark:text-[#758AA1] truncate">
           {hint}
         </p>
       )}
@@ -148,22 +148,22 @@ export function Alert({
 }) {
   const styles = {
     info: {
-      wrap: 'bg-[#F0EDE5] dark:bg-[#1C1821] border-[#E5E0D6] dark:border-[#2D2736] border-l-2 border-l-[#55449A] dark:border-l-[#B3A3EC] text-[#3F3A42] dark:text-[#DDD7D4]',
-      iconColor: 'text-[#55449A] dark:text-[#B3A3EC]',
+      wrap: 'bg-[#E8EEFA] dark:bg-[#152440] border-[#C2D1F4] dark:border-[#2A4475] border-l-2 border-l-[#365FD6] dark:border-l-[#6E92F2] text-[#24396B] dark:text-[#CFE0FA]',
+      iconColor: 'text-[#365FD6] dark:text-[#6E92F2]',
       Icon: Info,
     },
     success: {
-      wrap: 'bg-[#EEF6F1] dark:bg-[#13221B] border-[#CCE2D4] dark:border-[#224133] border-l-2 border-l-[#227051] text-[#1A533C] dark:text-[#98DDC0]',
-      iconColor: 'text-[#227051] dark:text-[#56BF93]',
+      wrap: 'bg-[#DCE9E4] dark:bg-[#0D2E2B] border-[#9CD1C6] dark:border-[#1B5C53] border-l-2 border-l-[#00A88F] text-[#00574A] dark:text-[#86E6D5]',
+      iconColor: 'text-[#008773] dark:text-[#34D1B8]',
       Icon: CheckCircle2,
     },
     warning: {
-      wrap: 'bg-[#F8F1E3] dark:bg-[#221B12] border-[#E9D7B7] dark:border-[#493820] border-l-2 border-l-[#A66B16] text-[#6B4812] dark:text-[#E9C988]',
+      wrap: 'bg-[#F8F0E1] dark:bg-[#231D13] border-[#E7D4B2] dark:border-[#4D3B1D] border-l-2 border-l-[#A66B16] text-[#6B4812] dark:text-[#E8C88A]',
       iconColor: 'text-[#9A6314] dark:text-[#E5BE74]',
       Icon: AlertCircle,
     },
     danger: {
-      wrap: 'bg-[#F9EDED] dark:bg-[#251518] border-[#EBCFCB] dark:border-[#4E282C] border-l-2 border-l-[#A82C22] text-[#7D211A] dark:text-[#F0AEA8]',
+      wrap: 'bg-[#F9EBEB] dark:bg-[#261619] border-[#ECCDCB] dark:border-[#52272D] border-l-2 border-l-[#A82C22] text-[#7D211A] dark:text-[#F0AEA8]',
       iconColor: 'text-[#A82C22] dark:text-[#EBA099]',
       Icon: ShieldAlert,
     },
@@ -178,7 +178,7 @@ export function Alert({
     >
       <Icon className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${styles.iconColor}`} strokeWidth={1.75} aria-hidden="true" />
       <div className="min-w-0 flex-1 space-y-0.5">
-        {title && <p className="font-medium text-[#29252D] dark:text-[#F3F0EA]">{title}</p>}
+        {title && <p className="font-medium text-[#17243B] dark:text-[#FFFFFF]">{title}</p>}
         <div>{children}</div>
       </div>
     </div>
@@ -199,13 +199,13 @@ export function EmptyState({
   return (
     <div className="py-12 px-6 text-center flex flex-col items-center justify-center space-y-2.5">
       {Icon && (
-        <div className="w-9 h-9 rounded-full bg-[#F0EDE5] dark:bg-[#1C1821] border border-[#E5E0D6] dark:border-[#2D2736] flex items-center justify-center text-[#77716B] dark:text-[#A69FA0]">
+        <div className="w-9 h-9 rounded-full bg-[#DCE9E4] dark:bg-[#121D31] border border-[#9CD1C6] dark:border-[#273957] flex items-center justify-center text-[#006E5E] dark:text-[#34D1B8]">
           <Icon className="w-4 h-4" strokeWidth={1.65} aria-hidden="true" />
         </div>
       )}
       <div className="space-y-1 max-w-sm">
-        <p className="text-[13px] font-medium text-[#29252D] dark:text-[#F3F0EA]">{title}</p>
-        {description && <p className="text-xs text-[#77716B] dark:text-[#A69FA0] leading-relaxed">{description}</p>}
+        <p className="text-[13px] font-medium text-[#30343B] dark:text-[#FFFFFF]">{title}</p>
+        {description && <p className="text-xs text-[#5C646C] dark:text-[#A4B5C7] leading-relaxed">{description}</p>}
       </div>
       {action && <div className="pt-1.5">{action}</div>}
     </div>
@@ -218,7 +218,7 @@ export function LoadingState({ rows = 5, label = 'Carregando registros...' }: { 
       {Array.from({ length: rows }).map((_, i) => (
         <div
           key={i}
-          className="h-9 rounded-[6px] bg-[#ECE7DE] dark:bg-[#211C28] animate-pulse"
+          className="h-9 rounded-[8px] bg-[#E2EAE6] dark:bg-[#1E2E47] animate-pulse"
         />
       ))}
       <p className="sr-only">{label}</p>
@@ -238,7 +238,7 @@ export function Tooltip({
       {children}
       <span
         role="tooltip"
-        className="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-150 absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-2 py-1 rounded-[5px] bg-[#29252D] dark:bg-[#F3F0EA] text-[#FCFBF8] dark:text-[#29252D] text-[11px] font-medium whitespace-nowrap z-40"
+        className="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-150 absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-2.5 py-1 rounded-[6px] bg-[#17243B] dark:bg-[#FFFFFF] text-[#FFFFFF] dark:text-[#17243B] text-[11px] font-medium whitespace-nowrap z-40"
       >
         {content}
       </span>

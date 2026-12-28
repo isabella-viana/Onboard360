@@ -213,8 +213,8 @@ export function AdminGovernanceView({
       sortValue: (b) => b.fileName,
       render: (b) => (
         <div>
-          <p className="font-mono font-medium text-[#29252D] dark:text-[#F3F0EA]">{b.fileName}</p>
-          <p className="font-mono text-[11px] text-[#77716B] dark:text-[#A69FA0]">
+          <p className="font-mono font-medium text-[#30343B] dark:text-[#FFFFFF]">{b.fileName}</p>
+          <p className="font-mono text-[11px] text-[#5C646C] dark:text-[#A4B5C7]">
             SHA-256: {b.sha256.slice(0, 18)}...
           </p>
         </div>
@@ -225,7 +225,7 @@ export function AdminGovernanceView({
       header: 'Tamanho',
       sortValue: (b) => b.sizeBytes,
       render: (b) => (
-        <span className="font-mono tabular-nums text-[#77716B] dark:text-[#A69FA0]">
+        <span className="font-mono tabular-nums text-[#5C646C] dark:text-[#A4B5C7]">
           {(b.sizeBytes / 1024).toFixed(1)} KB
         </span>
       ),
@@ -251,7 +251,7 @@ export function AdminGovernanceView({
               <CheckCircle2 className="w-3 h-3" strokeWidth={1.75} aria-hidden="true" />
               {b.restoreTestResult === 'aprovado' ? 'Aprovado' : 'Reprovado'}
             </Badge>
-            <p className="text-[11px] text-[#77716B] dark:text-[#A69FA0]">{b.restoreTestDetails}</p>
+            <p className="text-[11px] text-[#5C646C] dark:text-[#A4B5C7]">{b.restoreTestDetails}</p>
           </div>
         ) : (
           <Badge tone="warning">Não testado</Badge>
@@ -267,12 +267,12 @@ export function AdminGovernanceView({
             type="button"
             disabled={busyAction}
             onClick={() => void handleVerifyBackup(b.id)}
-            className="h-7 px-2.5 rounded-[6px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#29252D] dark:text-[#EBE6DF] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] hover:border-[#D6CFC2] dark:hover:border-[#3B3447] transition-colors cursor-pointer"
+            className="h-7 px-2.5 rounded-[6px] text-xs font-medium border border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B] text-[#30343B] dark:text-[#E6EEF5] hover:bg-[#EBF2EF] dark:hover:bg-[#1F304D] hover:border-[#BCCBC5] dark:hover:border-[#364D73] transition-colors cursor-pointer"
           >
             Testar restauração
           </button>
         ) : (
-          <span className="text-xs text-[#77716B] dark:text-[#A69FA0]">Somente leitura</span>
+          <span className="text-xs text-[#5C646C] dark:text-[#A4B5C7]">Somente leitura</span>
         ),
     },
   ];
@@ -283,7 +283,7 @@ export function AdminGovernanceView({
       header: 'Protocolo',
       sortValue: (p) => p.protocol,
       render: (p) => (
-        <span className="font-mono font-medium text-[#55449A] dark:text-[#B3A3EC]">{p.protocol}</span>
+        <span className="font-mono font-medium text-[#00A88F] dark:text-[#23C9AF]">{p.protocol}</span>
       ),
     },
     {
@@ -292,8 +292,8 @@ export function AdminGovernanceView({
       sortValue: (p) => p.requesterName,
       render: (p) => (
         <div>
-          <p className="font-medium text-[#29252D] dark:text-[#F3F0EA]">{p.requesterName}</p>
-          <p className="text-[11px] text-[#77716B] dark:text-[#A69FA0]">{p.requesterEmail}</p>
+          <p className="font-medium text-[#30343B] dark:text-[#FFFFFF]">{p.requesterName}</p>
+          <p className="text-[11px] text-[#5C646C] dark:text-[#A4B5C7]">{p.requesterEmail}</p>
         </div>
       ),
     },
@@ -302,7 +302,7 @@ export function AdminGovernanceView({
       header: 'Tipo de direito',
       sortValue: (p) => p.requestType,
       render: (p) => (
-        <span className="text-[#77716B] dark:text-[#A69FA0]">
+        <span className="text-[#5C646C] dark:text-[#A4B5C7]">
           {DATA_SUBJECT_REQUEST_LABELS[p.requestType] || p.requestType}
         </span>
       ),
@@ -336,7 +336,7 @@ export function AdminGovernanceView({
       header: 'Recebida em',
       sortValue: (p) => new Date(p.createdAt).getTime(),
       render: (p) => (
-        <span className="font-mono text-xs tabular-nums text-[#77716B] dark:text-[#A69FA0] whitespace-nowrap">
+        <span className="font-mono text-xs tabular-nums text-[#5C646C] dark:text-[#A4B5C7] whitespace-nowrap">
           {new Date(p.createdAt).toLocaleDateString('pt-BR')}
         </span>
       ),
@@ -352,7 +352,7 @@ export function AdminGovernanceView({
             setSelectedRequest(p);
             setNoteDraft(p.resolutionNotes || '');
           }}
-          className="h-7 px-2.5 rounded-[6px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#29252D] dark:text-[#EBE6DF] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
+          className="h-7 px-2.5 rounded-[6px] text-xs font-medium border border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B] text-[#30343B] dark:text-[#E6EEF5] hover:bg-[#EBF2EF] dark:hover:bg-[#1F304D] transition-colors cursor-pointer"
         >
           {canManagePrivacy ? 'Atender' : 'Visualizar'}
         </button>
@@ -374,9 +374,9 @@ export function AdminGovernanceView({
             <button
               type="button"
               onClick={() => void loadAll()}
-              className="h-8 inline-flex items-center gap-1.5 px-3 rounded-[8px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#29252D] dark:text-[#EBE6DF] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer"
+              className="h-8 inline-flex items-center gap-1.5 px-3 rounded-[8px] text-xs font-medium border border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B] text-[#30343B] dark:text-[#E6EEF5] hover:bg-[#EBF2EF] dark:hover:bg-[#1F304D] transition-colors cursor-pointer"
             >
-              <RefreshCw className="w-3.5 h-3.5 text-[#77716B] dark:text-[#A69FA0]" strokeWidth={1.75} aria-hidden="true" />
+              <RefreshCw className="w-3.5 h-3.5 text-[#5C646C] dark:text-[#A4B5C7]" strokeWidth={1.75} aria-hidden="true" />
               Atualizar
             </button>
             {canManageBackups && (
@@ -437,7 +437,7 @@ export function AdminGovernanceView({
           </section>
 
           {/* Flat Underline Tabs */}
-          <div className="flex flex-wrap items-center gap-5 border-b border-[#E5E0D6] dark:border-[#2D2736]">
+          <div className="flex flex-wrap items-center gap-5 border-b border-[#D4DFDA] dark:border-[#273957]">
             {(
               [
                 ['indicators', 'Indicadores e controles'],
@@ -451,8 +451,8 @@ export function AdminGovernanceView({
                 onClick={() => setActiveTab(key)}
                 className={`pb-2.5 -mb-px text-xs font-medium border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
                   activeTab === key
-                    ? 'border-[#55449A] dark:border-[#B3A3EC] text-[#29252D] dark:text-[#F3F0EA]'
-                    : 'border-transparent text-[#77716B] dark:text-[#A69FA0] hover:text-[#29252D] dark:hover:text-[#F3F0EA]'
+                    ? 'border-[#00A88F] dark:border-[#23C9AF] text-[#30343B] dark:text-[#FFFFFF]'
+                    : 'border-transparent text-[#5C646C] dark:text-[#A4B5C7] hover:text-[#30343B] dark:hover:text-[#FFFFFF]'
                 }`}
               >
                 {label}
@@ -464,12 +464,12 @@ export function AdminGovernanceView({
             <div className="space-y-5">
               {/* Structured Metrics Grid */}
               <section className="ic-surface overflow-hidden">
-                <div className="px-5 py-3 border-b border-[#E5E0D6] dark:border-[#2D2736] bg-[#F7F5F0] dark:bg-[#18141D]">
-                  <h2 className="font-display text-[13px] font-semibold text-[#29252D] dark:text-[#F3F0EA]">
+                <div className="px-5 py-3 border-b border-[#D4DFDA] dark:border-[#273957] bg-[#F7F5F0] dark:bg-[#121D31]">
+                  <h2 className="font-display text-[13px] font-semibold text-[#30343B] dark:text-[#FFFFFF]">
                     Indicadores operacionais e técnicos
                   </h2>
                 </div>
-                <dl className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[#ECE7DE] dark:divide-[#241F2C]">
+                <dl className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[#E2EAE6] dark:divide-[#203049]">
                   {[
                     { label: 'Pendentes de conclusão', value: String(data.operational.pendingOnboardings) },
                     { label: 'Aguardando complementação', value: String(data.operational.pendingCorrectionsCount) },
@@ -477,8 +477,8 @@ export function AdminGovernanceView({
                     { label: 'Eventos auditados', value: String(data.securityAndPrivacy.auditEventsCount) },
                   ].map((item) => (
                     <div key={item.label} className="px-5 py-4 space-y-1">
-                      <dt className="text-xs font-normal text-[#77716B] dark:text-[#A69FA0]">{item.label}</dt>
-                      <dd className="font-display text-xl font-semibold tabular-nums text-[#29252D] dark:text-[#F3F0EA]">
+                      <dt className="text-xs font-normal text-[#5C646C] dark:text-[#A4B5C7]">{item.label}</dt>
+                      <dd className="font-display text-xl font-semibold tabular-nums text-[#30343B] dark:text-[#FFFFFF]">
                         {item.value}
                       </dd>
                     </div>
@@ -488,17 +488,17 @@ export function AdminGovernanceView({
 
               {/* Real-time Security Checklist */}
               <section className="ic-surface overflow-hidden">
-                <div className="px-5 py-3 border-b border-[#E5E0D6] dark:border-[#2D2736] bg-[#F7F5F0] dark:bg-[#18141D] flex items-center justify-between gap-3">
-                  <h2 className="font-display text-[13px] font-semibold text-[#29252D] dark:text-[#F3F0EA]">
+                <div className="px-5 py-3 border-b border-[#D4DFDA] dark:border-[#273957] bg-[#F7F5F0] dark:bg-[#121D31] flex items-center justify-between gap-3">
+                  <h2 className="font-display text-[13px] font-semibold text-[#30343B] dark:text-[#FFFFFF]">
                     Verificação dos controles de segurança e privacidade
                   </h2>
-                  <span className="font-mono text-[11px] text-[#77716B] dark:text-[#A69FA0] tabular-nums">
+                  <span className="font-mono text-[11px] text-[#5C646C] dark:text-[#A4B5C7] tabular-nums">
                     {data.securityAndPrivacy.securityChecks.length} controle(s)
                   </span>
                 </div>
-                <div className="divide-y divide-[#ECE7DE] dark:divide-[#241F2C]">
+                <div className="divide-y divide-[#E2EAE6] dark:divide-[#203049]">
                   {data.securityAndPrivacy.securityChecks.map((chk) => (
-                    <div key={chk.id} className="px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs hover:bg-[#F7F5F0] dark:hover:bg-[#231E2A] transition-colors">
+                    <div key={chk.id} className="px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs hover:bg-[#F7F5F0] dark:hover:bg-[#1F304D] transition-colors">
                       <div className="flex items-start gap-2.5 min-w-0">
                         {chk.status === 'ok' ? (
                           <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
@@ -508,8 +508,8 @@ export function AdminGovernanceView({
                           <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
                         )}
                         <div className="space-y-0.5 min-w-0">
-                          <p className="font-medium text-[#29252D] dark:text-[#F3F0EA]">{chk.label}</p>
-                          <p className="font-normal text-[#77716B] dark:text-[#A69FA0]">{chk.detail}</p>
+                          <p className="font-medium text-[#30343B] dark:text-[#FFFFFF]">{chk.label}</p>
+                          <p className="font-normal text-[#5C646C] dark:text-[#A4B5C7]">{chk.detail}</p>
                         </div>
                       </div>
                       <Badge
@@ -536,12 +536,12 @@ export function AdminGovernanceView({
 
           {activeTab === 'backups' && (
             <section className="ic-surface overflow-hidden">
-              <div className="px-5 py-3.5 border-b border-[#E5E0D6] dark:border-[#2D2736] bg-[#F7F5F0] dark:bg-[#18141D] flex flex-wrap items-center justify-between gap-3">
+              <div className="px-5 py-3.5 border-b border-[#D4DFDA] dark:border-[#273957] bg-[#F7F5F0] dark:bg-[#121D31] flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h2 className="font-display text-[13px] font-semibold text-[#29252D] dark:text-[#F3F0EA]">
+                  <h2 className="font-display text-[13px] font-semibold text-[#30343B] dark:text-[#FFFFFF]">
                     Snapshots do banco SQLite e validação de restauração
                   </h2>
-                  <p className="text-xs font-normal text-[#77716B] dark:text-[#A69FA0] mt-0.5">
+                  <p className="text-xs font-normal text-[#5C646C] dark:text-[#A4B5C7] mt-0.5">
                     Cada cópia gera hash SHA-256 e pode passar por verificação isolada de leitura.
                   </p>
                 </div>
@@ -572,8 +572,8 @@ export function AdminGovernanceView({
 
           {activeTab === 'privacy' && (
             <section className="ic-surface overflow-hidden">
-              <div className="px-5 py-3.5 border-b border-[#E5E0D6] dark:border-[#2D2736] bg-[#F7F5F0] dark:bg-[#18141D]">
-                <h2 className="font-display text-[13px] font-semibold text-[#29252D] dark:text-[#F3F0EA]">
+              <div className="px-5 py-3.5 border-b border-[#D4DFDA] dark:border-[#273957] bg-[#F7F5F0] dark:bg-[#121D31]">
+                <h2 className="font-display text-[13px] font-semibold text-[#30343B] dark:text-[#FFFFFF]">
                   Solicitações de titulares de dados (LGPD Art. 18)
                 </h2>
               </div>
@@ -607,7 +607,7 @@ export function AdminGovernanceView({
               <button
                 type="button"
                 onClick={() => setSelectedRequest(null)}
-                className="h-8 px-3 rounded-[8px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#77716B] dark:text-[#A69FA0] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] cursor-pointer"
+                className="h-8 px-3 rounded-[8px] text-xs font-medium border border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B] text-[#5C646C] dark:text-[#A4B5C7] hover:bg-[#EBF2EF] dark:hover:bg-[#1F304D] cursor-pointer"
               >
                 Fechar
               </button>
@@ -616,7 +616,7 @@ export function AdminGovernanceView({
                   type="button"
                   disabled={busyAction}
                   onClick={() => void handleUpdatePrivacyRequest(selectedRequest.id, 'em_analise')}
-                  className="h-8 px-3 rounded-[8px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#29252D] dark:text-[#EBE6DF] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] cursor-pointer"
+                  className="h-8 px-3 rounded-[8px] text-xs font-medium border border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B] text-[#30343B] dark:text-[#E6EEF5] hover:bg-[#EBF2EF] dark:hover:bg-[#1F304D] cursor-pointer"
                 >
                   Marcar em análise
                 </button>
@@ -635,36 +635,36 @@ export function AdminGovernanceView({
       >
         {selectedRequest && (
           <div className="space-y-5 text-xs">
-            <dl className="grid grid-cols-2 gap-4 pb-4 border-b border-[#ECE7DE] dark:border-[#241F2C]">
+            <dl className="grid grid-cols-2 gap-4 pb-4 border-b border-[#E2EAE6] dark:border-[#203049]">
               <div>
-                <dt className="text-[#77716B] dark:text-[#A69FA0]">Tipo de solicitação</dt>
-                <dd className="font-medium text-[#29252D] dark:text-[#F3F0EA] mt-0.5">
+                <dt className="text-[#5C646C] dark:text-[#A4B5C7]">Tipo de solicitação</dt>
+                <dd className="font-medium text-[#30343B] dark:text-[#FFFFFF] mt-0.5">
                   {DATA_SUBJECT_REQUEST_LABELS[selectedRequest.requestType] || selectedRequest.requestType}
                 </dd>
               </div>
               <div>
-                <dt className="text-[#77716B] dark:text-[#A69FA0]">Empresa vinculada</dt>
-                <dd className="font-medium text-[#29252D] dark:text-[#F3F0EA] mt-0.5">
+                <dt className="text-[#5C646C] dark:text-[#A4B5C7]">Empresa vinculada</dt>
+                <dd className="font-medium text-[#30343B] dark:text-[#FFFFFF] mt-0.5">
                   {selectedRequest.companyName || 'Não informada'}
                 </dd>
               </div>
               <div>
-                <dt className="text-[#77716B] dark:text-[#A69FA0]">Status atual</dt>
-                <dd className="font-mono font-medium text-[#29252D] dark:text-[#F3F0EA] mt-0.5">
+                <dt className="text-[#5C646C] dark:text-[#A4B5C7]">Status atual</dt>
+                <dd className="font-mono font-medium text-[#30343B] dark:text-[#FFFFFF] mt-0.5">
                   {selectedRequest.status}
                 </dd>
               </div>
               <div>
-                <dt className="text-[#77716B] dark:text-[#A69FA0]">Data de recebimento</dt>
-                <dd className="font-mono text-[#29252D] dark:text-[#F3F0EA] mt-0.5">
+                <dt className="text-[#5C646C] dark:text-[#A4B5C7]">Data de recebimento</dt>
+                <dd className="font-mono text-[#30343B] dark:text-[#FFFFFF] mt-0.5">
                   {new Date(selectedRequest.createdAt).toLocaleString('pt-BR')}
                 </dd>
               </div>
             </dl>
 
             <div className="space-y-1.5">
-              <p className="font-medium text-[#29252D] dark:text-[#EBE6DF]">Descrição do titular</p>
-              <div className="p-3.5 ic-surface-subtle text-[#77716B] dark:text-[#A69FA0] whitespace-pre-line leading-relaxed">
+              <p className="font-medium text-[#30343B] dark:text-[#E6EEF5]">Descrição do titular</p>
+              <div className="p-3.5 ic-surface-subtle text-[#5C646C] dark:text-[#A4B5C7] whitespace-pre-line leading-relaxed">
                 {selectedRequest.details}
               </div>
             </div>

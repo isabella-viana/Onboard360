@@ -49,28 +49,28 @@ function PolicySection({
   children: React.ReactNode;
 }) {
   return (
-    <section className="py-6 border-b border-[#E5E0D6] dark:border-[#2D2736]">
+    <section className="py-6 border-b border-[#D4DFDA] dark:border-[#273957]">
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={open}
-        className="w-full flex items-start justify-between gap-4 text-left cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#55449A] rounded-[6px]"
+        className="w-full flex items-start justify-between gap-4 text-left cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A88F] rounded-[6px]"
       >
         <div className="flex items-start gap-4 min-w-0">
-          <span className="font-mono text-xs font-semibold text-[#55449A] dark:text-[#B3A3EC] pt-1 shrink-0 w-6 tabular-nums">
+          <span className="font-mono text-xs font-semibold text-[#00A88F] dark:text-[#23C9AF] pt-1 shrink-0 w-6 tabular-nums">
             {number}
           </span>
           <div className="space-y-0.5 min-w-0">
-            <h2 className="font-display text-[15px] font-semibold tracking-[-0.015em] text-[#29252D] dark:text-[#F3F0EA] group-hover:text-[#55449A] dark:group-hover:text-[#C7B9F4] transition-colors">
+            <h2 className="font-display text-[15px] font-semibold tracking-[-0.015em] text-[#30343B] dark:text-[#FFFFFF] group-hover:text-[#00A88F] dark:group-hover:text-[#34D1B8] transition-colors">
               {title}
             </h2>
-            <p className="text-xs text-[#77716B] dark:text-[#A69FA0] leading-relaxed">
+            <p className="text-xs text-[#5C646C] dark:text-[#A4B5C7] leading-relaxed">
               {summary}
             </p>
           </div>
         </div>
         <ChevronDown
-          className={`w-4 h-4 text-[#96908A] dark:text-[#7B7479] shrink-0 mt-1 transition-transform duration-150 ${
+          className={`w-4 h-4 text-[#7E868C] dark:text-[#758AA1] shrink-0 mt-1 transition-transform duration-150 ${
             open ? 'rotate-180' : ''
           }`}
           strokeWidth={1.65}
@@ -240,15 +240,15 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F5F0] dark:bg-[#141118] text-[#29252D] dark:text-[#F3F0EA]">
+    <div className="min-h-screen flex flex-col bg-[#F7F5F0] dark:bg-[#0E1624] text-[#30343B] dark:text-[#FFFFFF]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:rounded-[6px] focus:bg-[#55449A] focus:text-white focus:text-xs focus:font-medium"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:rounded-[6px] focus:bg-[#00A88F] focus:text-white focus:text-xs focus:font-medium"
       >
         Pular para o conteúdo principal
       </a>
 
-      <header className="sticky top-0 z-30 border-b border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821]">
+      <header className="sticky top-0 z-30 border-b border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
           <BrandLogo size="sm" title="Voltar ao início do Onboard360" onClick={() => onNavigate('/')} />
 
@@ -268,8 +268,8 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                   onClick={() => onNavigate(`/${item.id}`)}
                   className={`h-14 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
                     active
-                      ? 'border-[#55449A] dark:border-[#B3A3EC] font-medium text-[#29252D] dark:text-[#F3F0EA]'
-                      : 'border-transparent text-[#77716B] dark:text-[#A69FA0] hover:text-[#29252D] dark:hover:text-[#F3F0EA]'
+                      ? 'border-[#00A88F] dark:border-[#23C9AF] font-medium text-[#30343B] dark:text-[#FFFFFF]'
+                      : 'border-transparent text-[#5C646C] dark:text-[#A4B5C7] hover:text-[#30343B] dark:hover:text-[#FFFFFF]'
                   }`}
                 >
                   {item.label}
@@ -283,7 +283,7 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
             <button
               type="button"
               onClick={() => onNavigate('/')}
-              className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-[8px] text-xs font-medium border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-[#3D373D] dark:text-[#DDD7D4] hover:bg-[#F0EDE5] dark:hover:bg-[#231E2A] transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-[8px] text-xs font-medium border border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B] text-[#30343B] dark:text-[#E6EEF5] hover:bg-[#EBF2EF] dark:hover:bg-[#1F304D] transition-colors cursor-pointer whitespace-nowrap"
             >
               <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.65} aria-hidden="true" />
               Início
@@ -296,7 +296,7 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
         {/* Mobile document switcher */}
         <nav
           aria-label="Alternar documento legal"
-          className="flex md:hidden items-center gap-1 p-1 mb-6 rounded-[8px] bg-[#ECE7DE] dark:bg-[#1C1821] border border-[#E5E0D6] dark:border-[#2D2736]"
+          className="flex md:hidden items-center gap-1 p-1 mb-6 rounded-[8px] bg-[#E2EAE6] dark:bg-[#17243B] border border-[#D4DFDA] dark:border-[#273957]"
         >
           {(
             [
@@ -311,8 +311,8 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
               onClick={() => onNavigate(`/${item.id}`)}
               className={`flex-1 h-7 px-2.5 rounded-[6px] text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                 page === item.id
-                  ? 'bg-[#FCFBF8] dark:bg-[#272230] text-[#29252D] dark:text-[#F3F0EA]'
-                  : 'text-[#77716B] dark:text-[#A69FA0]'
+                  ? 'bg-[#FFFFFF] dark:bg-[#1F304D] text-[#30343B] dark:text-[#FFFFFF]'
+                  : 'text-[#5C646C] dark:text-[#A4B5C7]'
               }`}
             >
               {item.label}
@@ -322,26 +322,26 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
 
         {loading ? (
           <div className="space-y-4 py-4">
-            <div className="h-7 w-56 rounded-[6px] bg-[#ECE7DE] dark:bg-[#211C28] animate-pulse" />
-            <div className="h-4 w-80 rounded-[6px] bg-[#ECE7DE] dark:bg-[#211C28] animate-pulse" />
-            <div className="h-32 w-full rounded-[8px] bg-[#ECE7DE] dark:bg-[#211C28] animate-pulse mt-6" />
+            <div className="h-7 w-56 rounded-[6px] bg-[#E2EAE6] dark:bg-[#1F304D] animate-pulse" />
+            <div className="h-4 w-80 rounded-[6px] bg-[#E2EAE6] dark:bg-[#1F304D] animate-pulse" />
+            <div className="h-32 w-full rounded-[8px] bg-[#E2EAE6] dark:bg-[#1F304D] animate-pulse mt-6" />
           </div>
         ) : page === 'privacidade' ? (
           <article>
-            <header className="space-y-3 pb-7 border-b border-[#E5E0D6] dark:border-[#2D2736]">
-              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#55449A] dark:text-[#B3A3EC]">
+            <header className="space-y-3 pb-7 border-b border-[#D4DFDA] dark:border-[#273957]">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#00A88F] dark:text-[#23C9AF]">
                 LGPD · Lei nº 13.709/2018
               </p>
               <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
                 <div className="space-y-1">
-                  <h1 className="font-display text-2xl sm:text-[26px] font-semibold tracking-[-0.025em] text-[#29252D] dark:text-[#F3F0EA]">
+                  <h1 className="font-display text-2xl sm:text-[26px] font-semibold tracking-[-0.025em] text-[#30343B] dark:text-[#FFFFFF]">
                     Proteção de Dados e Privacidade
                   </h1>
-                  <p className="text-[13px] text-[#77716B] dark:text-[#A69FA0]">
+                  <p className="text-[13px] text-[#5C646C] dark:text-[#A4B5C7]">
                     Política do Onboard360 sobre coleta, retenção, segurança e direitos dos titulares.
                   </p>
                 </div>
-                <div className="flex items-center gap-3 text-[11px] font-mono text-[#96908A] dark:text-[#7B7479] shrink-0 tabular-nums">
+                <div className="flex items-center gap-3 text-[11px] font-mono text-[#7E868C] dark:text-[#758AA1] shrink-0 tabular-nums">
                   <span>v{config?.privacyPolicyVersion || '1.0'}</span>
                   <span aria-hidden="true">·</span>
                   <span>{config?.privacyPolicyPublishedAt || 'Não publicada'}</span>
@@ -371,38 +371,38 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
               >
                 <dl className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4 text-xs">
                   <div>
-                    <dt className="text-[#96908A] dark:text-[#7B7479]">Razão social</dt>
-                    <dd className="font-medium text-[#29252D] dark:text-[#F3F0EA] mt-0.5">
+                    <dt className="text-[#7E868C] dark:text-[#758AA1]">Razão social</dt>
+                    <dd className="font-medium text-[#30343B] dark:text-[#FFFFFF] mt-0.5">
                       {formatConfigurableField(config?.controllerLegalName)}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[#96908A] dark:text-[#7B7479]">Nome fantasia</dt>
-                    <dd className="font-medium text-[#29252D] dark:text-[#F3F0EA] mt-0.5">
+                    <dt className="text-[#7E868C] dark:text-[#758AA1]">Nome fantasia</dt>
+                    <dd className="font-medium text-[#30343B] dark:text-[#FFFFFF] mt-0.5">
                       {formatConfigurableField(config?.controllerTradeName)}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[#96908A] dark:text-[#7B7479]">CNPJ</dt>
-                    <dd className="font-mono font-medium text-[#29252D] dark:text-[#F3F0EA] mt-0.5">
+                    <dt className="text-[#7E868C] dark:text-[#758AA1]">CNPJ</dt>
+                    <dd className="font-mono font-medium text-[#30343B] dark:text-[#FFFFFF] mt-0.5">
                       {formatConfigurableField(config?.controllerCnpj)}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[#96908A] dark:text-[#7B7479]">Endereço</dt>
-                    <dd className="font-medium text-[#29252D] dark:text-[#F3F0EA] mt-0.5">
+                    <dt className="text-[#7E868C] dark:text-[#758AA1]">Endereço</dt>
+                    <dd className="font-medium text-[#30343B] dark:text-[#FFFFFF] mt-0.5">
                       {formatConfigurableField(config?.controllerAddress)}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[#96908A] dark:text-[#7B7479]">Contato de privacidade</dt>
-                    <dd className="font-medium text-[#29252D] dark:text-[#F3F0EA] mt-0.5">
+                    <dt className="text-[#7E868C] dark:text-[#758AA1]">Contato de privacidade</dt>
+                    <dd className="font-medium text-[#30343B] dark:text-[#FFFFFF] mt-0.5">
                       {formatConfigurableField(config?.privacyEmail)}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[#96908A] dark:text-[#7B7479]">Encarregado (DPO)</dt>
-                    <dd className="font-medium text-[#29252D] dark:text-[#F3F0EA] mt-0.5">
+                    <dt className="text-[#7E868C] dark:text-[#758AA1]">Encarregado (DPO)</dt>
+                    <dd className="font-medium text-[#30343B] dark:text-[#FFFFFF] mt-0.5">
                       {config?.dpoName
                         ? `${config.dpoName}${config.dpoContact ? ` · ${config.dpoContact}` : ''}`
                         : UNCONFIGURED_FIELD_LABEL}
@@ -418,38 +418,38 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                 open={openSections['02']}
                 onToggle={() => toggleSection('02')}
               >
-                <div className="border border-[#E5E0D6] dark:border-[#2D2736] rounded-[8px] overflow-x-auto bg-[#FCFBF8] dark:bg-[#1C1821]">
+                <div className="border border-[#D4DFDA] dark:border-[#273957] rounded-[8px] overflow-x-auto bg-[#FFFFFF] dark:bg-[#17243B]">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
-                      <tr className="border-b border-[#E5E0D6] dark:border-[#2D2736] bg-[#F7F5F0] dark:bg-[#18141D] text-[#77716B] dark:text-[#9A9395]">
+                      <tr className="border-b border-[#D4DFDA] dark:border-[#273957] bg-[#F7F5F0] dark:bg-[#121D31] text-[#5C646C] dark:text-[#758AA1]">
                         <th className="py-2.5 px-3.5 font-medium">Categoria</th>
                         <th className="py-2.5 px-3.5 font-medium">Finalidade</th>
                         <th className="py-2.5 px-3.5 font-medium">Base legal</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#ECE7DE] dark:divide-[#241F2C] text-[#77716B] dark:text-[#A69FA0]">
+                    <tbody className="divide-y divide-[#E2EAE6] dark:divide-[#203049] text-[#5C646C] dark:text-[#A4B5C7]">
                       <tr>
-                        <td className="py-2.5 px-3.5 font-medium text-[#29252D] dark:text-[#F3F0EA]">Identificação empresarial</td>
+                        <td className="py-2.5 px-3.5 font-medium text-[#30343B] dark:text-[#FFFFFF]">Identificação empresarial</td>
                         <td className="py-2.5 px-3.5">Cadastro, compliance e dimensionamento operacional.</td>
                         <td className="py-2.5 px-3.5 whitespace-nowrap font-mono text-[11px]">Art. 7º, V</td>
                       </tr>
                       <tr>
-                        <td className="py-2.5 px-3.5 font-medium text-[#29252D] dark:text-[#F3F0EA]">Contatos e responsáveis</td>
+                        <td className="py-2.5 px-3.5 font-medium text-[#30343B] dark:text-[#FFFFFF]">Contatos e responsáveis</td>
                         <td className="py-2.5 px-3.5">Comunicação, escalonamento e governança de chamados.</td>
                         <td className="py-2.5 px-3.5 whitespace-nowrap font-mono text-[11px]">Art. 7º, V / IX</td>
                       </tr>
                       <tr>
-                        <td className="py-2.5 px-3.5 font-medium text-[#29252D] dark:text-[#F3F0EA]">Anexos técnicos (Etapa 4)</td>
+                        <td className="py-2.5 px-3.5 font-medium text-[#30343B] dark:text-[#FFFFFF]">Anexos técnicos (Etapa 4)</td>
                         <td className="py-2.5 px-3.5">Topologia, inventários e requisitos de implantação.</td>
                         <td className="py-2.5 px-3.5 whitespace-nowrap font-mono text-[11px]">Art. 7º, V</td>
                       </tr>
                       <tr>
-                        <td className="py-2.5 px-3.5 font-medium text-[#29252D] dark:text-[#F3F0EA]">Aceite e assinatura</td>
+                        <td className="py-2.5 px-3.5 font-medium text-[#30343B] dark:text-[#FFFFFF]">Aceite e assinatura</td>
                         <td className="py-2.5 px-3.5">Rastreabilidade, data/hora, IP e hashes SHA-256.</td>
                         <td className="py-2.5 px-3.5 whitespace-nowrap font-mono text-[11px]">Art. 7º, V / VI</td>
                       </tr>
                       <tr>
-                        <td className="py-2.5 px-3.5 font-medium text-[#29252D] dark:text-[#F3F0EA]">Auditoria e cookies</td>
+                        <td className="py-2.5 px-3.5 font-medium text-[#30343B] dark:text-[#FFFFFF]">Auditoria e cookies</td>
                         <td className="py-2.5 px-3.5">Segurança, sessões e registro de consentimento.</td>
                         <td className="py-2.5 px-3.5 whitespace-nowrap font-mono text-[11px]">Art. 7º, II / IX</td>
                       </tr>
@@ -465,28 +465,28 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                 open={openSections['03']}
                 onToggle={() => toggleSection('03')}
               >
-                <div className="flex flex-wrap items-baseline justify-between gap-3 py-2.5 px-3.5 rounded-[8px] border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-xs">
-                  <span className="text-[#77716B] dark:text-[#A69FA0]">Localização principal de armazenamento</span>
-                  <span className={`font-medium ${config?.storageLocation ? 'text-[#29252D] dark:text-[#F3F0EA]' : 'text-[#55449A] dark:text-[#B3A3EC]'}`}>
+                <div className="flex flex-wrap items-baseline justify-between gap-3 py-2.5 px-3.5 rounded-[8px] border border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B] text-xs">
+                  <span className="text-[#5C646C] dark:text-[#A4B5C7]">Localização principal de armazenamento</span>
+                  <span className={`font-medium ${config?.storageLocation ? 'text-[#30343B] dark:text-[#FFFFFF]' : 'text-[#00A88F] dark:text-[#23C9AF]'}`}>
                     {formatConfigurableField(config?.storageLocation)}
                   </span>
                 </div>
 
                 {config && config.suppliers.length > 0 ? (
-                  <div className="border border-[#E5E0D6] dark:border-[#2D2736] rounded-[8px] overflow-x-auto bg-[#FCFBF8] dark:bg-[#1C1821]">
+                  <div className="border border-[#D4DFDA] dark:border-[#273957] rounded-[8px] overflow-x-auto bg-[#FFFFFF] dark:bg-[#17243B]">
                     <table className="w-full text-left border-collapse text-xs">
                       <thead>
-                        <tr className="border-b border-[#E5E0D6] dark:border-[#2D2736] bg-[#F7F5F0] dark:bg-[#18141D] text-[#77716B] dark:text-[#9A9395]">
+                        <tr className="border-b border-[#D4DFDA] dark:border-[#273957] bg-[#F7F5F0] dark:bg-[#121D31] text-[#5C646C] dark:text-[#758AA1]">
                           <th className="py-2.5 px-3.5 font-medium">Fornecedor</th>
                           <th className="py-2.5 px-3.5 font-medium">Finalidade</th>
                           <th className="py-2.5 px-3.5 font-medium">Localidade</th>
                           <th className="py-2.5 px-3.5 font-medium text-right">Transf. internacional</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#ECE7DE] dark:divide-[#241F2C] text-[#77716B] dark:text-[#A69FA0]">
+                      <tbody className="divide-y divide-[#E2EAE6] dark:divide-[#203049] text-[#5C646C] dark:text-[#A4B5C7]">
                         {config.suppliers.map((sup, i) => (
                           <tr key={i}>
-                            <td className="py-2.5 px-3.5 font-medium text-[#29252D] dark:text-[#F3F0EA]">{sup.name}</td>
+                            <td className="py-2.5 px-3.5 font-medium text-[#30343B] dark:text-[#FFFFFF]">{sup.name}</td>
                             <td className="py-2.5 px-3.5">{sup.purpose}</td>
                             <td className="py-2.5 px-3.5">{sup.location || '—'}</td>
                             <td className="py-2.5 px-3.5 text-right">{sup.internationalTransfer ? 'Sim' : 'Não'}</td>
@@ -496,17 +496,17 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                     </table>
                   </div>
                 ) : (
-                  <div className="flex flex-wrap items-baseline justify-between gap-3 py-2.5 px-3.5 rounded-[8px] border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-xs">
-                    <span className="text-[#77716B] dark:text-[#A69FA0]">
+                  <div className="flex flex-wrap items-baseline justify-between gap-3 py-2.5 px-3.5 rounded-[8px] border border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B] text-xs">
+                    <span className="text-[#5C646C] dark:text-[#A4B5C7]">
                       Transferências internacionais e operadores
                     </span>
-                    <span className="font-medium text-[#55449A] dark:text-[#B3A3EC]">
+                    <span className="font-medium text-[#00A88F] dark:text-[#23C9AF]">
                       {UNCONFIGURED_FIELD_LABEL}
                     </span>
                   </div>
                 )}
 
-                <p className="text-[11px] text-[#96908A] dark:text-[#7B7479]">
+                <p className="text-[11px] text-[#7E868C] dark:text-[#758AA1]">
                   A consulta automática de endereço utiliza apenas o CEP informado (sem dados pessoais) via serviço ViaCEP.
                 </p>
               </PolicySection>
@@ -518,27 +518,27 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                 open={openSections['04']}
                 onToggle={() => toggleSection('04')}
               >
-                <div className="border border-[#E5E0D6] dark:border-[#2D2736] rounded-[8px] bg-[#FCFBF8] dark:bg-[#1C1821] grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-[#E5E0D6] dark:divide-[#2D2736]">
+                <div className="border border-[#D4DFDA] dark:border-[#273957] rounded-[8px] bg-[#FFFFFF] dark:bg-[#17243B] grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-[#D4DFDA] dark:divide-[#273957]">
                   <div className="md:col-span-4 px-5 py-4 flex flex-col justify-center">
-                    <span className="font-display text-[26px] font-semibold tracking-[-0.03em] text-[#29252D] dark:text-[#F3F0EA] tabular-nums leading-none">
+                    <span className="font-display text-[26px] font-semibold tracking-[-0.03em] text-[#30343B] dark:text-[#FFFFFF] tabular-nums leading-none">
                       {retentionDays} dias
                     </span>
-                    <span className="text-[11px] text-[#77716B] dark:text-[#A69FA0] mt-1">
+                    <span className="text-[11px] text-[#5C646C] dark:text-[#A4B5C7] mt-1">
                       Prazo base de retenção
                     </span>
                   </div>
-                  <div className="md:col-span-8 grid grid-cols-2 sm:grid-cols-4 divide-x divide-y sm:divide-y-0 divide-[#ECE7DE] dark:divide-[#241F2C]">
+                  <div className="md:col-span-8 grid grid-cols-2 sm:grid-cols-4 divide-x divide-y sm:divide-y-0 divide-[#E2EAE6] dark:divide-[#203049]">
                     {securityControls.map(({ label, value, Icon }) => (
                       <div key={label} className="px-4 py-4 flex flex-col justify-center gap-1">
-                        <Icon className="w-3.5 h-3.5 text-[#55449A] dark:text-[#B3A3EC]" strokeWidth={1.65} aria-hidden="true" />
-                        <span className="text-xs font-medium text-[#29252D] dark:text-[#F3F0EA]">{label}</span>
-                        <span className="font-mono text-[11px] text-[#77716B] dark:text-[#A69FA0]">{value}</span>
+                        <Icon className="w-3.5 h-3.5 text-[#00A88F] dark:text-[#23C9AF]" strokeWidth={1.65} aria-hidden="true" />
+                        <span className="text-xs font-medium text-[#30343B] dark:text-[#FFFFFF]">{label}</span>
+                        <span className="font-mono text-[11px] text-[#5C646C] dark:text-[#A4B5C7]">{value}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-xs text-[#77716B] dark:text-[#A69FA0] pt-1">
+                <div className="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-xs text-[#5C646C] dark:text-[#A4B5C7] pt-1">
                   <p>Controle de acesso granular por função validado no servidor.</p>
                   <p>Senhas protegidas com derivação scrypt e salt por usuário.</p>
                   <p>Tokens exclusivos com prazo de validade e revogação.</p>
@@ -546,8 +546,8 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                 </div>
 
                 {config?.retentionCriteria?.trim() && (
-                  <p className="text-xs text-[#77716B] dark:text-[#A69FA0] pt-1">
-                    <span className="font-medium text-[#29252D] dark:text-[#F3F0EA]">Critérios adicionais: </span>
+                  <p className="text-xs text-[#5C646C] dark:text-[#A4B5C7] pt-1">
+                    <span className="font-medium text-[#30343B] dark:text-[#FFFFFF]">Critérios adicionais: </span>
                     {config.retentionCriteria}
                   </p>
                 )}
@@ -560,25 +560,25 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                 open={openSections['05']}
                 onToggle={() => toggleSection('05')}
               >
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#3D373D] dark:text-[#DDD7D4]">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#30343B] dark:text-[#E6EEF5]">
                   {rightsList.map((right, idx) => (
                     <span key={right} className="inline-flex items-center gap-4">
                       <span>{right}</span>
                       {idx < rightsList.length - 1 && (
-                        <span className="text-[#D6CFC2] dark:text-[#3B3447]" aria-hidden="true">/</span>
+                        <span className="text-[#BCCBC5] dark:text-[#364D73]" aria-hidden="true">/</span>
                       )}
                     </span>
                   ))}
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 py-2.5 px-3.5 rounded-[8px] border border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] text-xs">
-                  <span className="text-[#77716B] dark:text-[#A69FA0]">
-                    Canal direto: <strong className="font-medium text-[#29252D] dark:text-[#F3F0EA]">{formatConfigurableField(config?.privacyEmail)}</strong>
+                <div className="flex flex-wrap items-center justify-between gap-3 py-2.5 px-3.5 rounded-[8px] border border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B] text-xs">
+                  <span className="text-[#5C646C] dark:text-[#A4B5C7]">
+                    Canal direto: <strong className="font-medium text-[#30343B] dark:text-[#FFFFFF]">{formatConfigurableField(config?.privacyEmail)}</strong>
                   </span>
                   <button
                     type="button"
                     onClick={scrollToForm}
-                    className="inline-flex items-center gap-1.5 font-medium text-[#55449A] dark:text-[#B3A3EC] hover:underline cursor-pointer"
+                    className="inline-flex items-center gap-1.5 font-medium text-[#365FD6] dark:text-[#6E92F2] hover:underline cursor-pointer"
                   >
                     Ir para o formulário
                     <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
@@ -588,23 +588,23 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                 <form
                   id={`${formIdPrefix}-lgpd-form`}
                   onSubmit={handlePrivacySubmit}
-                  className="mt-2 rounded-[12px] border border-[#C9BFE6] dark:border-[#3E3363] bg-[#ECE8F6] dark:bg-[#1E182E] overflow-hidden scroll-mt-20"
+                  className="mt-2 rounded-[12px] border border-[#9CD1C6] dark:border-[#1C665C] bg-[#DCE9E4] dark:bg-[#121D31] overflow-hidden scroll-mt-20"
                 >
-                  <div className="px-5 py-3.5 bg-[#55449A] text-white flex items-center justify-between gap-3">
+                  <div className="px-5 py-3.5 bg-[#17243B] text-white flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="w-7 h-7 rounded-[8px] bg-white/15 inline-flex items-center justify-center shrink-0">
+                      <span className="w-7 h-7 rounded-[8px] bg-[#00A88F] text-white inline-flex items-center justify-center shrink-0">
                         <Send className="w-3.5 h-3.5" strokeWidth={1.85} aria-hidden="true" />
                       </span>
                       <div className="min-w-0">
                         <h3 className="font-display text-[13px] font-semibold leading-tight">
                           Registrar solicitação
                         </h3>
-                        <p className="text-[11px] text-[#E3DCF5] truncate">
+                        <p className="text-[11px] text-[#B5C5D6] truncate">
                           Atendimento aos direitos previstos no Art. 18 da LGPD
                         </p>
                       </div>
                     </div>
-                    <span className="hidden sm:inline-flex font-mono text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-white/15 text-[#F3F0EA] shrink-0">
+                    <span className="hidden sm:inline-flex font-mono text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-[#00A88F]/20 border border-[#23C9AF]/35 text-[#DCE9E4] shrink-0">
                       LGPD
                     </span>
                   </div>
@@ -612,8 +612,8 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                   <div className="p-5 space-y-4">
                     <div className="grid sm:grid-cols-2 gap-3.5">
                       <label htmlFor={`${formIdPrefix}-name`} className="block space-y-1.5">
-                        <span className="text-xs font-medium text-[#29252D] dark:text-[#F3F0EA]">
-                          Nome completo <span className="text-[#55449A] dark:text-[#B3A3EC]">*</span>
+                        <span className="text-xs font-medium text-[#30343B] dark:text-[#FFFFFF]">
+                          Nome completo <span className="text-[#00A88F] dark:text-[#23C9AF]">*</span>
                         </span>
                         <input
                           id={`${formIdPrefix}-name`}
@@ -625,8 +625,8 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                         />
                       </label>
                       <label htmlFor={`${formIdPrefix}-email`} className="block space-y-1.5">
-                        <span className="text-xs font-medium text-[#29252D] dark:text-[#F3F0EA]">
-                          E-mail para resposta <span className="text-[#55449A] dark:text-[#B3A3EC]">*</span>
+                        <span className="text-xs font-medium text-[#30343B] dark:text-[#FFFFFF]">
+                          E-mail para resposta <span className="text-[#00A88F] dark:text-[#23C9AF]">*</span>
                         </span>
                         <input
                           id={`${formIdPrefix}-email`}
@@ -638,7 +638,7 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                         />
                       </label>
                       <label htmlFor={`${formIdPrefix}-company`} className="block space-y-1.5">
-                        <span className="text-xs font-medium text-[#29252D] dark:text-[#F3F0EA]">Empresa (opcional)</span>
+                        <span className="text-xs font-medium text-[#30343B] dark:text-[#FFFFFF]">Empresa (opcional)</span>
                         <input
                           id={`${formIdPrefix}-company`}
                           type="text"
@@ -648,8 +648,8 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                         />
                       </label>
                       <label htmlFor={`${formIdPrefix}-type`} className="block space-y-1.5">
-                        <span className="text-xs font-medium text-[#29252D] dark:text-[#F3F0EA]">
-                          Tipo <span className="text-[#55449A] dark:text-[#B3A3EC]">*</span>
+                        <span className="text-xs font-medium text-[#30343B] dark:text-[#FFFFFF]">
+                          Tipo <span className="text-[#00A88F] dark:text-[#23C9AF]">*</span>
                         </span>
                         <select
                           id={`${formIdPrefix}-type`}
@@ -667,7 +667,7 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                     </div>
 
                     <label htmlFor={`${formIdPrefix}-doc`} className="block space-y-1.5">
-                      <span className="text-xs font-medium text-[#29252D] dark:text-[#F3F0EA]">
+                      <span className="text-xs font-medium text-[#30343B] dark:text-[#FFFFFF]">
                         Identificador adicional (opcional)
                       </span>
                       <input
@@ -681,8 +681,8 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                     </label>
 
                     <label htmlFor={`${formIdPrefix}-details`} className="block space-y-1.5">
-                      <span className="text-xs font-medium text-[#29252D] dark:text-[#F3F0EA]">
-                        Detalhamento <span className="text-[#55449A] dark:text-[#B3A3EC]">*</span>
+                      <span className="text-xs font-medium text-[#30343B] dark:text-[#FFFFFF]">
+                        Detalhamento <span className="text-[#00A88F] dark:text-[#23C9AF]">*</span>
                       </span>
                       <textarea
                         id={`${formIdPrefix}-details`}
@@ -715,13 +715,13 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                     )}
 
                     <div className="pt-1 flex flex-wrap items-center justify-between gap-3">
-                      <span className="text-[11px] text-[#5C5470] dark:text-[#B6AECB]">
+                      <span className="text-[11px] text-[#5C646C] dark:text-[#A4B5C7]">
                         Você receberá um protocolo imediato após o envio.
                       </span>
                       <button
                         type="submit"
                         disabled={reqSubmitting}
-                        className="inline-flex items-center gap-2 h-9 px-4 rounded-[8px] text-xs font-medium text-white bg-[#55449A] hover:bg-[#40336F] transition-colors cursor-pointer disabled:opacity-50"
+                        className="inline-flex items-center gap-2 h-9 px-4 rounded-[8px] text-xs font-medium text-white bg-[#00A88F] hover:bg-[#008773] transition-colors cursor-pointer disabled:opacity-50"
                       >
                         <Send className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
                         {reqSubmitting ? 'Enviando...' : 'Enviar solicitação'}
@@ -734,20 +734,20 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
           </article>
         ) : page === 'termos' ? (
           <article className="space-y-8">
-            <header className="space-y-3 pb-7 border-b border-[#E5E0D6] dark:border-[#2D2736]">
-              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#55449A] dark:text-[#B3A3EC]">
+            <header className="space-y-3 pb-7 border-b border-[#D4DFDA] dark:border-[#273957]">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#00A88F] dark:text-[#23C9AF]">
                 Regras de uso
               </p>
               <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
                 <div className="space-y-1">
-                  <h1 className="font-display text-2xl sm:text-[26px] font-semibold tracking-[-0.025em] text-[#29252D] dark:text-[#F3F0EA]">
+                  <h1 className="font-display text-2xl sm:text-[26px] font-semibold tracking-[-0.025em] text-[#30343B] dark:text-[#FFFFFF]">
                     Termos de Uso
                   </h1>
-                  <p className="text-[13px] text-[#77716B] dark:text-[#A69FA0]">
+                  <p className="text-[13px] text-[#5C646C] dark:text-[#A4B5C7]">
                     Condições operacionais de acesso e utilização do portal Onboard360.
                   </p>
                 </div>
-                <div className="flex items-center gap-3 text-[11px] font-mono text-[#96908A] dark:text-[#7B7479] shrink-0 tabular-nums">
+                <div className="flex items-center gap-3 text-[11px] font-mono text-[#7E868C] dark:text-[#758AA1] shrink-0 tabular-nums">
                   <span>v{config?.termsOfUseVersion || '1.0'}</span>
                   <span aria-hidden="true">·</span>
                   <span>{config?.termsOfUsePublishedAt || 'Não publicada'}</span>
@@ -755,11 +755,11 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
               </div>
             </header>
 
-            <p className="px-3.5 py-2.5 rounded-[8px] border border-[#E5E0D6] dark:border-[#2D2736] border-l-2 border-l-[#55449A] dark:border-l-[#9C8AD9] bg-[#FCFBF8] dark:bg-[#1C1821] text-xs text-[#77716B] dark:text-[#A69FA0] leading-relaxed">
-              Estes Termos regulam apenas o uso digital do <strong className="font-medium text-[#29252D] dark:text-[#F3F0EA]">Onboard360</strong> e não substituem contratos comerciais ou SLAs específicos entre contratante e contratada.
+            <p className="px-3.5 py-2.5 rounded-[8px] border border-[#D4DFDA] dark:border-[#273957] border-l-2 border-l-[#00A88F] dark:border-l-[#00A88F] bg-[#FFFFFF] dark:bg-[#17243B] text-xs text-[#5C646C] dark:text-[#A4B5C7] leading-relaxed">
+              Estes Termos regulam apenas o uso digital do <strong className="font-medium text-[#30343B] dark:text-[#FFFFFF]">Onboard360</strong> e não substituem contratos comerciais ou SLAs específicos entre contratante e contratada.
             </p>
 
-            <div className="divide-y divide-[#E5E0D6] dark:divide-[#2D2736] text-[13px] text-[#77716B] dark:text-[#A69FA0] leading-relaxed">
+            <div className="divide-y divide-[#D4DFDA] dark:divide-[#273957] text-[13px] text-[#5C646C] dark:text-[#A4B5C7] leading-relaxed">
               {[
                 {
                   n: '01',
@@ -767,7 +767,7 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                   body: (
                     <p>
                       Plataforma independente de cadastro estruturado, envio de documentação e formalização eletrônica de onboarding operada por{' '}
-                      <strong className="font-medium text-[#29252D] dark:text-[#F3F0EA]">{formatConfigurableField(config?.controllerLegalName)}</strong> (CNPJ:{' '}
+                      <strong className="font-medium text-[#30343B] dark:text-[#FFFFFF]">{formatConfigurableField(config?.controllerLegalName)}</strong> (CNPJ:{' '}
                       <span className="font-mono text-xs">{formatConfigurableField(config?.controllerCnpj)}</span>).
                     </p>
                   ),
@@ -817,19 +817,19 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                       <button
                         type="button"
                         onClick={() => onNavigate('/privacidade')}
-                        className="font-medium text-[#55449A] dark:text-[#B3A3EC] hover:underline cursor-pointer"
+                        className="font-medium text-[#365FD6] dark:text-[#6E92F2] hover:underline cursor-pointer"
                       >
                         Política de Privacidade
                       </button>
-                      . Suporte: <strong className="font-medium text-[#29252D] dark:text-[#F3F0EA]">{formatConfigurableField(config?.supportChannel)}</strong>.
+                      . Suporte: <strong className="font-medium text-[#30343B] dark:text-[#FFFFFF]">{formatConfigurableField(config?.supportChannel)}</strong>.
                     </p>
                   ),
                 },
               ].map((sec) => (
                 <section key={sec.n} className="py-5 grid sm:grid-cols-12 gap-3 sm:gap-6">
                   <div className="sm:col-span-4 flex items-baseline gap-3">
-                    <span className="font-mono text-xs font-semibold text-[#55449A] dark:text-[#B3A3EC] tabular-nums">{sec.n}</span>
-                    <h2 className="font-display text-sm font-semibold text-[#29252D] dark:text-[#F3F0EA]">{sec.t}</h2>
+                    <span className="font-mono text-xs font-semibold text-[#00A88F] dark:text-[#23C9AF] tabular-nums">{sec.n}</span>
+                    <h2 className="font-display text-sm font-semibold text-[#30343B] dark:text-[#FFFFFF]">{sec.t}</h2>
                   </div>
                   <div className="sm:col-span-8 text-xs sm:text-[13px]">{sec.body}</div>
                 </section>
@@ -838,23 +838,23 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
 
             <form
               onSubmit={handleTermsAcceptance}
-              className="rounded-[12px] border border-[#C9BFE6] dark:border-[#3E3363] bg-[#ECE8F6] dark:bg-[#1E182E] overflow-hidden"
+              className="rounded-[12px] border border-[#9CD1C6] dark:border-[#1C665C] bg-[#DCE9E4] dark:bg-[#121D31] overflow-hidden"
             >
-              <div className="px-5 py-3.5 bg-[#55449A] text-white flex items-center justify-between gap-3">
+              <div className="px-5 py-3.5 bg-[#17243B] text-white flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="w-7 h-7 rounded-[8px] bg-white/15 inline-flex items-center justify-center shrink-0">
+                  <span className="w-7 h-7 rounded-[8px] bg-[#00A88F] text-white inline-flex items-center justify-center shrink-0">
                     <FileCheck2 className="w-3.5 h-3.5" strokeWidth={1.85} aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
                     <h2 className="font-display text-[13px] font-semibold leading-tight">
                       Registrar aceite (v{config?.termsOfUseVersion || '1.0'})
                     </h2>
-                    <p className="text-[11px] text-[#E3DCF5] truncate">
+                    <p className="text-[11px] text-[#B5C5D6] truncate">
                       Formalização digital vinculada à versão vigente dos Termos
                     </p>
                   </div>
                 </div>
-                <span className="hidden sm:inline-flex font-mono text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-white/15 text-[#F3F0EA] shrink-0">
+                <span className="hidden sm:inline-flex font-mono text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-[#00A88F]/20 border border-[#23C9AF]/35 text-[#DCE9E4] shrink-0">
                   v{config?.termsOfUseVersion || '1.0'}
                 </span>
               </div>
@@ -862,8 +862,8 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
               <div className="p-5 space-y-4">
                 <div className="grid sm:grid-cols-2 gap-3.5">
                   <label htmlFor={`${formIdPrefix}-tname`} className="block space-y-1.5">
-                    <span className="text-xs font-medium text-[#29252D] dark:text-[#F3F0EA]">
-                      Nome completo <span className="text-[#55449A] dark:text-[#B3A3EC]">*</span>
+                    <span className="text-xs font-medium text-[#30343B] dark:text-[#FFFFFF]">
+                      Nome completo <span className="text-[#00A88F] dark:text-[#23C9AF]">*</span>
                     </span>
                     <input
                       id={`${formIdPrefix}-tname`}
@@ -875,8 +875,8 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                     />
                   </label>
                   <label htmlFor={`${formIdPrefix}-temail`} className="block space-y-1.5">
-                    <span className="text-xs font-medium text-[#29252D] dark:text-[#F3F0EA]">
-                      E-mail corporativo <span className="text-[#55449A] dark:text-[#B3A3EC]">*</span>
+                    <span className="text-xs font-medium text-[#30343B] dark:text-[#FFFFFF]">
+                      E-mail corporativo <span className="text-[#00A88F] dark:text-[#23C9AF]">*</span>
                     </span>
                     <input
                       id={`${formIdPrefix}-temail`}
@@ -889,12 +889,12 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                   </label>
                 </div>
 
-                <label className="flex items-start gap-2.5 p-3 rounded-[8px] border border-[#D5CDEA] dark:border-[#382E58] bg-[#FCFBF8] dark:bg-[#17131C] text-xs text-[#29252D] dark:text-[#E5E0DB] cursor-pointer">
+                <label className="flex items-start gap-2.5 p-3 rounded-[8px] border border-[#B5D8CF] dark:border-[#1C665C] bg-[#FFFFFF] dark:bg-[#121D31] text-xs text-[#30343B] dark:text-[#E6EEF5] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={termsAcceptCheck}
                     onChange={(e) => setTermsAcceptCheck(e.target.checked)}
-                    className="mt-0.5 w-3.5 h-3.5 accent-[#55449A] cursor-pointer"
+                    className="mt-0.5 w-3.5 h-3.5 accent-[#00A88F] cursor-pointer"
                   />
                   <span>
                     Li e concordo com os Termos de Uso do Onboard360 (v{config?.termsOfUseVersion || '1.0'}).
@@ -921,7 +921,7 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                   <button
                     type="submit"
                     disabled={termsSubmitting}
-                    className="inline-flex items-center gap-2 h-9 px-4 rounded-[8px] text-xs font-medium text-white bg-[#55449A] hover:bg-[#40336F] transition-colors cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-2 h-9 px-4 rounded-[8px] text-xs font-medium text-white bg-[#00A88F] hover:bg-[#008773] transition-colors cursor-pointer disabled:opacity-50"
                   >
                     <FileCheck2 className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
                     {termsSubmitting ? 'Registrando...' : 'Confirmar aceite'}
@@ -932,20 +932,20 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
           </article>
         ) : (
           <article className="space-y-8">
-            <header className="space-y-3 pb-7 border-b border-[#E5E0D6] dark:border-[#2D2736]">
-              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#55449A] dark:text-[#B3A3EC]">
+            <header className="space-y-3 pb-7 border-b border-[#D4DFDA] dark:border-[#273957]">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#00A88F] dark:text-[#23C9AF]">
                 Armazenamento local
               </p>
               <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
                 <div className="space-y-1">
-                  <h1 className="font-display text-2xl sm:text-[26px] font-semibold tracking-[-0.025em] text-[#29252D] dark:text-[#F3F0EA]">
+                  <h1 className="font-display text-2xl sm:text-[26px] font-semibold tracking-[-0.025em] text-[#30343B] dark:text-[#FFFFFF]">
                     Política de Cookies
                   </h1>
-                  <p className="text-[13px] text-[#77716B] dark:text-[#A69FA0]">
+                  <p className="text-[13px] text-[#5C646C] dark:text-[#A4B5C7]">
                     Inventário real de chaves locais e status atual do seu consentimento.
                   </p>
                 </div>
-                <div className="flex items-center gap-3 text-[11px] font-mono text-[#96908A] dark:text-[#7B7479] shrink-0 tabular-nums">
+                <div className="flex items-center gap-3 text-[11px] font-mono text-[#7E868C] dark:text-[#758AA1] shrink-0 tabular-nums">
                   <span>v{config?.cookiesPolicyVersion || '1.0'}</span>
                   <span aria-hidden="true">·</span>
                   <span>{config?.cookiesPolicyPublishedAt || 'Não publicada'}</span>
@@ -954,12 +954,12 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
             </header>
 
             <section className="ic-surface overflow-hidden">
-              <div className="px-5 py-4 flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E0D6] dark:border-[#2D2736]">
+              <div className="px-5 py-4 flex flex-wrap items-center justify-between gap-4 border-b border-[#D4DFDA] dark:border-[#273957]">
                 <div className="space-y-0.5">
-                  <h2 className="font-display text-sm font-semibold text-[#29252D] dark:text-[#F3F0EA]">
+                  <h2 className="font-display text-sm font-semibold text-[#30343B] dark:text-[#FFFFFF]">
                     Status do consentimento
                   </h2>
-                  <p className="text-xs text-[#77716B] dark:text-[#A69FA0]">
+                  <p className="text-xs text-[#5C646C] dark:text-[#A4B5C7]">
                     {consent.decidedAt
                       ? `Registrado em ${new Date(consent.decidedAt).toLocaleString('pt-BR')} (v${consent.version}).`
                       : 'Aguardando manifestação para categorias opcionais.'}
@@ -973,43 +973,43 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                   Gerenciar preferências
                 </button>
               </div>
-              <dl className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 divide-x divide-[#ECE7DE] dark:divide-[#241F2C] text-xs">
+              <dl className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 divide-x divide-[#E2EAE6] dark:divide-[#203049] text-xs">
                 <div className="px-5 py-3.5">
-                  <dt className="text-[#96908A] dark:text-[#7B7479]">Necessários</dt>
+                  <dt className="text-[#7E868C] dark:text-[#758AA1]">Necessários</dt>
                   <dd className="font-medium text-[#227051] dark:text-[#56BF93] mt-0.5">Ativo</dd>
                 </div>
                 <div className="px-5 py-3.5">
-                  <dt className="text-[#96908A] dark:text-[#7B7479]">Preferências</dt>
-                  <dd className="font-medium text-[#29252D] dark:text-[#F3F0EA] mt-0.5">{consent.preferences ? 'Ativo' : 'Desativado'}</dd>
+                  <dt className="text-[#7E868C] dark:text-[#758AA1]">Preferências</dt>
+                  <dd className="font-medium text-[#30343B] dark:text-[#FFFFFF] mt-0.5">{consent.preferences ? 'Ativo' : 'Desativado'}</dd>
                 </div>
                 <div className="px-5 py-3.5">
-                  <dt className="text-[#96908A] dark:text-[#7B7479]">Estatísticos</dt>
-                  <dd className="font-medium text-[#29252D] dark:text-[#F3F0EA] mt-0.5">{consent.analytics ? 'Ativo' : 'Desativado'}</dd>
+                  <dt className="text-[#7E868C] dark:text-[#758AA1]">Estatísticos</dt>
+                  <dd className="font-medium text-[#30343B] dark:text-[#FFFFFF] mt-0.5">{consent.analytics ? 'Ativo' : 'Desativado'}</dd>
                 </div>
                 <div className="px-5 py-3.5">
-                  <dt className="text-[#96908A] dark:text-[#7B7479]">Marketing</dt>
-                  <dd className="font-medium text-[#29252D] dark:text-[#F3F0EA] mt-0.5">{consent.marketing ? 'Ativo' : 'Desativado'}</dd>
+                  <dt className="text-[#7E868C] dark:text-[#758AA1]">Marketing</dt>
+                  <dd className="font-medium text-[#30343B] dark:text-[#FFFFFF] mt-0.5">{consent.marketing ? 'Ativo' : 'Desativado'}</dd>
                 </div>
               </dl>
             </section>
 
             <section className="space-y-3">
-              <div className="rounded-[12px] border border-[#C9BFE6] dark:border-[#3E3363] bg-[#FCFBF8] dark:bg-[#1C1821] overflow-hidden">
-                <div className="px-5 py-3.5 bg-[#18122B] dark:bg-[#120D21] text-[#F3F0EA] flex flex-wrap items-center justify-between gap-3">
+              <div className="rounded-[12px] border border-[#9CD1C6] dark:border-[#1C665C] bg-[#FFFFFF] dark:bg-[#17243B] overflow-hidden">
+                <div className="px-5 py-3.5 bg-[#17243B] dark:bg-[#101A2C] text-[#FFFFFF] flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <span className="w-7 h-7 rounded-[8px] bg-[#55449A] text-white inline-flex items-center justify-center shrink-0">
+                    <span className="w-7 h-7 rounded-[8px] bg-[#00A88F] text-white inline-flex items-center justify-center shrink-0">
                       <Database className="w-3.5 h-3.5" strokeWidth={1.85} aria-hidden="true" />
                     </span>
                     <div>
                       <h2 className="font-display text-[13px] font-semibold leading-tight">
                         Inventário de chaves locais
                       </h2>
-                      <p className="text-[11px] text-[#C8C0DE]">
+                      <p className="text-[11px] text-[#B5C5D6]">
                         Chaves realmente gravadas no navegador pelo Onboard360
                       </p>
                     </div>
                   </div>
-                  <span className="font-mono text-[11px] font-medium px-3 py-0.5 rounded-full bg-[#55449A]/35 border border-[#B5A6EE]/30 text-[#E6E0F8] tabular-nums">
+                  <span className="font-mono text-[11px] font-medium px-3 py-0.5 rounded-full bg-[#00A88F]/20 border border-[#23C9AF]/35 text-[#DCE9E4] tabular-nums">
                     3 chaves ativas
                   </span>
                 </div>
@@ -1017,23 +1017,23 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse rounded-none text-xs">
                     <thead>
-                      <tr className="border-b border-[#E5E0D6] dark:border-[#2D2736] bg-[#F0EDE5] dark:bg-[#18141D] text-[#77716B] dark:text-[#A69FA0] text-[11px] uppercase tracking-[0.04em]">
+                      <tr className="border-b border-[#D4DFDA] dark:border-[#273957] bg-[#DCE9E4] dark:bg-[#121D31] text-[#30343B] dark:text-[#A4B5C7] text-[11px] uppercase tracking-[0.04em]">
                         <th className="py-3 px-4 font-semibold">Identificador</th>
                         <th className="py-3 px-4 font-semibold">Categoria</th>
                         <th className="py-3 px-4 font-semibold">Mecanismo</th>
                         <th className="py-3 px-4 font-semibold">Finalidade</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#ECE7DE] dark:divide-[#241F2C]">
+                    <tbody className="divide-y divide-[#E2EAE6] dark:divide-[#203049]">
                       {[
                         {
                           key: 'onboard360_cookie_consent_v1',
                           category: 'Necessário',
                           categoryClass:
-                            'bg-[#E9F3EC] dark:bg-[#13261E] text-[#1F6A4C] dark:text-[#6BC9A3] border-[#C9E2D2] dark:border-[#224536]',
+                            'bg-[#DCE9E4] dark:bg-[#0E3333] text-[#006E5E] dark:text-[#23C9AF] border-[#9CD1C6] dark:border-[#1C665C]',
                           iconBoxClass:
-                            'bg-[#E9F3EC] dark:bg-[#13261E] text-[#1F6A4C] dark:text-[#6BC9A3] border-[#C9E2D2] dark:border-[#224536]',
-                          rowAccent: 'border-l-2 border-l-[#227051]',
+                            'bg-[#DCE9E4] dark:bg-[#0E3333] text-[#006E5E] dark:text-[#23C9AF] border-[#9CD1C6] dark:border-[#1C665C]',
+                          rowAccent: 'border-l-2 border-l-[#00A88F]',
                           mechanism: 'localStorage',
                           purpose: 'Armazena a escolha de consentimento de cookies.',
                           Icon: ShieldCheck,
@@ -1042,10 +1042,10 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                           key: 'onboard360_visitor_id_v1',
                           category: 'Necessário',
                           categoryClass:
-                            'bg-[#E9F3EC] dark:bg-[#13261E] text-[#1F6A4C] dark:text-[#6BC9A3] border-[#C9E2D2] dark:border-[#224536]',
+                            'bg-[#E8EEFA] dark:bg-[#1B2B4B] text-[#2448AD] dark:text-[#6E92F2] border-[#C1D2F3] dark:border-[#2F4878]',
                           iconBoxClass:
-                            'bg-[#ECE8F6] dark:bg-[#241E39] text-[#55449A] dark:text-[#B3A3EC] border-[#D5CDEA] dark:border-[#3E3363]',
-                          rowAccent: 'border-l-2 border-l-[#55449A]',
+                            'bg-[#E8EEFA] dark:bg-[#1B2B4B] text-[#365FD6] dark:text-[#6E92F2] border-[#C1D2F3] dark:border-[#2F4878]',
+                          rowAccent: 'border-l-2 border-l-[#365FD6]',
                           mechanism: 'localStorage',
                           purpose: 'Identificador técnico aleatório para registro do consentimento.',
                           Icon: Fingerprint,
@@ -1065,7 +1065,7 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                       ].map(({ key, category, categoryClass, iconBoxClass, rowAccent, mechanism, purpose, Icon }) => (
                         <tr
                           key={key}
-                          className={`${rowAccent} hover:bg-[#F7F5F0] dark:hover:bg-[#231E2A] transition-colors`}
+                          className={`${rowAccent} hover:bg-[#F7F5F0] dark:hover:bg-[#1F304D] transition-colors`}
                         >
                           <td className="py-3.5 px-4 whitespace-nowrap">
                             <div className="flex items-center gap-3">
@@ -1075,7 +1075,7 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                               >
                                 <Icon className="w-4 h-4" strokeWidth={1.75} />
                               </span>
-                              <code className="font-mono text-[11.5px] font-medium px-2 py-1 rounded-[5px] bg-[#ECE8F6] dark:bg-[#241E39] border border-[#D5CDEA] dark:border-[#3E3363] text-[#40336F] dark:text-[#C7B9F4]">
+                              <code className="font-mono text-[11.5px] font-medium px-2 py-1 rounded-[5px] bg-[#DCE9E4] dark:bg-[#0E3333] border border-[#B5D8CF] dark:border-[#1C665C] text-[#006E5E] dark:text-[#23C9AF]">
                                 {key}
                               </code>
                             </div>
@@ -1089,12 +1089,12 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                             </span>
                           </td>
                           <td className="py-3.5 px-4 whitespace-nowrap">
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[#E5E0D6] dark:border-[#2D2736] bg-[#F0EDE5] dark:bg-[#18141D] font-mono text-[11px] text-[#29252D] dark:text-[#E5E0DB]">
-                              <HardDrive className="w-3 h-3 text-[#55449A] dark:text-[#B3A3EC]" strokeWidth={1.75} aria-hidden="true" />
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[#D4DFDA] dark:border-[#273957] bg-[#EBF2EF] dark:bg-[#121D31] font-mono text-[11px] text-[#30343B] dark:text-[#E6EEF5]">
+                              <HardDrive className="w-3 h-3 text-[#006E5E] dark:text-[#23C9AF]" strokeWidth={1.75} aria-hidden="true" />
                               {mechanism}
                             </span>
                           </td>
-                          <td className="py-3.5 px-4 text-[#5C5652] dark:text-[#C2BBBA] leading-relaxed min-w-[220px]">
+                          <td className="py-3.5 px-4 text-[#30343B] dark:text-[#A4B5C7] leading-relaxed min-w-[220px]">
                             {purpose}
                           </td>
                         </tr>
@@ -1103,7 +1103,7 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
                   </table>
                 </div>
 
-                <div className="px-5 py-3 border-t border-[#E5E0D6] dark:border-[#2D2736] bg-[#F0EDE5] dark:bg-[#18141D] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#77716B] dark:text-[#A69FA0]">
+                <div className="px-5 py-3 border-t border-[#D4DFDA] dark:border-[#273957] bg-[#EBF2EF] dark:bg-[#121D31] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#5C646C] dark:text-[#A4B5C7]">
                   <span>Tokens de sessão administrativa ficam apenas em memória.</span>
                   <span className="font-medium text-[#227051] dark:text-[#56BF93]">
                     Sem rastreadores externos de marketing ou analytics
@@ -1115,17 +1115,17 @@ export function LegalPages({ page, theme, onToggleTheme, onNavigate }: LegalPage
         )}
       </main>
 
-      <footer className="border-t border-[#E5E0D6] dark:border-[#2D2736] bg-[#FCFBF8] dark:bg-[#1C1821] py-5">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4 text-[11px] text-[#96908A] dark:text-[#7B7479]">
+      <footer className="border-t border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B] py-5">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4 text-[11px] text-[#7E868C] dark:text-[#758AA1]">
           <span>Onboard360 — Gestão completa do onboarding</span>
           <div className="flex flex-wrap items-center gap-4">
-            <button type="button" onClick={() => onNavigate('/privacidade')} className="hover:text-[#29252D] dark:hover:text-[#F3F0EA] cursor-pointer">
+            <button type="button" onClick={() => onNavigate('/privacidade')} className="hover:text-[#30343B] dark:hover:text-[#FFFFFF] cursor-pointer">
               Privacidade
             </button>
-            <button type="button" onClick={() => onNavigate('/termos')} className="hover:text-[#29252D] dark:hover:text-[#F3F0EA] cursor-pointer">
+            <button type="button" onClick={() => onNavigate('/termos')} className="hover:text-[#30343B] dark:hover:text-[#FFFFFF] cursor-pointer">
               Termos de Uso
             </button>
-            <button type="button" onClick={() => onNavigate('/cookies')} className="hover:text-[#29252D] dark:hover:text-[#F3F0EA] cursor-pointer">
+            <button type="button" onClick={() => onNavigate('/cookies')} className="hover:text-[#30343B] dark:hover:text-[#FFFFFF] cursor-pointer">
               Cookies
             </button>
           </div>
