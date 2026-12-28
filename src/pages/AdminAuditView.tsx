@@ -131,7 +131,7 @@ export function AdminAuditView({
         <div className="flex items-center gap-2 min-w-[160px]">
           <InitialsAvatar name={log.actorName} tone="lavender" size="sm" />
           <div className="min-w-0">
-            <p className="font-medium text-[#30343B] dark:text-[#FFFFFF] truncate">{log.actorName}</p>
+            <p className="font-semibold text-[#17243B] dark:text-[#FFFFFF] truncate">{log.actorName}</p>
             <p className="font-mono text-[11px] text-[#5C646C] dark:text-[#A4B5C7] truncate">{log.actorRole}</p>
           </div>
         </div>
@@ -143,7 +143,7 @@ export function AdminAuditView({
       sortValue: (log) => log.action,
       render: (log) => (
         <div className="max-w-md">
-          <p className="font-medium text-[#30343B] dark:text-[#E6EEF5]">{log.action}</p>
+          <p className="font-semibold text-[#17243B] dark:text-[#E6EEF5]">{log.action}</p>
           <p className="font-mono text-[11px] text-[#5C646C] dark:text-[#A4B5C7]">{log.eventType}</p>
         </div>
       ),
@@ -154,7 +154,7 @@ export function AdminAuditView({
       sortValue: (log) => log.clientName || log.targetType,
       render: (log) => (
         <div>
-          <p className="font-medium text-[#30343B] dark:text-[#FFFFFF]">
+          <p className="font-semibold text-[#17243B] dark:text-[#FFFFFF]">
             {log.clientName || log.targetType}
           </p>
           <p className="font-mono text-[11px] text-[#5C646C] dark:text-[#A4B5C7]">
@@ -193,9 +193,9 @@ export function AdminAuditView({
         <button
           type="button"
           onClick={() => setSelectedLog(log)}
-          className="h-7 inline-flex items-center gap-1.5 px-2.5 rounded-[6px] text-xs font-medium border border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B] text-[#30343B] dark:text-[#E6EEF5] hover:bg-[#EBF2EF] dark:hover:bg-[#1F304D] transition-colors cursor-pointer"
+          className="h-7.5 inline-flex items-center gap-1.5 px-2.5 rounded-[8px] text-xs font-semibold border border-[#C5D5F3] dark:border-[#264173] bg-[#E9F0FC] dark:bg-[#132340] text-[#2448AD] dark:text-[#8FB0F7] hover:bg-[#DCE7FA] dark:hover:bg-[#1A2F54] hover:border-[#365FD6] transition-colors cursor-pointer"
         >
-          <Eye className="w-3.5 h-3.5 text-[#5C646C] dark:text-[#A4B5C7]" strokeWidth={1.75} aria-hidden="true" />
+          <Eye className="w-3.5 h-3.5" strokeWidth={1.9} aria-hidden="true" />
           Inspecionar
         </button>
       ),

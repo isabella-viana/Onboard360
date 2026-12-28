@@ -1290,11 +1290,19 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
       header: 'Cliente',
       sortValue: (r) => r.clientName,
       render: (r) => (
-        <div className="min-w-[180px]">
-          <p className="font-medium text-[#30343B] dark:text-[#FFFFFF]">{r.clientName}</p>
-          {r.clientTradeName && (
-            <p className="text-[11px] text-[#5C646C] dark:text-[#A4B5C7]">{r.clientTradeName}</p>
-          )}
+        <div className="min-w-[200px] flex items-center gap-2.5">
+          <span
+            aria-hidden="true"
+            className="w-8 h-8 rounded-[8px] bg-[#E5F2EE] dark:bg-[#0D2B27] border border-[#C6E5DB] dark:border-[#1B574E] text-[#006E5E] dark:text-[#4ADBC3] inline-flex items-center justify-center shrink-0"
+          >
+            <Building2 className="w-4 h-4" strokeWidth={1.85} />
+          </span>
+          <div className="min-w-0">
+            <p className="font-semibold text-[#17243B] dark:text-[#FFFFFF] truncate">{r.clientName}</p>
+            {r.clientTradeName && (
+              <p className="text-[11px] text-[#5C646C] dark:text-[#A4B5C7] truncate">{r.clientTradeName}</p>
+            )}
+          </div>
         </div>
       ),
     },
@@ -1379,21 +1387,21 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                 void handleCopyRowLink(r.id, r.publicToken);
               }}
               aria-label={`Copiar link do cliente ${r.clientName}`}
-              className="h-7 w-7 inline-flex items-center justify-center rounded-[6px] border border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B] text-[#5C646C] dark:text-[#A4B5C7] hover:text-[#30343B] dark:hover:text-[#FFFFFF] hover:bg-[#EBF2EF] dark:hover:bg-[#1F304D] transition-colors cursor-pointer"
+              className="h-7.5 w-7.5 inline-flex items-center justify-center rounded-[8px] border border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B] text-[#4B5F66] dark:text-[#A4B5C7] hover:text-[#006E5E] dark:hover:text-[#34D1B8] hover:border-[#00A88F] dark:hover:border-[#34D1B8] hover:bg-[#E5F2EE] dark:hover:bg-[#0D2B27] transition-colors cursor-pointer"
             >
               {copiedId === r.id ? (
-                <Check className="w-3.5 h-3.5 text-emerald-600" strokeWidth={1.75} aria-hidden="true" />
+                <Check className="w-3.5 h-3.5 text-[#008773] dark:text-[#34D1B8]" strokeWidth={2.1} aria-hidden="true" />
               ) : (
-                <Copy className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+                <Copy className="w-3.5 h-3.5" strokeWidth={1.85} aria-hidden="true" />
               )}
             </button>
           </Tooltip>
           <button
             type="button"
             onClick={() => setSelectedOnboardingId(r.id)}
-            className="h-7 inline-flex items-center gap-1.5 px-2.5 rounded-[6px] text-xs font-medium border border-[#D4DFDA] dark:border-[#273957] text-[#30343B] dark:text-[#E6EEF5] bg-[#FFFFFF] dark:bg-[#17243B] hover:bg-[#EBF2EF] dark:hover:bg-[#1F304D] hover:border-[#BCCBC5] dark:hover:border-[#364D73] transition-colors cursor-pointer"
+            className="h-7.5 inline-flex items-center gap-1.5 px-2.5 rounded-[8px] text-xs font-semibold border border-[#BDD9D0] dark:border-[#1B574E] text-[#006E5E] dark:text-[#4ADBC3] bg-[#E5F2EE] dark:bg-[#0D2B27] hover:bg-[#D3EADF] dark:hover:bg-[#123B35] hover:border-[#00A88F] dark:hover:border-[#34D1B8] transition-colors cursor-pointer"
           >
-            <Eye className="w-3.5 h-3.5 text-[#5C646C] dark:text-[#A4B5C7]" strokeWidth={1.75} aria-hidden="true" />
+            <Eye className="w-3.5 h-3.5" strokeWidth={1.9} aria-hidden="true" />
             Detalhes
           </button>
         </div>
@@ -1563,6 +1571,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                   hint="Registros ativos e históricos"
                   icon={Layers}
                   tone="jade"
+                  active={statusFilter === 'all'}
                   onClick={() => setStatusFilter('all')}
                 />
                 <MiniMetricCard
@@ -1571,6 +1580,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                   hint={`${statusCounts.em_preenchimento} em preenchimento`}
                   icon={Clock}
                   tone="blue"
+                  active={statusFilter === 'group_waiting_client'}
                   onClick={() =>
                     setStatusFilter(statusFilter === 'group_waiting_client' ? 'all' : 'group_waiting_client')
                   }
@@ -1580,7 +1590,8 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                   value={inReviewCount}
                   hint={`${statusCounts.aguardando_complementacao} com pendências`}
                   icon={Search}
-                  tone="navy"
+                  tone="slate"
+                  active={statusFilter === 'group_in_review'}
                   onClick={() =>
                     setStatusFilter(statusFilter === 'group_in_review' ? 'all' : 'group_in_review')
                   }
@@ -1591,6 +1602,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                   hint={`${statusCounts.concluido} concluído(s)`}
                   icon={CheckCircle2}
                   tone="teal"
+                  active={statusFilter === 'group_finished'}
                   onClick={() =>
                     setStatusFilter(statusFilter === 'group_finished' ? 'all' : 'group_finished')
                   }
@@ -1915,17 +1927,25 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                           pillLabel="Etapa 3 de 4"
                         />
                         <div className="grid sm:grid-cols-2 gap-4 text-xs">
-                          <div className="p-4 rounded-[10px] border border-[#D4DFDA] dark:border-[#273957] bg-[#F7F5F0] dark:bg-[#121D31] space-y-1">
-                            <p className="font-semibold text-[#17243B] dark:text-[#FFFFFF]">Token criptográfico único</p>
-                            <p className="text-[#5C646C] dark:text-[#A4B5C7] leading-relaxed">
+                          <div className="p-4.5 rounded-[12px] border border-[#BDD9D0] dark:border-[#1B574E] bg-[#E5F2EE] dark:bg-[#0D2B27] space-y-1.5">
+                            <p className="font-semibold text-[#17243B] dark:text-[#FFFFFF] flex items-center gap-2">
+                              <span className="w-7 h-7 rounded-[8px] bg-[#C6E5DB] dark:bg-[#133F39] text-[#006E5E] dark:text-[#4ADBC3] inline-flex items-center justify-center shrink-0">
+                                <KeyRound className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
+                              </span>
+                              Token criptográfico único
+                            </p>
+                            <p className="text-[#3B625B] dark:text-[#A4C6C0] leading-relaxed">
                               Identificador não sequencial gerado automaticamente pelo servidor para acesso sem senha.
                             </p>
                           </div>
-                          <div className="p-4 rounded-[10px] border border-[#D4DFDA] dark:border-[#273957] bg-[#F7F5F0] dark:bg-[#121D31] space-y-1">
-                            <p className="font-semibold text-[#17243B] dark:text-[#FFFFFF]">
+                          <div className="p-4.5 rounded-[12px] border border-[#C5D5F3] dark:border-[#264173] bg-[#E9F0FC] dark:bg-[#132340] space-y-1.5">
+                            <p className="font-semibold text-[#17243B] dark:text-[#FFFFFF] flex items-center gap-2">
+                              <span className="w-7 h-7 rounded-[8px] bg-[#CFE0FA] dark:bg-[#1D335C] text-[#2448AD] dark:text-[#8FB0F7] inline-flex items-center justify-center shrink-0">
+                                <Calendar className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
+                              </span>
                               Expiração em {newExpiresDays || 30} dia(s)
                             </p>
-                            <p className="text-[#5C646C] dark:text-[#A4B5C7] leading-relaxed">
+                            <p className="text-[#435883] dark:text-[#9FB4DB] leading-relaxed">
                               Você poderá renovar ou revogar o link a qualquer momento na ficha do onboarding.
                             </p>
                           </div>
@@ -1941,37 +1961,73 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                           subtitle="Confirme os dados antes de emitir o link individual."
                           pillLabel="Etapa 4 de 4"
                         />
-                        <dl className="grid sm:grid-cols-2 gap-x-6 gap-y-4 p-4 rounded-[10px] border border-[#D4DFDA] dark:border-[#273957] bg-[#F7F5F0] dark:bg-[#121D31] text-xs">
-                          <div>
-                            <dt className="text-[#5C646C] dark:text-[#A4B5C7]">Razão social / Cliente</dt>
-                            <dd className="font-semibold text-[#17243B] dark:text-[#FFFFFF] mt-0.5">{newClientName || 'Não informado'}</dd>
+                        <div className="space-y-3 text-xs">
+                          <div className="p-4 rounded-[12px] border border-[#BDD9D0] dark:border-[#1B574E] bg-[#E5F2EE] dark:bg-[#0D2B27] space-y-3">
+                            <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#006E5E] dark:text-[#4ADBC3] flex items-center gap-1.5">
+                              <Building2 className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
+                              Identificação da empresa
+                            </p>
+                            <dl className="grid sm:grid-cols-3 gap-x-6 gap-y-3">
+                              <div>
+                                <dt className="text-[#3B625B] dark:text-[#A4C6C0]">Razão social / Cliente</dt>
+                                <dd className="font-semibold text-[13.5px] text-[#17243B] dark:text-[#FFFFFF] mt-0.5">{newClientName || 'Não informado'}</dd>
+                              </div>
+                              <div>
+                                <dt className="text-[#3B625B] dark:text-[#A4C6C0]">Nome fantasia</dt>
+                                <dd className="font-semibold text-[#17243B] dark:text-[#FFFFFF] mt-0.5">{newTradeName || 'Não informado'}</dd>
+                              </div>
+                              <div>
+                                <dt className="text-[#3B625B] dark:text-[#A4C6C0]">CNPJ</dt>
+                                <dd className="font-mono font-semibold text-[#17243B] dark:text-[#FFFFFF] mt-0.5">{newCnpj || 'Opcional'}</dd>
+                              </div>
+                            </dl>
                           </div>
-                          <div>
-                            <dt className="text-[#5C646C] dark:text-[#A4B5C7]">Nome fantasia</dt>
-                            <dd className="font-medium text-[#17243B] dark:text-[#FFFFFF] mt-0.5">{newTradeName || 'Não informado'}</dd>
+
+                          <div className="grid sm:grid-cols-2 gap-3">
+                            <div className="p-4 rounded-[12px] border border-[#C5D5F3] dark:border-[#264173] bg-[#E9F0FC] dark:bg-[#132340] space-y-2.5">
+                              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#2448AD] dark:text-[#8FB0F7] flex items-center gap-1.5">
+                                <UserCheck className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
+                                Responsáveis
+                              </p>
+                              <dl className="space-y-2">
+                                <div>
+                                  <dt className="text-[#435883] dark:text-[#9FB4DB]">Contato principal</dt>
+                                  <dd className="font-semibold text-[#17243B] dark:text-[#FFFFFF] mt-0.5">
+                                    {newContactName || 'Não informado'}
+                                    {newContactEmail ? ` · ${newContactEmail}` : ''}
+                                  </dd>
+                                </div>
+                                <div>
+                                  <dt className="text-[#435883] dark:text-[#9FB4DB]">Responsável interno</dt>
+                                  <dd className="font-semibold text-[#17243B] dark:text-[#FFFFFF] mt-0.5">
+                                    {internalUsers.find((u) => u.id === newAssignedToId)?.name || `${currentUser.name} (Eu)`}
+                                  </dd>
+                                </div>
+                              </dl>
+                            </div>
+
+                            <div className="p-4 rounded-[12px] border border-[#C7D3D9] dark:border-[#2C3F5E] bg-[#E6ECEF] dark:bg-[#162235] space-y-2.5">
+                              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#26384F] dark:text-[#C4D3E3] flex items-center gap-1.5">
+                                <Link2 className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
+                                Configuração do link
+                              </p>
+                              <dl className="space-y-2">
+                                <div>
+                                  <dt className="text-[#4A5A6C] dark:text-[#9DB0C4]">Validade do acesso</dt>
+                                  <dd className="font-mono font-bold text-[15px] text-[#17243B] dark:text-[#FFFFFF] mt-0.5 tabular-nums">
+                                    {newExpiresDays || 30} dia(s)
+                                  </dd>
+                                </div>
+                                <div>
+                                  <dt className="text-[#4A5A6C] dark:text-[#9DB0C4]">Modo de emissão</dt>
+                                  <dd className="font-medium text-[#17243B] dark:text-[#FFFFFF] mt-0.5">
+                                    Token individual criptográfico
+                                  </dd>
+                                </div>
+                              </dl>
+                            </div>
                           </div>
-                          <div>
-                            <dt className="text-[#5C646C] dark:text-[#A4B5C7]">CNPJ</dt>
-                            <dd className="font-mono font-medium text-[#17243B] dark:text-[#FFFFFF] mt-0.5">{newCnpj || 'Opcional'}</dd>
-                          </div>
-                          <div>
-                            <dt className="text-[#5C646C] dark:text-[#A4B5C7]">Validade do link</dt>
-                            <dd className="font-mono font-medium text-[#17243B] dark:text-[#FFFFFF] mt-0.5">{newExpiresDays || 30} dia(s)</dd>
-                          </div>
-                          <div>
-                            <dt className="text-[#5C646C] dark:text-[#A4B5C7]">Contato principal</dt>
-                            <dd className="font-medium text-[#17243B] dark:text-[#FFFFFF] mt-0.5">
-                              {newContactName || 'Não informado'}
-                              {newContactEmail ? ` · ${newContactEmail}` : ''}
-                            </dd>
-                          </div>
-                          <div>
-                            <dt className="text-[#5C646C] dark:text-[#A4B5C7]">Responsável interno</dt>
-                            <dd className="font-medium text-[#17243B] dark:text-[#FFFFFF] mt-0.5">
-                              {internalUsers.find((u) => u.id === newAssignedToId)?.name || `${currentUser.name} (Eu)`}
-                            </dd>
-                          </div>
-                        </dl>
+                        </div>
                       </>
                     )}
 
@@ -2574,36 +2630,36 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                       </div>
 
                       {legalConfig.suppliers.length > 0 && (
-                        <div className="border border-[#D4DFDA] dark:border-[#273957] rounded-none overflow-hidden">
+                        <div className="border border-[#BFD4CC] dark:border-[#273957] rounded-none overflow-hidden">
                           <table className="w-full text-left border-collapse text-xs">
                             <thead>
-                              <tr className="border-b border-[#D4DFDA] dark:border-[#273957] bg-[#F7F5F0] dark:bg-[#121D31] text-[#5C646C] dark:text-[#A4B5C7]">
-                                <th className="py-2 px-4 font-medium">Fornecedor</th>
-                                <th className="py-2 px-4 font-medium">Finalidade</th>
-                                <th className="py-2 px-4 font-medium">Localidade</th>
-                                <th className="py-2 px-4 font-medium">Transferência</th>
-                                <th className="py-2 px-4 font-medium text-right">Ação</th>
+                              <tr className="border-b border-[#BFD4CC] dark:border-[#273957] bg-[#DCE9E4] dark:bg-[#122036] text-[#17243B] dark:text-[#E6EEF5]">
+                                <th className="py-3 px-4 font-semibold text-[11.5px] tracking-[0.015em]">Fornecedor</th>
+                                <th className="py-3 px-4 font-semibold text-[11.5px] tracking-[0.015em]">Finalidade</th>
+                                <th className="py-3 px-4 font-semibold text-[11.5px] tracking-[0.015em]">Localidade</th>
+                                <th className="py-3 px-4 font-semibold text-[11.5px] tracking-[0.015em]">Transferência</th>
+                                <th className="py-3 px-4 font-semibold text-[11.5px] tracking-[0.015em] text-right">Ação</th>
                               </tr>
                             </thead>
-                            <tbody className="divide-y divide-[#E2EAE6] dark:divide-[#203049]">
+                            <tbody className="divide-y divide-[#E4ECE8] dark:divide-[#203049]">
                               {legalConfig.suppliers.map((s, idx) => (
-                                <tr key={`${s.name}-${idx}`} className="hover:bg-[#F7F5F0] dark:hover:bg-[#1F304D] transition-colors">
-                                  <td className="py-2.5 px-4 font-medium text-[#30343B] dark:text-[#FFFFFF]">{s.name}</td>
-                                  <td className="py-2.5 px-4 text-[#5C646C] dark:text-[#A4B5C7]">{s.purpose}</td>
-                                  <td className="py-2.5 px-4 text-[#5C646C] dark:text-[#A4B5C7]">{s.location || 'Não informada'}</td>
-                                  <td className="py-2.5 px-4">
+                                <tr key={`${s.name}-${idx}`} className="odd:bg-[#FFFFFF] even:bg-[#F5F9F7]/75 dark:odd:bg-[#17243B] dark:even:bg-[#142034] hover:bg-[#E7F3EE] dark:hover:bg-[#1B2F4A] transition-colors">
+                                  <td className="py-3 px-4 font-semibold text-[#17243B] dark:text-[#FFFFFF]">{s.name}</td>
+                                  <td className="py-3 px-4 text-[#5C646C] dark:text-[#A4B5C7]">{s.purpose}</td>
+                                  <td className="py-3 px-4 text-[#5C646C] dark:text-[#A4B5C7]">{s.location || 'Não informada'}</td>
+                                  <td className="py-3 px-4">
                                     <Badge tone={s.internationalTransfer ? 'warning' : 'neutral'}>
                                       {s.internationalTransfer ? 'Internacional' : 'Nacional'}
                                     </Badge>
                                   </td>
-                                  <td className="py-2.5 px-4 text-right">
+                                  <td className="py-3 px-4 text-right">
                                     <button
                                       type="button"
                                       onClick={() => handleRemoveSupplier(idx)}
                                       aria-label={`Remover ${s.name}`}
-                                      className="inline-flex items-center gap-1 text-red-700 dark:text-red-400 hover:underline cursor-pointer"
+                                      className="inline-flex items-center gap-1 font-medium text-[#9A2820] dark:text-[#F0A49D] hover:underline cursor-pointer"
                                     >
-                                      <Trash2 className="w-3.5 h-3.5" strokeWidth={1.75} />
+                                      <Trash2 className="w-3.5 h-3.5" strokeWidth={1.85} />
                                       Remover
                                     </button>
                                   </td>

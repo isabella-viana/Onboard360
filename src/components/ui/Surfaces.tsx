@@ -4,11 +4,11 @@ import { AlertCircle, CheckCircle2, Info, ShieldAlert } from 'lucide-react';
 export type BadgeTone = 'neutral' | 'brand' | 'info' | 'success' | 'warning' | 'danger';
 
 const BADGE_CLASSES: Record<BadgeTone, string> = {
-  neutral: 'bg-[#EBF2EF] dark:bg-[#1E2E47] text-[#4B555B] dark:text-[#C1D0DF] border-[#D4DFDA] dark:border-[#2F4363]',
-  brand: 'bg-[#DCE9E4] dark:bg-[#0D3834] text-[#006E5E] dark:text-[#4ADBC3] border-[#9CD1C6] dark:border-[#1B665B]',
-  info: 'bg-[#E8EEFA] dark:bg-[#192A4F] text-[#2448AD] dark:text-[#8FB0F7] border-[#C2D1F4] dark:border-[#2F4C8A]',
-  success: 'bg-[#E3F3EE] dark:bg-[#0F312A] text-[#006E5E] dark:text-[#4ADBC3] border-[#A9D8C9] dark:border-[#1E5C4E]',
-  warning: 'bg-[#F8F0E1] dark:bg-[#2B2314] text-[#855814] dark:text-[#E8C27A] border-[#E7D4B2] dark:border-[#4D3B1D]',
+  neutral: 'bg-[#E6ECEF] dark:bg-[#1E2E47] text-[#30343B] dark:text-[#C5D3E2] border-[#C7D3D9] dark:border-[#2F4363]',
+  brand: 'bg-[#DCEEE8] dark:bg-[#0D3834] text-[#006E5E] dark:text-[#4ADBC3] border-[#9CD1C6] dark:border-[#1B665B]',
+  info: 'bg-[#E8EEFA] dark:bg-[#192A4F] text-[#2448AD] dark:text-[#96B5F8] border-[#C2D1F4] dark:border-[#2F4C8A]',
+  success: 'bg-[#DCF0EA] dark:bg-[#0E332B] text-[#005E4E] dark:text-[#5BE0CA] border-[#A3D5C6] dark:border-[#1D6052]',
+  warning: 'bg-[#F7EFE0] dark:bg-[#2B2314] text-[#855814] dark:text-[#F0D39A] border-[#E3CFA9] dark:border-[#4D3B1D]',
   danger: 'bg-[#F9EBEB] dark:bg-[#2D181C] text-[#9A2820] dark:text-[#F0A49D] border-[#ECCDCB] dark:border-[#52272D]',
 };
 
@@ -23,7 +23,7 @@ export function Badge({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-[11px] font-medium leading-tight whitespace-nowrap shrink-0 ${BADGE_CLASSES[tone]} ${className}`}
+      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-[11px] font-semibold leading-tight whitespace-nowrap shrink-0 ${BADGE_CLASSES[tone]} ${className}`}
     >
       {children}
     </span>

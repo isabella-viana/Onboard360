@@ -514,7 +514,7 @@ export function AdminGovernanceView({
                   value={data.operational.documentsAwaitingAnalysis}
                   hint="Em processamento"
                   icon={FileSearch}
-                  tone="teal"
+                  tone="slate"
                   onClick={onNavigateDashboard}
                 />
                 <MiniMetricCard
@@ -522,7 +522,7 @@ export function AdminGovernanceView({
                   value={data.securityAndPrivacy.auditEventsCount}
                   hint="Trilha imutável SHA-256"
                   icon={Activity}
-                  tone="navy"
+                  tone="neutral"
                   onClick={onNavigateAudit}
                 />
               </section>
@@ -531,43 +531,45 @@ export function AdminGovernanceView({
               <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-5 items-start">
                 {/* Security Controls Checklist Table */}
                 <section className="ic-surface overflow-hidden">
-                  <div className="px-5 py-4 border-b border-[#D4DFDA] dark:border-[#273957] flex items-center justify-between gap-3">
+                  <div className="px-5 py-4 border-b border-[#C7DBD3] dark:border-[#273957] bg-[#F4F8F6] dark:bg-[#131F33] flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <ShieldCheck className="w-5 h-5 text-[#00A88F] dark:text-[#34D1B8] shrink-0" strokeWidth={1.85} aria-hidden="true" />
+                      <span className="w-8 h-8 rounded-[8px] bg-[#C6E5DB] dark:bg-[#0D3834] text-[#006E5E] dark:text-[#34D1B8] inline-flex items-center justify-center shrink-0">
+                        <ShieldCheck className="w-4.5 h-4.5" strokeWidth={1.9} aria-hidden="true" />
+                      </span>
                       <h2 className="font-display text-[15px] font-semibold text-[#17243B] dark:text-[#FFFFFF] truncate">
                         Verificação dos controles de segurança e privacidade
                       </h2>
                     </div>
-                    <span className="text-xs font-medium text-[#5C646C] dark:text-[#A4B5C7] whitespace-nowrap tabular-nums">
+                    <span className="text-xs font-semibold text-[#006E5E] dark:text-[#34D1B8] whitespace-nowrap tabular-nums">
                       {data.securityAndPrivacy.securityChecks.length} controles
                     </span>
                   </div>
 
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left border-collapse text-xs">
+                    <table className="w-full text-left border-collapse rounded-none text-xs">
                       <thead>
-                        <tr className="border-b border-[#D4DFDA] dark:border-[#273957] bg-[#EBF2EF] dark:bg-[#121D31] text-[#30343B] dark:text-[#A4B5C7]">
-                          <th className="py-2.5 px-5 font-semibold">Controle</th>
-                          <th className="py-2.5 px-4 font-semibold">Status</th>
-                          <th className="py-2.5 px-5 font-semibold text-right">Ações</th>
+                        <tr className="border-b border-[#BFD4CC] dark:border-[#273957] bg-[#DCE9E4] dark:bg-[#122036] text-[#17243B] dark:text-[#E6EEF5]">
+                          <th className="py-3 px-5 font-semibold text-[11.5px] tracking-[0.015em]">Controle</th>
+                          <th className="py-3 px-4 font-semibold text-[11.5px] tracking-[0.015em]">Status</th>
+                          <th className="py-3 px-5 font-semibold text-[11.5px] tracking-[0.015em] text-right">Ações</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#E2EAE6] dark:divide-[#203049]">
+                      <tbody className="divide-y divide-[#E4ECE8] dark:divide-[#203049]">
                         {data.securityAndPrivacy.securityChecks.map((chk) => {
                           const isExpanded = expandedCheckId === chk.id;
                           return (
                             <React.Fragment key={chk.id}>
-                              <tr className="hover:bg-[#F7F5F0] dark:hover:bg-[#1F304D] transition-colors">
+                              <tr className="odd:bg-[#FFFFFF] even:bg-[#F5F9F7]/75 dark:odd:bg-[#17243B] dark:even:bg-[#142034] hover:bg-[#E7F3EE] dark:hover:bg-[#1B2F4A] transition-colors">
                                 <td className="py-3.5 px-5">
                                   <div className="flex items-center gap-2.5">
                                     {chk.status === 'ok' ? (
-                                      <ShieldCheck className="w-4 h-4 text-[#00A88F] dark:text-[#34D1B8] shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                                      <ShieldCheck className="w-4 h-4 text-[#00A88F] dark:text-[#34D1B8] shrink-0" strokeWidth={1.85} aria-hidden="true" />
                                     ) : chk.status === 'critical' ? (
-                                      <ShieldAlert className="w-4 h-4 text-[#A82C22] dark:text-[#EBA099] shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                                      <ShieldAlert className="w-4 h-4 text-[#A82C22] dark:text-[#EBA099] shrink-0" strokeWidth={1.85} aria-hidden="true" />
                                     ) : (
-                                      <AlertTriangle className="w-4 h-4 text-[#9A6314] dark:text-[#E5BE74] shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                                      <AlertTriangle className="w-4 h-4 text-[#9A6314] dark:text-[#E5BE74] shrink-0" strokeWidth={1.85} aria-hidden="true" />
                                     )}
-                                    <span className="font-medium text-[#17243B] dark:text-[#FFFFFF]">
+                                    <span className="font-semibold text-[#17243B] dark:text-[#FFFFFF]">
                                       {chk.label}
                                     </span>
                                   </div>
@@ -655,7 +657,7 @@ export function AdminGovernanceView({
                     </div>
                   </div>
 
-                  <div className="ic-surface p-5 space-y-4">
+                  <div className="rounded-[12px] border border-[#C7D3D9] dark:border-[#2C3F5E] bg-[#EEF3F5] dark:bg-[#162235] p-5 space-y-4">
                     <div className="flex items-center justify-between gap-2">
                       <h3 className="font-display text-[14px] font-semibold text-[#17243B] dark:text-[#FFFFFF]">
                         Resumo recente
@@ -704,7 +706,7 @@ export function AdminGovernanceView({
 
           {activeTab === 'backups' && (
             <section className="ic-surface overflow-hidden">
-              <div className="px-5 py-4 border-b border-[#D4DFDA] dark:border-[#273957] bg-[#EBF2EF] dark:bg-[#121D31] flex flex-wrap items-center justify-between gap-3">
+              <div className="px-5 py-4 border-b border-[#C7DBD3] dark:border-[#273957] bg-[#F4F8F6] dark:bg-[#131F33] flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 className="font-display text-[14px] font-semibold text-[#17243B] dark:text-[#FFFFFF]">
                     Snapshots do banco SQLite e validação de restauração
@@ -740,7 +742,7 @@ export function AdminGovernanceView({
 
           {activeTab === 'privacy' && (
             <section className="ic-surface overflow-hidden">
-              <div className="px-5 py-4 border-b border-[#D4DFDA] dark:border-[#273957] bg-[#EBF2EF] dark:bg-[#121D31]">
+              <div className="px-5 py-4 border-b border-[#C7DBD3] dark:border-[#273957] bg-[#F4F8F6] dark:bg-[#131F33]">
                 <h2 className="font-display text-[14px] font-semibold text-[#17243B] dark:text-[#FFFFFF]">
                   Solicitações de titulares de dados (LGPD Art. 18)
                 </h2>

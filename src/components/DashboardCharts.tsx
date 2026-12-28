@@ -115,7 +115,7 @@ export function DashboardCharts({
       {/* Stage Distribution */}
       <div
         ref={barBoxRef}
-        className="xl:col-span-7 ic-surface p-5 flex flex-col justify-between gap-4 min-w-0"
+        className="xl:col-span-7 rounded-[12px] border border-[#C6E0D7] dark:border-[#1B574E] bg-[#F2F9F6] dark:bg-[#0D2B27] p-5 flex flex-col justify-between gap-4 min-w-0"
       >
         <div className="flex items-baseline justify-between gap-3">
           <div className="min-w-0">
@@ -263,7 +263,7 @@ export function DashboardCharts({
       {/* Composition Donut */}
       <div
         ref={donutBoxRef}
-        className="xl:col-span-5 ic-surface p-5 flex flex-col justify-between gap-4 min-w-0"
+        className="xl:col-span-5 rounded-[12px] border border-[#CBD8F0] dark:border-[#264173] bg-[#F3F7FD] dark:bg-[#132340] p-5 flex flex-col justify-between gap-4 min-w-0"
       >
         <div className="flex items-baseline justify-between gap-2">
           <div>

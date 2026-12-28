@@ -134,7 +134,7 @@ export function FilterBar({
   summaryText?: string;
 }) {
   return (
-    <div className="px-4 py-3 border-b border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B] space-y-2.5">
+    <div className="px-4 py-3.5 border-b border-[#C7DBD3] dark:border-[#273957] bg-[#F4F8F6] dark:bg-[#131F33] space-y-2.5">
       <div className="flex flex-col lg:flex-row lg:items-center gap-2.5">{children}</div>
       {(hasActiveFilters || summaryText) && (
         <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
@@ -249,7 +249,7 @@ export function DataTable<T>({
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse rounded-none text-xs">
           <thead>
-            <tr className="border-b border-[#D4DFDA] dark:border-[#273957] bg-[#DCE9E4] dark:bg-[#121D31] text-[#30343B] dark:text-[#A4B5C7]">
+            <tr className="border-b border-[#BFD4CC] dark:border-[#273957] bg-[#DCE9E4] dark:bg-[#122036] text-[#17243B] dark:text-[#E6EEF5]">
               {columns.map((col) => {
                 const isSortable = Boolean(col.sortValue);
                 const isActive = sortKey === col.key;
@@ -257,7 +257,7 @@ export function DataTable<T>({
                   <th
                     key={col.key}
                     scope="col"
-                    className={`py-2.5 px-4 font-semibold text-[11px] tracking-[0.01em] whitespace-nowrap ${
+                    className={`py-3 px-4 font-semibold text-[11.5px] tracking-[0.015em] whitespace-nowrap ${
                       col.align === 'right' ? 'text-right' : 'text-left'
                     } ${col.widthClass || ''}`}
                   >
@@ -265,19 +265,19 @@ export function DataTable<T>({
                       <button
                         type="button"
                         onClick={() => handleSort(col.key)}
-                        className={`inline-flex items-center gap-1 hover:text-[#17243B] dark:hover:text-[#FFFFFF] transition-colors cursor-pointer font-semibold ${
+                        className={`inline-flex items-center gap-1 hover:text-[#006E5E] dark:hover:text-[#34D1B8] transition-colors cursor-pointer font-semibold ${
                           col.align === 'right' ? 'flex-row-reverse' : ''
                         }`}
                       >
                         <span>{col.header}</span>
                         {isActive ? (
                           sortDir === 'asc' ? (
-                            <ArrowUp className="w-3 h-3 text-[#00A88F] dark:text-[#34D1B8]" strokeWidth={2.2} />
+                            <ArrowUp className="w-3.5 h-3.5 text-[#00A88F] dark:text-[#34D1B8]" strokeWidth={2.2} />
                           ) : (
-                            <ArrowDown className="w-3 h-3 text-[#00A88F] dark:text-[#34D1B8]" strokeWidth={2.2} />
+                            <ArrowDown className="w-3.5 h-3.5 text-[#00A88F] dark:text-[#34D1B8]" strokeWidth={2.2} />
                           )
                         ) : (
-                          <ArrowUpDown className="w-3 h-3 opacity-40" strokeWidth={1.75} />
+                          <ArrowUpDown className="w-3 h-3 text-[#4B5F66] dark:text-[#758AA1] opacity-60" strokeWidth={1.75} />
                         )}
                       </button>
                     ) : (
@@ -288,19 +288,19 @@ export function DataTable<T>({
               })}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#E2EAE6] dark:divide-[#1E2E47]">
+          <tbody className="divide-y divide-[#E4ECE8] dark:divide-[#1E2E47]">
             {pagedRows.map((row) => (
               <tr
                 key={rowKey(row)}
                 onClick={onRowClick ? () => onRowClick(row) : undefined}
-                className={`hover:bg-[#EBF2EF] dark:hover:bg-[#1F304D] transition-colors duration-100 ${
+                className={`odd:bg-[#FFFFFF] even:bg-[#F5F9F7]/75 dark:odd:bg-[#17243B] dark:even:bg-[#142034] hover:bg-[#E7F3EE] dark:hover:bg-[#1B2F4A] transition-colors duration-100 ${
                   onRowClick ? 'cursor-pointer' : ''
                 }`}
               >
                 {columns.map((col) => (
                   <td
                     key={col.key}
-                    className={`py-3 px-4 align-middle ${
+                    className={`py-3.5 px-4 align-middle ${
                       col.align === 'right' ? 'text-right' : 'text-left'
                     } ${col.widthClass || ''}`}
                   >
@@ -314,8 +314,8 @@ export function DataTable<T>({
       </div>
 
       {sortedRows.length > pageSize && (
-        <div className="px-4 py-2.5 border-t border-[#D4DFDA] dark:border-[#273957] bg-[#EBF2EF] dark:bg-[#121D31] flex flex-wrap items-center justify-between gap-3 text-[11px]">
-          <p className="text-[#5C646C] dark:text-[#A4B5C7] tabular-nums">
+        <div className="px-4 py-3 border-t border-[#C7DBD3] dark:border-[#273957] bg-[#EBF2EF] dark:bg-[#122036] flex flex-wrap items-center justify-between gap-3 text-[11px]">
+          <p className="text-[#45565B] dark:text-[#A4B5C7] font-medium tabular-nums">
             {pageStart + 1}–{Math.min(pageStart + pageSize, sortedRows.length)} de {sortedRows.length}
           </p>
           <div className="flex items-center gap-1.5">

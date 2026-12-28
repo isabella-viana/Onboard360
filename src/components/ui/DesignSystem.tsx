@@ -237,48 +237,101 @@ export function ExecutiveMetricCard({
   hint?: string;
   hintIcon?: React.ComponentType<{ className?: string; strokeWidth?: number }>;
   icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
-  tone?: 'jade' | 'blue' | 'navy' | 'amber';
+  tone?: 'jade' | 'teal' | 'blue' | 'navy' | 'slate' | 'amber' | 'neutral';
   active?: boolean;
   onClick?: () => void;
 }) {
+  const normalizedTone = tone === 'navy' ? 'slate' : tone;
   const palettes = {
     jade: {
-      circleOuter: 'bg-[#DCE9E4] dark:bg-[#0D3834]',
+      surface: 'bg-[#E5F2EE] dark:bg-[#0D2B27]',
+      border: 'border-[#BDD9D0] dark:border-[#1B574E]',
+      borderActive: 'border-[#00A88F] dark:border-[#34D1B8] ring-2 ring-[#00A88F]/20 dark:ring-[#34D1B8]/25',
+      hover: 'hover:border-[#00A88F] dark:hover:border-[#34D1B8]',
+      circleOuter: 'bg-[#C6E5DB] dark:bg-[#133F39]',
       circleInner: 'bg-[#00A88F] text-white',
       waveA: '#B5D8CF',
       waveB: '#00A88F',
-      borderActive: 'border-[#00A88F] dark:border-[#34D1B8]',
-      hintIcon: 'text-[#00A88F] dark:text-[#34D1B8]',
+      label: 'text-[#0E4A40] dark:text-[#9FE2D6]',
+      value: 'text-[#17243B] dark:text-[#FFFFFF]',
+      hint: 'text-[#3B625B] dark:text-[#A4C6C0]',
+      hintIcon: 'text-[#008773] dark:text-[#34D1B8]',
+    },
+    teal: {
+      surface: 'bg-[#DFEFEA] dark:bg-[#0B2623]',
+      border: 'border-[#B2D3C8] dark:border-[#1A4D46]',
+      borderActive: 'border-[#008773] dark:border-[#4ADBC3] ring-2 ring-[#008773]/20 dark:ring-[#4ADBC3]/25',
+      hover: 'hover:border-[#008773] dark:hover:border-[#4ADBC3]',
+      circleOuter: 'bg-[#BDE0D5] dark:bg-[#113A35]',
+      circleInner: 'bg-[#006E5E] dark:bg-[#00A88F] text-white',
+      waveA: '#A9D3C5',
+      waveB: '#006E5E',
+      label: 'text-[#0B433A] dark:text-[#9EE0D4]',
+      value: 'text-[#17243B] dark:text-[#FFFFFF]',
+      hint: 'text-[#355A53] dark:text-[#9FC2BC]',
+      hintIcon: 'text-[#006E5E] dark:text-[#4ADBC3]',
     },
     blue: {
-      circleOuter: 'bg-[#E8EEFA] dark:bg-[#192A4F]',
+      surface: 'bg-[#E9F0FC] dark:bg-[#132340]',
+      border: 'border-[#C5D5F3] dark:border-[#264173]',
+      borderActive: 'border-[#365FD6] dark:border-[#6E92F2] ring-2 ring-[#365FD6]/20 dark:ring-[#6E92F2]/25',
+      hover: 'hover:border-[#365FD6] dark:hover:border-[#6E92F2]',
+      circleOuter: 'bg-[#CFE0FA] dark:bg-[#1D335C]',
       circleInner: 'bg-[#365FD6] text-white',
       waveA: '#C2D1F4',
       waveB: '#365FD6',
-      borderActive: 'border-[#365FD6] dark:border-[#6E92F2]',
+      label: 'text-[#213D7D] dark:text-[#AEC5F8]',
+      value: 'text-[#17243B] dark:text-[#FFFFFF]',
+      hint: 'text-[#435883] dark:text-[#9FB4DB]',
       hintIcon: 'text-[#365FD6] dark:text-[#6E92F2]',
     },
-    navy: {
-      circleOuter: 'bg-[#E6ECEF] dark:bg-[#1E2E47]',
-      circleInner: 'bg-[#17243B] dark:bg-[#2F4363] text-white',
-      waveA: '#D4DFDA',
+    slate: {
+      surface: 'bg-[#E6ECEF] dark:bg-[#162235]',
+      border: 'border-[#C7D3D9] dark:border-[#2C3F5E]',
+      borderActive: 'border-[#17243B] dark:border-[#6E92F2] ring-2 ring-[#17243B]/15 dark:ring-[#6E92F2]/25',
+      hover: 'hover:border-[#496178] dark:hover:border-[#5D7EA8]',
+      circleOuter: 'bg-[#D0DCE2] dark:bg-[#223450]',
+      circleInner: 'bg-[#17243B] dark:bg-[#314A70] text-white',
+      waveA: '#C7D3D9',
       waveB: '#17243B',
-      borderActive: 'border-[#17243B] dark:border-[#6E92F2]',
-      hintIcon: 'text-[#5C646C] dark:text-[#A4B5C7]',
+      label: 'text-[#26384F] dark:text-[#C4D3E3]',
+      value: 'text-[#17243B] dark:text-[#FFFFFF]',
+      hint: 'text-[#4A5A6C] dark:text-[#9DB0C4]',
+      hintIcon: 'text-[#3D526B] dark:text-[#A4B5C7]',
     },
     amber: {
-      circleOuter: 'bg-[#F8F0E1] dark:bg-[#2B2314]',
+      surface: 'bg-[#F7EFE0] dark:bg-[#261E11]',
+      border: 'border-[#E3CFA9] dark:border-[#4D3B1D]',
+      borderActive: 'border-[#B57B20] dark:border-[#E5BE74] ring-2 ring-[#B57B20]/20 dark:ring-[#E5BE74]/25',
+      hover: 'hover:border-[#B57B20] dark:hover:border-[#E5BE74]',
+      circleOuter: 'bg-[#EDD8B2] dark:bg-[#3A2C16]',
       circleInner: 'bg-[#B57B20] text-white',
-      waveA: '#E9D7B7',
+      waveA: '#E5CFA6',
       waveB: '#B57B20',
-      borderActive: 'border-[#B57B20] dark:border-[#E5BE74]',
+      label: 'text-[#6B4812] dark:text-[#F0D39A]',
+      value: 'text-[#17243B] dark:text-[#FFFFFF]',
+      hint: 'text-[#7A5B2A] dark:text-[#D5B982]',
       hintIcon: 'text-[#9A6314] dark:text-[#E5BE74]',
     },
-  }[tone];
+    neutral: {
+      surface: 'bg-[#EEECE6] dark:bg-[#1A2433]',
+      border: 'border-[#D8D4CB] dark:border-[#2C384B]',
+      borderActive: 'border-[#5C646C] dark:border-[#758AA1] ring-2 ring-[#5C646C]/15',
+      hover: 'hover:border-[#9AA0A6] dark:hover:border-[#4A5B73]',
+      circleOuter: 'bg-[#E0DCD2] dark:bg-[#253246]',
+      circleInner: 'bg-[#464D56] dark:bg-[#3B4C66] text-white',
+      waveA: '#D8D4CB',
+      waveB: '#5C646C',
+      label: 'text-[#3E434A] dark:text-[#C5CFD9]',
+      value: 'text-[#17243B] dark:text-[#FFFFFF]',
+      hint: 'text-[#5C646C] dark:text-[#98A7B5]',
+      hintIcon: 'text-[#5C646C] dark:text-[#98A7B5]',
+    },
+  }[normalizedTone];
 
-  const cardClasses = `relative overflow-hidden text-left rounded-[12px] border px-5 py-4 bg-[#FFFFFF] dark:bg-[#17243B] transition-colors duration-150 ${
-    active ? palettes.borderActive : 'border-[#D4DFDA] dark:border-[#273957]'
-  } ${onClick ? 'hover:border-[#00A88F]/70 dark:hover:border-[#34D1B8]/60 cursor-pointer' : ''}`;
+  const cardClasses = `relative overflow-hidden text-left rounded-[12px] border px-5 py-4.5 ${palettes.surface} transition-colors duration-150 ${
+    active ? palettes.borderActive : palettes.border
+  } ${onClick ? `${palettes.hover} cursor-pointer` : ''}`;
 
   const body = (
     <>
@@ -287,10 +340,10 @@ export function ExecutiveMetricCard({
         viewBox="0 0 180 110"
         fill="none"
         preserveAspectRatio="xMaxYMax slice"
-        className="pointer-events-none select-none absolute right-0 bottom-0 h-full w-40 opacity-55 dark:opacity-18"
+        className="pointer-events-none select-none absolute right-0 bottom-0 h-full w-40 opacity-50 dark:opacity-16"
       >
-        <path d="M55 110C88 68 128 38 180 28V110H55Z" fill={palettes.waveA} fillOpacity="0.55" />
-        <path d="M100 110C124 78 150 60 180 54V110H100Z" fill={palettes.waveB} fillOpacity="0.28" />
+        <path d="M55 110C88 68 128 38 180 28V110H55Z" fill={palettes.waveA} fillOpacity="0.6" />
+        <path d="M100 110C124 78 150 60 180 54V110H100Z" fill={palettes.waveB} fillOpacity="0.22" />
       </svg>
 
       <div className="relative z-10 flex items-center gap-4 min-w-0">
@@ -302,15 +355,15 @@ export function ExecutiveMetricCard({
             <Icon className="w-5 h-5" strokeWidth={2} />
           </span>
         </span>
-        <div className="min-w-0 space-y-0.5">
-          <p className="text-[12.5px] font-semibold text-[#30343B] dark:text-[#E6EEF5] truncate">
+        <div className="min-w-0 space-y-1">
+          <p className={`text-[12.5px] font-semibold tracking-[-0.005em] truncate ${palettes.label}`}>
             {label}
           </p>
-          <p className="font-display text-[28px] leading-[1.08] font-bold tracking-[-0.03em] text-[#17243B] dark:text-[#FFFFFF] tabular-nums">
+          <p className={`font-display text-[30px] leading-[1.05] font-bold tracking-[-0.035em] tabular-nums ${palettes.value}`}>
             {value}
           </p>
           {hint && (
-            <p className="text-[11.5px] font-normal text-[#5C646C] dark:text-[#A4B5C7] flex items-center gap-1 pt-0.5 truncate">
+            <p className={`text-[11.5px] font-normal flex items-center gap-1 pt-0.5 truncate ${palettes.hint}`}>
               {HintIcon && <HintIcon className={`w-3.5 h-3.5 shrink-0 ${palettes.hintIcon}`} strokeWidth={1.85} aria-hidden="true" />}
               <span className="truncate">{hint}</span>
             </p>
@@ -322,7 +375,7 @@ export function ExecutiveMetricCard({
 
   if (onClick) {
     return (
-      <button type="button" onClick={onClick} className={`${cardClasses} w-full`}>
+      <button type="button" onClick={onClick} aria-pressed={active} className={`${cardClasses} w-full`}>
         {body}
       </button>
     );
@@ -331,7 +384,7 @@ export function ExecutiveMetricCard({
 }
 
 /**
- * Compact operational mini-metric card matching the secondary 4-column row in Governança.
+ * Operational mini-metric card with category-tinted soft backgrounds and stronger hierarchy.
  */
 export function MiniMetricCard({
   label,
@@ -339,58 +392,119 @@ export function MiniMetricCard({
   hint,
   icon: Icon,
   tone = 'jade',
+  active = false,
   onClick,
 }: {
   label: string;
   value: string | number;
   hint?: string;
   icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
-  tone?: 'jade' | 'blue' | 'navy' | 'teal';
+  tone?: 'jade' | 'teal' | 'blue' | 'navy' | 'slate' | 'amber' | 'neutral';
+  active?: boolean;
   onClick?: () => void;
 }) {
-  const iconColors = {
-    jade: 'bg-[#DCE9E4] dark:bg-[#0D3834] text-[#00A88F] dark:text-[#34D1B8]',
-    blue: 'bg-[#E8EEFA] dark:bg-[#192A4F] text-[#365FD6] dark:text-[#6E92F2]',
-    navy: 'bg-[#E6ECEF] dark:bg-[#1E2E47] text-[#17243B] dark:text-[#C1D0DF]',
-    teal: 'bg-[#DCE9E4] dark:bg-[#0D3834] text-[#006E5E] dark:text-[#4ADBC3]',
-  }[tone];
+  const normalizedTone = tone === 'navy' ? 'slate' : tone;
+  const palettes = {
+    jade: {
+      surface: 'bg-[#E5F2EE] dark:bg-[#0D2B27]',
+      border: 'border-[#BDD9D0] dark:border-[#1B574E]',
+      borderActive: 'border-[#00A88F] dark:border-[#34D1B8] ring-2 ring-[#00A88F]/20 dark:ring-[#34D1B8]/25',
+      hover: 'hover:border-[#00A88F] dark:hover:border-[#34D1B8]',
+      icon: 'bg-[#C6E5DB] dark:bg-[#133F39] text-[#006E5E] dark:text-[#4ADBC3]',
+      label: 'text-[#0E4A40] dark:text-[#9FE2D6]',
+      hint: 'text-[#3B625B] dark:text-[#A4C6C0]',
+      chevron: 'text-[#008773] dark:text-[#34D1B8]',
+    },
+    teal: {
+      surface: 'bg-[#DFEFEA] dark:bg-[#0B2623]',
+      border: 'border-[#B2D3C8] dark:border-[#1A4D46]',
+      borderActive: 'border-[#008773] dark:border-[#4ADBC3] ring-2 ring-[#008773]/20 dark:ring-[#4ADBC3]/25',
+      hover: 'hover:border-[#008773] dark:hover:border-[#4ADBC3]',
+      icon: 'bg-[#BDE0D5] dark:bg-[#113A35] text-[#00574A] dark:text-[#4ADBC3]',
+      label: 'text-[#0B433A] dark:text-[#9EE0D4]',
+      hint: 'text-[#355A53] dark:text-[#9FC2BC]',
+      chevron: 'text-[#006E5E] dark:text-[#4ADBC3]',
+    },
+    blue: {
+      surface: 'bg-[#E9F0FC] dark:bg-[#132340]',
+      border: 'border-[#C5D5F3] dark:border-[#264173]',
+      borderActive: 'border-[#365FD6] dark:border-[#6E92F2] ring-2 ring-[#365FD6]/20 dark:ring-[#6E92F2]/25',
+      hover: 'hover:border-[#365FD6] dark:hover:border-[#6E92F2]',
+      icon: 'bg-[#CFE0FA] dark:bg-[#1D335C] text-[#2448AD] dark:text-[#8FB0F7]',
+      label: 'text-[#213D7D] dark:text-[#AEC5F8]',
+      hint: 'text-[#435883] dark:text-[#9FB4DB]',
+      chevron: 'text-[#365FD6] dark:text-[#6E92F2]',
+    },
+    slate: {
+      surface: 'bg-[#E6ECEF] dark:bg-[#162235]',
+      border: 'border-[#C7D3D9] dark:border-[#2C3F5E]',
+      borderActive: 'border-[#17243B] dark:border-[#6E92F2] ring-2 ring-[#17243B]/15 dark:ring-[#6E92F2]/25',
+      hover: 'hover:border-[#496178] dark:hover:border-[#5D7EA8]',
+      icon: 'bg-[#D0DCE2] dark:bg-[#223450] text-[#17243B] dark:text-[#C4D3E3]',
+      label: 'text-[#26384F] dark:text-[#C4D3E3]',
+      hint: 'text-[#4A5A6C] dark:text-[#9DB0C4]',
+      chevron: 'text-[#3D526B] dark:text-[#A4B5C7]',
+    },
+    amber: {
+      surface: 'bg-[#F7EFE0] dark:bg-[#261E11]',
+      border: 'border-[#E3CFA9] dark:border-[#4D3B1D]',
+      borderActive: 'border-[#B57B20] dark:border-[#E5BE74] ring-2 ring-[#B57B20]/20 dark:ring-[#E5BE74]/25',
+      hover: 'hover:border-[#B57B20] dark:hover:border-[#E5BE74]',
+      icon: 'bg-[#EDD8B2] dark:bg-[#3A2C16] text-[#855814] dark:text-[#F0D39A]',
+      label: 'text-[#6B4812] dark:text-[#F0D39A]',
+      hint: 'text-[#7A5B2A] dark:text-[#D5B982]',
+      chevron: 'text-[#9A6314] dark:text-[#E5BE74]',
+    },
+    neutral: {
+      surface: 'bg-[#EEECE6] dark:bg-[#1A2433]',
+      border: 'border-[#D8D4CB] dark:border-[#2C384B]',
+      borderActive: 'border-[#5C646C] dark:border-[#758AA1] ring-2 ring-[#5C646C]/15',
+      hover: 'hover:border-[#9AA0A6] dark:hover:border-[#4A5B73]',
+      icon: 'bg-[#E0DCD2] dark:bg-[#253246] text-[#30343B] dark:text-[#C5CFD9]',
+      label: 'text-[#3E434A] dark:text-[#C5CFD9]',
+      hint: 'text-[#5C646C] dark:text-[#98A7B5]',
+      chevron: 'text-[#5C646C] dark:text-[#98A7B5]',
+    },
+  }[normalizedTone];
 
-  const classes = `w-full text-left rounded-[12px] border border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B] px-4 py-3.5 flex items-center justify-between gap-3 transition-colors duration-150 ${
-    onClick ? 'hover:border-[#00A88F]/60 dark:hover:border-[#34D1B8]/50 cursor-pointer' : ''
+  const classes = `w-full text-left rounded-[12px] border ${palettes.surface} ${
+    active ? palettes.borderActive : palettes.border
+  } px-4 py-4 flex items-center justify-between gap-3 transition-colors duration-150 ${
+    onClick ? `${palettes.hover} cursor-pointer` : ''
   }`;
 
   const content = (
     <>
-      <div className="flex items-center gap-3 min-w-0">
+      <div className="flex items-center gap-3.5 min-w-0">
         <span
           aria-hidden="true"
-          className={`w-10 h-10 rounded-full ${iconColors} inline-flex items-center justify-center shrink-0`}
+          className={`w-11 h-11 rounded-[10px] ${palettes.icon} inline-flex items-center justify-center shrink-0`}
         >
-          <Icon className="w-4.5 h-4.5" strokeWidth={1.85} />
+          <Icon className="w-5 h-5" strokeWidth={1.9} />
         </span>
-        <div className="min-w-0">
-          <p className="text-[11.5px] font-medium text-[#5C646C] dark:text-[#A4B5C7] truncate">
+        <div className="min-w-0 space-y-0.5">
+          <p className={`text-[12px] font-semibold leading-tight truncate ${palettes.label}`}>
             {label}
           </p>
-          <p className="font-display text-[20px] font-bold leading-tight text-[#17243B] dark:text-[#FFFFFF] tabular-nums">
+          <p className="font-display text-[26px] font-bold leading-[1.08] tracking-[-0.03em] text-[#17243B] dark:text-[#FFFFFF] tabular-nums">
             {value}
           </p>
           {hint && (
-            <p className="text-[11px] font-normal text-[#7E868C] dark:text-[#758AA1] truncate">
+            <p className={`text-[11px] font-normal truncate pt-0.5 ${palettes.hint}`}>
               {hint}
             </p>
           )}
         </div>
       </div>
       {onClick && (
-        <ChevronRight className="w-4 h-4 text-[#7E868C] dark:text-[#758AA1] shrink-0" strokeWidth={1.75} aria-hidden="true" />
+        <ChevronRight className={`w-4 h-4 shrink-0 ${palettes.chevron}`} strokeWidth={1.9} aria-hidden="true" />
       )}
     </>
   );
 
   if (onClick) {
     return (
-      <button type="button" onClick={onClick} className={classes}>
+      <button type="button" onClick={onClick} aria-pressed={active} className={classes}>
         {content}
       </button>
     );
@@ -412,26 +526,35 @@ export function HighlightFeatureCard({
   description: string;
   tone?: 'jade' | 'blue' | 'teal';
 }) {
-  const toneClass =
+  const palette =
     tone === 'blue'
-      ? 'bg-[#E8EEFA] dark:bg-[#192A4F] text-[#365FD6] dark:text-[#6E92F2]'
+      ? {
+          card: 'bg-[#E9F0FC] dark:bg-[#132340] border-[#C5D5F3] dark:border-[#264173]',
+          icon: 'bg-[#CFE0FA] dark:bg-[#1D335C] text-[#2448AD] dark:text-[#8FB0F7]',
+        }
       : tone === 'teal'
-        ? 'bg-[#DCE9E4] dark:bg-[#0D3834] text-[#006E5E] dark:text-[#4ADBC3]'
-        : 'bg-[#DCE9E4] dark:bg-[#0D3834] text-[#00A88F] dark:text-[#34D1B8]';
+        ? {
+            card: 'bg-[#E6ECEF] dark:bg-[#162235] border-[#C7D3D9] dark:border-[#2C3F5E]',
+            icon: 'bg-[#D0DCE2] dark:bg-[#223450] text-[#17243B] dark:text-[#C4D3E3]',
+          }
+        : {
+            card: 'bg-[#E5F2EE] dark:bg-[#0D2B27] border-[#BDD9D0] dark:border-[#1B574E]',
+            icon: 'bg-[#C6E5DB] dark:bg-[#133F39] text-[#006E5E] dark:text-[#4ADBC3]',
+          };
 
   return (
-    <div className="rounded-[12px] border border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B] px-4 py-3.5 flex items-center gap-3.5">
+    <div className={`rounded-[12px] border px-4 py-3.5 flex items-center gap-3.5 ${palette.card}`}>
       <span
         aria-hidden="true"
-        className={`w-10 h-10 rounded-full ${toneClass} inline-flex items-center justify-center shrink-0`}
+        className={`w-10 h-10 rounded-[10px] ${palette.icon} inline-flex items-center justify-center shrink-0`}
       >
-        <Icon className="w-4.5 h-4.5" strokeWidth={1.85} />
+        <Icon className="w-4.5 h-4.5" strokeWidth={1.9} />
       </span>
       <div className="min-w-0">
         <p className="text-[13px] font-semibold text-[#17243B] dark:text-[#FFFFFF] leading-snug">
           {title}
         </p>
-        <p className="text-[12px] font-normal text-[#5C646C] dark:text-[#A4B5C7] leading-snug">
+        <p className="text-[12px] font-normal text-[#4B5B63] dark:text-[#A4B5C7] leading-snug">
           {description}
         </p>
       </div>

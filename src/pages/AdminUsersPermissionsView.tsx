@@ -287,7 +287,7 @@ export function AdminUsersPermissionsView({
           />
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="font-medium text-[#30343B] dark:text-[#FFFFFF] truncate">{u.name}</span>
+              <span className="font-semibold text-[#17243B] dark:text-[#FFFFFF] truncate">{u.name}</span>
               {u.id === currentUserId && <Badge tone="brand">Você</Badge>}
             </div>
             <p className="text-[11px] font-normal text-[#5C646C] dark:text-[#A4B5C7] mt-0.5 tabular-nums">
@@ -356,9 +356,9 @@ export function AdminUsersPermissionsView({
         <button
           type="button"
           onClick={() => openEditor(u)}
-          className="h-7 inline-flex items-center gap-1.5 px-2.5 rounded-[6px] text-xs font-medium border border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B] text-[#30343B] dark:text-[#E6EEF5] hover:bg-[#EBF2EF] dark:hover:bg-[#1F304D] hover:border-[#BCCBC5] dark:hover:border-[#364D73] transition-colors cursor-pointer whitespace-nowrap"
+          className="h-7.5 inline-flex items-center gap-1.5 px-2.5 rounded-[8px] text-xs font-semibold border border-[#BDD9D0] dark:border-[#1B574E] text-[#006E5E] dark:text-[#4ADBC3] bg-[#E5F2EE] dark:bg-[#0D2B27] hover:bg-[#D3EADF] dark:hover:bg-[#123B35] hover:border-[#00A88F] dark:hover:border-[#34D1B8] transition-colors cursor-pointer whitespace-nowrap"
         >
-          <KeyRound className="w-3.5 h-3.5 text-[#5C646C] dark:text-[#A4B5C7]" strokeWidth={1.75} aria-hidden="true" />
+          <KeyRound className="w-3.5 h-3.5" strokeWidth={1.9} aria-hidden="true" />
           {canManageUsers ? 'Gerenciar acesso' : 'Ver permissões'}
         </button>
       ),
