@@ -52,7 +52,7 @@ export function InitialsAvatar({
 
   const toneClass =
     tone === 'sidebar'
-      ? 'bg-[#00A88F]/20 text-[#FFFFFF] border-[#00A88F]/40'
+      ? 'bg-[#00A88F] text-[#FFFFFF] border-[#00A88F]'
       : tone === 'blue'
         ? 'bg-[#E8EEFA] text-[#2448AD] border-[#C2D1F4] dark:bg-[#192A4F] dark:text-[#8FB0F7] dark:border-[#2F4C8A]'
         : tone === 'violet' || tone === 'lavender'

@@ -11,13 +11,13 @@ import {
 import {
   Badge,
   DataTable,
+  ExecutiveMetricCard,
   FilterBar,
   InitialsAvatar,
   Modal,
-  PageHeader,
+  ModuleBanner,
   SearchInput,
   Select,
-  StatCard,
   type DataTableColumn,
 } from '../components/ui';
 
@@ -203,18 +203,16 @@ export function AdminAuditView({
   ];
 
   return (
-    <div className="space-y-5">
-      <PageHeader
-        breadcrumbs={[
-          { label: 'Onboard360', onClick: onNavigateDashboard },
-          { label: 'Governança' },
-          { label: 'Auditoria e logs' },
-        ]}
+    <div className="space-y-6">
+      <ModuleBanner
+        eyebrow="Auditoria e logs"
         title="Trilha de auditoria e rastreabilidade"
+        description="Eventos imutáveis encadeados por SHA-256 para governança, segurança e conformidade LGPD."
+        tagline="Rastreabilidade integral em cada ação."
         actions={
           <div className="flex flex-wrap items-center gap-2">
             {chainIntegrity && (
-              <Badge tone={chainIntegrity.valid ? 'success' : 'danger'} className="h-8 px-2.5 text-xs">
+              <Badge tone={chainIntegrity.valid ? 'success' : 'danger'} className="h-9 px-3 text-xs">
                 {chainIntegrity.valid ? (
                   <ShieldCheck className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
                 ) : (
@@ -228,7 +226,7 @@ export function AdminAuditView({
             <button
               type="button"
               onClick={() => void loadLogs()}
-              className="h-8 inline-flex items-center gap-1.5 px-3 rounded-[8px] text-xs font-medium border border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B] text-[#30343B] dark:text-[#E6EEF5] hover:bg-[#EBF2EF] dark:hover:bg-[#1F304D] transition-colors cursor-pointer"
+              className="h-9 inline-flex items-center gap-1.5 px-3.5 rounded-[8px] text-[12.5px] font-medium border border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B] text-[#30343B] dark:text-[#E6EEF5] hover:bg-[#EBF2EF] dark:hover:bg-[#1F304D] transition-colors cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5 text-[#5C646C] dark:text-[#A4B5C7]" strokeWidth={1.75} aria-hidden="true" />
               Atualizar
@@ -237,28 +235,28 @@ export function AdminAuditView({
         }
       />
 
-      {/* 3 Standardized KPI Indicators */}
-      <section aria-label="Resumo de auditoria" className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <StatCard
+      {/* 3 Standardized Executive KPI Indicators */}
+      <section aria-label="Resumo de auditoria" className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <ExecutiveMetricCard
           label="Eventos listados"
           value={items.length}
           hint={hasFilters ? 'Com filtros aplicados' : 'Registros mais recentes'}
           icon={History}
-          iconTone="violet"
+          tone="jade"
         />
-        <StatCard
+        <ExecutiveMetricCard
           label="Integridade da trilha"
           value={chainIntegrity ? (chainIntegrity.valid ? 'Íntegra' : 'Divergente') : '—'}
           hint={chainIntegrity ? `${chainIntegrity.totalEntries} evento(s) encadeados` : 'Verificando'}
           icon={ShieldCheck}
-          iconTone="emerald"
+          tone="blue"
         />
-        <StatCard
+        <ExecutiveMetricCard
           label="Bloqueios e falhas"
           value={blockedOrFailedCount}
-          hint="Tentativas negadas ou inválidas na lista"
+          hint="Tentativas negadas ou inválidas"
           icon={ShieldAlert}
-          iconTone="amber"
+          tone="amber"
           active={result === 'blocked' || result === 'failure'}
           onClick={() => setResult(result === 'blocked' ? 'all' : 'blocked')}
         />

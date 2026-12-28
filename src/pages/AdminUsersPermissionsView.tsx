@@ -16,13 +16,13 @@ import {
   ConfirmationDialog,
   DataTable,
   Drawer,
+  ExecutiveMetricCard,
   FilterBar,
   FormField,
   InitialsAvatar,
-  PageHeader,
+  ModuleBanner,
   SearchInput,
   Select,
-  StatCard,
   type DataTableColumn,
 } from '../components/ui';
 import {
@@ -368,23 +368,20 @@ export function AdminUsersPermissionsView({
   const hasFilters = Boolean(search.trim() || roleFilter !== 'all' || statusFilter !== 'all');
 
   return (
-    <div className="space-y-5">
-      <PageHeader
-        breadcrumbs={[
-          { label: 'Onboard360', onClick: onNavigateDashboard },
-          { label: 'Governança' },
-          { label: 'Usuários e permissões' },
-        ]}
+    <div className="space-y-6">
+      <ModuleBanner
+        eyebrow="Usuários e permissões"
         title="Usuários e permissões"
         description="Gerencie contas da equipe interna, perfis RBAC, MFA e permissões por módulo."
+        tagline="Controle de acesso com segurança granular."
         actions={
           canManageUsers ? (
             <button
               type="button"
               onClick={openCreateDrawer}
-              className="h-8 inline-flex items-center gap-1.5 px-3 rounded-[8px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover transition-colors cursor-pointer whitespace-nowrap"
+              className="h-9 inline-flex items-center gap-1.5 px-3.5 rounded-[8px] text-[12.5px] font-medium text-white bg-[#00A88F] hover:bg-[#008773] transition-colors cursor-pointer whitespace-nowrap"
             >
-              <UserPlus className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+              <UserPlus className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
               Novo usuário
             </button>
           ) : undefined
@@ -394,35 +391,35 @@ export function AdminUsersPermissionsView({
       {feedback && <Alert tone="success">{feedback}</Alert>}
       {errorMsg && <Alert tone="danger">{errorMsg}</Alert>}
 
-      {/* 3 Standardized KPI Indicators */}
-      <section aria-label="Resumo de usuários" className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <StatCard
+      {/* 3 Standardized Executive KPI Indicators */}
+      <section aria-label="Resumo de usuários" className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <ExecutiveMetricCard
           label="Total de usuários"
           value={metrics.total}
           hint="Contas internas registradas"
           icon={Users}
-          iconTone="violet"
+          tone="jade"
           active={statusFilter === 'all' && roleFilter === 'all'}
           onClick={() => {
             setStatusFilter('all');
             setRoleFilter('all');
           }}
         />
-        <StatCard
+        <ExecutiveMetricCard
           label="Usuários ativos"
           value={metrics.active}
           hint={`${metrics.total - metrics.active} revogado(s)`}
           icon={Shield}
-          iconTone="emerald"
+          tone="blue"
           active={statusFilter === 'active'}
           onClick={() => setStatusFilter(statusFilter === 'active' ? 'all' : 'active')}
         />
-        <StatCard
+        <ExecutiveMetricCard
           label="Administradores"
           value={metrics.admins}
           hint="Superadministradores e Administradores"
           icon={KeyRound}
-          iconTone="blue"
+          tone="navy"
           active={roleFilter === 'superadmin' || roleFilter === 'admin'}
           onClick={() => setRoleFilter(roleFilter === 'admin' ? 'all' : 'admin')}
         />

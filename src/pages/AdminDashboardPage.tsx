@@ -1,28 +1,43 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
   ArrowLeft,
+  ArrowRight,
+  BarChart3,
   Bell,
+  Bold,
+  Building2,
+  Calendar,
   Check,
   CheckCircle2,
   Clock,
   Copy,
   Eye,
   EyeOff,
+  FileCheck2,
   FileText,
   History,
+  Italic,
   KeyRound,
   Layers,
   LayoutDashboard,
   Link2,
+  List,
+  ListOrdered,
+  Maximize2,
+  Minimize2,
   Plus,
   Search,
   Settings,
-  Shield,
+  Settings2,
+  ShieldCheck,
   Trash2,
+  Underline,
+  UserCheck,
   Users,
+  Zap,
 } from 'lucide-react';
-import { BrandLogo, Onboard360Mark, ThemeToggle, type ThemeMode } from '../components/BrandLogo';
+import { BrandLogo, ThemeToggle, type ThemeMode } from '../components/BrandLogo';
 import { DashboardCharts } from '../components/DashboardCharts';
 import { StatusIndicator } from '../components/StatusIndicator';
 import {
@@ -33,12 +48,16 @@ import {
   Dropdown,
   FilterBar,
   FormField,
+  HighlightFeatureCard,
+  HorizontalStepper,
   InitialsAvatar,
-  PageHeader,
+  MiniMetricCard,
+  ModuleBanner,
   SearchInput,
+  SectionCardHeader,
+  SegmentedTabs,
   Select,
   Sidebar,
-  StatCard,
   Tooltip,
   Topbar,
   type BreadcrumbItem,
@@ -165,7 +184,8 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
   const [selectedOnboardingId, setSelectedOnboardingId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  // New Onboarding Form
+  // New Onboarding Form (4-step interactive wizard matching approved reference)
+  const [newStep, setNewStep] = useState<1 | 2 | 3 | 4>(1);
   const [newClientName, setNewClientName] = useState('');
   const [newTradeName, setNewTradeName] = useState('');
   const [newCnpj, setNewCnpj] = useState('');
@@ -185,6 +205,8 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
   const [settingsTab, setSettingsTab] = useState<'terms' | 'legal'>('terms');
   const [settings, setSettings] = useState<TermsConfig | null>(null);
   const [settingsSavedMsg, setSettingsSavedMsg] = useState('');
+  const [termExpanded, setTermExpanded] = useState(false);
+  const termBodyRef = useRef<HTMLTextAreaElement | null>(null);
   const [legalConfig, setLegalConfig] = useState<LegalAndPrivacyConfig>(DEFAULT_LEGAL_PRIVACY_CONFIG);
   const [securityPolicy, setSecurityPolicy] = useState<SecurityPolicySettings>({
     requireAdminMfa: true,
@@ -506,12 +528,39 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
       setNewCnpj('');
       setNewContactName('');
       setNewContactEmail('');
+      setNewStep(1);
       await loadDashboard();
     } catch {
       setNewError('Erro de conexão ao criar onboarding.');
     } finally {
       setCreating(false);
     }
+  };
+
+  const applyTermFormatting = (kind: 'bold' | 'italic' | 'underline' | 'ul' | 'ol' | 'link') => {
+    if (!settings) return;
+    const el = termBodyRef.current;
+    const current = settings.body;
+    const start = el ? el.selectionStart : current.length;
+    const end = el ? el.selectionEnd : current.length;
+    const selected = current.slice(start, end);
+    let insertion = '';
+    if (kind === 'bold') insertion = `**${selected || 'texto em destaque'}**`;
+    else if (kind === 'italic') insertion = `*${selected || 'texto em itálico'}*`;
+    else if (kind === 'underline') insertion = `<u>${selected || 'texto sublinhado'}</u>`;
+    else if (kind === 'ul') insertion = `\n- ${selected || 'Item da lista'}`;
+    else if (kind === 'ol') insertion = `\n1. ${selected || 'Item numerado'}`;
+    else if (kind === 'link') insertion = `[${selected || 'texto do link'}](https://)`;
+
+    const nextBody = current.slice(0, start) + insertion + current.slice(end);
+    setSettings({ ...settings, body: nextBody });
+    setTimeout(() => {
+      if (termBodyRef.current) {
+        termBodyRef.current.focus();
+        const cursor = start + insertion.length;
+        termBodyRef.current.setSelectionRange(cursor, cursor);
+      }
+    }, 0);
   };
 
   const handleCopyRowLink = async (id: string, publicToken: string) => {
@@ -1202,7 +1251,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
 
   const topbarBreadcrumbs: BreadcrumbItem[] = [
     { label: 'Onboard360', onClick: handleAuthenticatedBrandClick },
-    ...(activeItemMeta ? [{ label: activeItemMeta.group }, { label: activeItemMeta.label }] : [{ label: 'Painel' }]),
+    ...(activeItemMeta ? [{ label: activeItemMeta.label }] : [{ label: 'Painel' }]),
   ];
 
   const waitingClientCount =
@@ -1456,10 +1505,13 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
               {hasPermission(userPermissions, 'onboardings.create') && (
                 <button
                   type="button"
-                  onClick={() => setActiveNav('new')}
-                  className="hidden sm:inline-flex h-8 items-center gap-1.5 px-3 rounded-[8px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer whitespace-nowrap"
+                  onClick={() => {
+                    setNewStep(1);
+                    setActiveNav('new');
+                  }}
+                  className="hidden sm:inline-flex h-9 items-center gap-1.5 px-3.5 rounded-[8px] text-[12.5px] font-medium text-white bg-[#00A88F] hover:bg-[#008773] transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  <Plus className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
+                  <Plus className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
                   Novo onboarding
                 </button>
               )}
@@ -1467,30 +1519,35 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
           }
         />
 
-        <main id="main-content" tabIndex={-1} className="flex-1 px-4 sm:px-6 lg:px-8 py-6 max-w-[1360px] w-full mx-auto space-y-5 focus:outline-none">
+        <main id="main-content" tabIndex={-1} className="flex-1 px-4 sm:px-6 lg:px-8 py-5 max-w-[1380px] w-full mx-auto space-y-6 focus:outline-none">
           {/* OVERVIEW VIEW */}
           {activeNav === 'overview' && canViewOnboardings && (
-            <div className="space-y-5">
-              <PageHeader
-                breadcrumbs={[{ label: 'Onboard360' }, { label: 'Operação' }, { label: 'Onboardings' }]}
+            <div className="space-y-6">
+              <ModuleBanner
+                eyebrow="Dashboard e registros"
                 title="Gestão de onboardings"
                 description="Acompanhe preenchimento, análise técnica e formalização dos clientes."
+                tagline="Visão clara de cada etapa ativa."
                 actions={
                   <div className="flex flex-wrap items-center gap-2">
                     <button
                       type="button"
                       onClick={() => setShowStageBreakdown((v) => !v)}
-                      className="h-8 px-3 rounded-[8px] text-xs font-medium border border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B] text-[#5C646C] dark:text-[#A4B5C7] hover:text-[#30343B] dark:hover:text-[#FFFFFF] hover:bg-[#EBF2EF] dark:hover:bg-[#1F304D] transition-colors cursor-pointer"
+                      className="h-9 inline-flex items-center gap-1.5 px-3.5 rounded-[8px] text-[12.5px] font-medium border border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B] text-[#30343B] dark:text-[#E6EEF5] hover:bg-[#EBF2EF] dark:hover:bg-[#1F304D] transition-colors cursor-pointer"
                     >
-                      {showStageBreakdown ? 'Ocultar distribuição' : 'Distribuição por etapa'}
+                      <BarChart3 className="w-4 h-4 text-[#00A88F] dark:text-[#34D1B8]" strokeWidth={1.75} aria-hidden="true" />
+                      {showStageBreakdown ? 'Ocultar gráficos' : 'Distribuição por etapa'}
                     </button>
                     {hasPermission(userPermissions, 'onboardings.create') && (
                       <button
                         type="button"
-                        onClick={() => setActiveNav('new')}
-                        className="h-8 inline-flex items-center gap-1.5 px-3 rounded-[8px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover transition-colors cursor-pointer"
+                        onClick={() => {
+                          setNewStep(1);
+                          setActiveNav('new');
+                        }}
+                        className="h-9 inline-flex items-center gap-1.5 px-3.5 rounded-[8px] text-[12.5px] font-medium text-white bg-[#00A88F] hover:bg-[#008773] transition-colors cursor-pointer"
                       >
-                        <Plus className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
+                        <Plus className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
                         Novo onboarding
                       </button>
                     )}
@@ -1499,45 +1556,41 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
               />
 
               {/* 4 Balanced KPI Indicators */}
-              <section aria-label="Indicadores de onboarding" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <StatCard
+              <section aria-label="Indicadores de onboarding" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                <MiniMetricCard
                   label="Total de onboardings"
                   value={totalCount}
-                  hint="Todos os registros ativos e históricos"
+                  hint="Registros ativos e históricos"
                   icon={Layers}
-                  iconTone="violet"
-                  active={statusFilter === 'all'}
+                  tone="jade"
                   onClick={() => setStatusFilter('all')}
                 />
-                <StatCard
+                <MiniMetricCard
                   label="Aguardando cliente"
                   value={waitingClientCount}
                   hint={`${statusCounts.em_preenchimento} em preenchimento`}
                   icon={Clock}
-                  iconTone="amber"
-                  active={statusFilter === 'group_waiting_client'}
+                  tone="blue"
                   onClick={() =>
                     setStatusFilter(statusFilter === 'group_waiting_client' ? 'all' : 'group_waiting_client')
                   }
                 />
-                <StatCard
+                <MiniMetricCard
                   label="Em análise / triagem"
                   value={inReviewCount}
                   hint={`${statusCounts.aguardando_complementacao} com pendências`}
                   icon={Search}
-                  iconTone="blue"
-                  active={statusFilter === 'group_in_review'}
+                  tone="navy"
                   onClick={() =>
                     setStatusFilter(statusFilter === 'group_in_review' ? 'all' : 'group_in_review')
                   }
                 />
-                <StatCard
+                <MiniMetricCard
                   label="Aprovados e concluídos"
                   value={finishedCount}
                   hint={`${statusCounts.concluido} concluído(s)`}
                   icon={CheckCircle2}
-                  iconTone="emerald"
-                  active={statusFilter === 'group_finished'}
+                  tone="teal"
                   onClick={() =>
                     setStatusFilter(statusFilter === 'group_finished' ? 'all' : 'group_finished')
                   }
@@ -1656,178 +1709,400 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
             </div>
           )}
 
-          {/* NEW ONBOARDING / LINK GENERATOR VIEW */}
+          {/* NEW ONBOARDING / 4-STEP INTERACTIVE WIZARD (exact approved mockup) */}
           {activeNav === 'new' && hasPermission(userPermissions, 'onboardings.create') && (
             <div className="space-y-6">
-              <PageHeader
-                breadcrumbs={[
-                  { label: 'Onboard360', onClick: () => setActiveNav('overview') },
-                  { label: 'Operação' },
-                  { label: 'Novo onboarding' },
-                ]}
-                title="Novo onboarding e geração de link individual"
-                description="O sistema gera um identificador criptográfico não sequencial exclusivo para o cliente preencher o portal sem login."
+              <ModuleBanner
+                eyebrow="Novo onboarding"
+                title="Cadastre um novo cliente"
+                description="Preencha as informações abaixo para iniciar o processo de onboarding."
+                tagline="Conectando clientes, construindo parcerias."
               />
 
-              <div className="max-w-4xl space-y-5">
-                <form onSubmit={handleCreateOnboarding} className="ic-surface overflow-hidden">
-                  <div className="p-5 sm:p-6 space-y-6">
-                    <div className="space-y-4">
-                      <div className="border-b border-[#E2EAE6] dark:border-[#203049] pb-2.5">
-                        <h2 className="font-display text-[13px] font-semibold text-[#30343B] dark:text-[#FFFFFF]">
-                          1. Dados da empresa contratante
-                        </h2>
-                        <p className="text-xs text-[#5C646C] dark:text-[#A4B5C7] mt-0.5">
-                          Informações iniciais exibidas no portal do cliente.
-                        </p>
-                      </div>
-                      <div className="grid sm:grid-cols-2 gap-4">
-                        <FormField label="Razão social / Cliente" required htmlFor="new-client-name">
-                          <input
-                            id="new-client-name"
-                            type="text"
-                            required
-                            value={newClientName}
-                            onChange={(e) => setNewClientName(e.target.value)}
-                            placeholder="Empresa Contratante Ltda"
-                            className="ic-input"
-                          />
-                        </FormField>
-                        <FormField label="Nome fantasia" htmlFor="new-trade-name">
-                          <input
-                            id="new-trade-name"
-                            type="text"
-                            value={newTradeName}
-                            onChange={(e) => setNewTradeName(e.target.value)}
-                            placeholder="Opcional"
-                            className="ic-input"
-                          />
-                        </FormField>
-                        <FormField label="CNPJ" htmlFor="new-cnpj" hint="Opcional no pré-cadastro; validado no preenchimento final.">
-                          <input
-                            id="new-cnpj"
-                            type="text"
-                            value={newCnpj}
-                            onChange={(e) => setNewCnpj(formatCnpj(e.target.value))}
-                            placeholder="00.000.000/0000-00"
-                            className="ic-input font-mono"
-                          />
-                        </FormField>
-                        <FormField label="Validade do link (dias)" htmlFor="new-expires-days" hint="Entre 1 e 365 dias a partir da emissão.">
-                          <input
-                            id="new-expires-days"
-                            type="number"
-                            min={1}
-                            max={365}
-                            value={newExpiresDays}
-                            onChange={(e) => setNewExpiresDays(e.target.value)}
-                            className="ic-input font-mono"
-                          />
-                        </FormField>
-                      </div>
-                    </div>
+              <HorizontalStepper
+                steps={[
+                  {
+                    id: 'company',
+                    number: 1,
+                    label: 'Dados da empresa',
+                    status: newStep > 1 ? 'completed' : newStep === 1 ? 'current' : 'upcoming',
+                    onClick: () => setNewStep(1),
+                  },
+                  {
+                    id: 'contact',
+                    number: 2,
+                    label: 'Contato e responsáveis',
+                    status: newStep > 2 ? 'completed' : newStep === 2 ? 'current' : 'upcoming',
+                    onClick: () => {
+                      if (!newClientName.trim()) {
+                        setNewError('Informe a razão social ou nome do cliente antes de avançar.');
+                        setNewStep(1);
+                        return;
+                      }
+                      setNewError('');
+                      setNewStep(2);
+                    },
+                  },
+                  {
+                    id: 'config',
+                    number: 3,
+                    label: 'Configuração',
+                    status: newStep > 3 ? 'completed' : newStep === 3 ? 'current' : 'upcoming',
+                    onClick: () => {
+                      if (!newClientName.trim()) {
+                        setNewError('Informe a razão social ou nome do cliente antes de avançar.');
+                        setNewStep(1);
+                        return;
+                      }
+                      setNewError('');
+                      setNewStep(3);
+                    },
+                  },
+                  {
+                    id: 'review',
+                    number: 4,
+                    label: 'Revisão e geração',
+                    status: newStep === 4 ? 'current' : 'upcoming',
+                    onClick: () => {
+                      if (!newClientName.trim()) {
+                        setNewError('Informe a razão social ou nome do cliente antes de avançar.');
+                        setNewStep(1);
+                        return;
+                      }
+                      setNewError('');
+                      setNewStep(4);
+                    },
+                  },
+                ]}
+              />
 
-                    <div className="space-y-4">
-                      <div className="border-b border-[#E2EAE6] dark:border-[#203049] pb-2.5">
-                        <h2 className="font-display text-[13px] font-semibold text-[#30343B] dark:text-[#FFFFFF]">
-                          2. Contato principal e responsável interno
-                        </h2>
-                        <p className="text-xs text-[#5C646C] dark:text-[#A4B5C7] mt-0.5">
-                          Ponto focal do cliente e responsável interno pelo processo.
-                        </p>
-                      </div>
-                      <div className="grid sm:grid-cols-2 gap-4">
-                        <FormField label="Nome do contato principal" htmlFor="new-contact-name">
-                          <input
-                            id="new-contact-name"
-                            type="text"
-                            value={newContactName}
-                            onChange={(e) => setNewContactName(e.target.value)}
-                            className="ic-input"
-                          />
-                        </FormField>
-                        <FormField label="E-mail do contato" htmlFor="new-contact-email">
-                          <input
-                            id="new-contact-email"
-                            type="email"
-                            value={newContactEmail}
-                            onChange={(e) => setNewContactEmail(e.target.value)}
-                            className="ic-input"
-                          />
-                        </FormField>
-                        <FormField
-                          label="Responsável interno pelo acompanhamento"
-                          htmlFor="new-assigned-to"
-                          className="sm:col-span-2"
-                        >
-                          <Select
-                            id="new-assigned-to"
-                            value={newAssignedToId}
-                            onChange={setNewAssignedToId}
-                            options={[
-                              { value: '', label: `${currentUser.name} (Eu)` },
-                              ...internalUsers.map((u) => ({ value: u.id, label: `${u.name} (${u.email})` })),
-                            ]}
-                          />
-                        </FormField>
-                      </div>
-                    </div>
+              <div className="grid grid-cols-1 lg:grid-cols-[1fr_290px] gap-5 items-start">
+                <form
+                  onSubmit={(e) => {
+                    if (newStep < 4) {
+                      e.preventDefault();
+                      if (newStep === 1 && !newClientName.trim()) {
+                        setNewError('Informe a razão social ou nome do cliente.');
+                        return;
+                      }
+                      setNewError('');
+                      setNewStep((s) => (s < 4 ? ((s + 1) as 1 | 2 | 3 | 4) : 4));
+                      return;
+                    }
+                    void handleCreateOnboarding(e);
+                  }}
+                  className="ic-surface overflow-hidden"
+                >
+                  <div className="p-6 sm:p-7 space-y-6">
+                    {newStep === 1 && (
+                      <>
+                        <SectionCardHeader
+                          icon={Building2}
+                          title="1. Dados da empresa"
+                          subtitle="Informe as informações básicas da empresa ou cliente."
+                          pillLabel="Etapa 1 de 4"
+                        />
+                        <div className="grid sm:grid-cols-2 gap-5">
+                          <FormField label="Razão social / Cliente" required htmlFor="new-client-name">
+                            <input
+                              id="new-client-name"
+                              type="text"
+                              required
+                              value={newClientName}
+                              onChange={(e) => {
+                                setNewClientName(e.target.value);
+                                if (newError) setNewError('');
+                              }}
+                              placeholder="Digite a razão social"
+                              className="ic-input h-10"
+                            />
+                          </FormField>
+                          <FormField label="Nome fantasia" htmlFor="new-trade-name">
+                            <input
+                              id="new-trade-name"
+                              type="text"
+                              value={newTradeName}
+                              onChange={(e) => setNewTradeName(e.target.value)}
+                              placeholder="Digite o nome fantasia"
+                              className="ic-input h-10"
+                            />
+                          </FormField>
+                          <FormField label="CNPJ" htmlFor="new-cnpj" hint="Informe o CNPJ da empresa (opcional no pré-cadastro).">
+                            <input
+                              id="new-cnpj"
+                              type="text"
+                              value={newCnpj}
+                              onChange={(e) => setNewCnpj(formatCnpj(e.target.value))}
+                              placeholder="00.000.000/0000-00"
+                              className="ic-input h-10 font-mono"
+                            />
+                          </FormField>
+                          <FormField
+                            label="Validade do link (dias)"
+                            required
+                            htmlFor="new-expires-days"
+                            hint="Entre 1 e 365 dias a partir da emissão."
+                          >
+                            <input
+                              id="new-expires-days"
+                              type="number"
+                              min={1}
+                              max={365}
+                              required
+                              value={newExpiresDays}
+                              onChange={(e) => setNewExpiresDays(e.target.value)}
+                              className="ic-input h-10 font-mono"
+                            />
+                          </FormField>
+                        </div>
+                      </>
+                    )}
+
+                    {newStep === 2 && (
+                      <>
+                        <SectionCardHeader
+                          icon={UserCheck}
+                          title="2. Contato e responsáveis"
+                          subtitle="Defina o ponto focal do cliente e o responsável interno."
+                          pillLabel="Etapa 2 de 4"
+                        />
+                        <div className="grid sm:grid-cols-2 gap-5">
+                          <FormField label="Nome do contato principal" htmlFor="new-contact-name">
+                            <input
+                              id="new-contact-name"
+                              type="text"
+                              value={newContactName}
+                              onChange={(e) => setNewContactName(e.target.value)}
+                              placeholder="Nome completo do contato"
+                              className="ic-input h-10"
+                            />
+                          </FormField>
+                          <FormField label="E-mail do contato" htmlFor="new-contact-email">
+                            <input
+                              id="new-contact-email"
+                              type="email"
+                              value={newContactEmail}
+                              onChange={(e) => setNewContactEmail(e.target.value)}
+                              placeholder="contato@empresa.com.br"
+                              className="ic-input h-10"
+                            />
+                          </FormField>
+                          <FormField
+                            label="Responsável interno pelo acompanhamento"
+                            htmlFor="new-assigned-to"
+                            className="sm:col-span-2"
+                          >
+                            <Select
+                              id="new-assigned-to"
+                              value={newAssignedToId}
+                              onChange={setNewAssignedToId}
+                              options={[
+                                { value: '', label: `${currentUser.name} (Eu)` },
+                                ...internalUsers.map((u) => ({ value: u.id, label: `${u.name} (${u.email})` })),
+                              ]}
+                            />
+                          </FormField>
+                        </div>
+                      </>
+                    )}
+
+                    {newStep === 3 && (
+                      <>
+                        <SectionCardHeader
+                          icon={Settings2}
+                          title="3. Configuração do acesso"
+                          subtitle="Confira os parâmetros de validade e proteção do link exclusivo."
+                          pillLabel="Etapa 3 de 4"
+                        />
+                        <div className="grid sm:grid-cols-2 gap-4 text-xs">
+                          <div className="p-4 rounded-[10px] border border-[#D4DFDA] dark:border-[#273957] bg-[#F7F5F0] dark:bg-[#121D31] space-y-1">
+                            <p className="font-semibold text-[#17243B] dark:text-[#FFFFFF]">Token criptográfico único</p>
+                            <p className="text-[#5C646C] dark:text-[#A4B5C7] leading-relaxed">
+                              Identificador não sequencial gerado automaticamente pelo servidor para acesso sem senha.
+                            </p>
+                          </div>
+                          <div className="p-4 rounded-[10px] border border-[#D4DFDA] dark:border-[#273957] bg-[#F7F5F0] dark:bg-[#121D31] space-y-1">
+                            <p className="font-semibold text-[#17243B] dark:text-[#FFFFFF]">
+                              Expiração em {newExpiresDays || 30} dia(s)
+                            </p>
+                            <p className="text-[#5C646C] dark:text-[#A4B5C7] leading-relaxed">
+                              Você poderá renovar ou revogar o link a qualquer momento na ficha do onboarding.
+                            </p>
+                          </div>
+                        </div>
+                      </>
+                    )}
+
+                    {newStep === 4 && (
+                      <>
+                        <SectionCardHeader
+                          icon={FileCheck2}
+                          title="4. Revisão e geração"
+                          subtitle="Confirme os dados antes de emitir o link individual."
+                          pillLabel="Etapa 4 de 4"
+                        />
+                        <dl className="grid sm:grid-cols-2 gap-x-6 gap-y-4 p-4 rounded-[10px] border border-[#D4DFDA] dark:border-[#273957] bg-[#F7F5F0] dark:bg-[#121D31] text-xs">
+                          <div>
+                            <dt className="text-[#5C646C] dark:text-[#A4B5C7]">Razão social / Cliente</dt>
+                            <dd className="font-semibold text-[#17243B] dark:text-[#FFFFFF] mt-0.5">{newClientName || 'Não informado'}</dd>
+                          </div>
+                          <div>
+                            <dt className="text-[#5C646C] dark:text-[#A4B5C7]">Nome fantasia</dt>
+                            <dd className="font-medium text-[#17243B] dark:text-[#FFFFFF] mt-0.5">{newTradeName || 'Não informado'}</dd>
+                          </div>
+                          <div>
+                            <dt className="text-[#5C646C] dark:text-[#A4B5C7]">CNPJ</dt>
+                            <dd className="font-mono font-medium text-[#17243B] dark:text-[#FFFFFF] mt-0.5">{newCnpj || 'Opcional'}</dd>
+                          </div>
+                          <div>
+                            <dt className="text-[#5C646C] dark:text-[#A4B5C7]">Validade do link</dt>
+                            <dd className="font-mono font-medium text-[#17243B] dark:text-[#FFFFFF] mt-0.5">{newExpiresDays || 30} dia(s)</dd>
+                          </div>
+                          <div>
+                            <dt className="text-[#5C646C] dark:text-[#A4B5C7]">Contato principal</dt>
+                            <dd className="font-medium text-[#17243B] dark:text-[#FFFFFF] mt-0.5">
+                              {newContactName || 'Não informado'}
+                              {newContactEmail ? ` · ${newContactEmail}` : ''}
+                            </dd>
+                          </div>
+                          <div>
+                            <dt className="text-[#5C646C] dark:text-[#A4B5C7]">Responsável interno</dt>
+                            <dd className="font-medium text-[#17243B] dark:text-[#FFFFFF] mt-0.5">
+                              {internalUsers.find((u) => u.id === newAssignedToId)?.name || `${currentUser.name} (Eu)`}
+                            </dd>
+                          </div>
+                        </dl>
+                      </>
+                    )}
 
                     {newError && <Alert tone="danger">{newError}</Alert>}
                   </div>
 
-                  <div className="px-5 sm:px-6 py-3.5 border-t border-[#D4DFDA] dark:border-[#273957] bg-[#F7F5F0] dark:bg-[#121D31] flex flex-wrap items-center justify-end gap-2.5">
-                    {canViewOnboardings && (
+                  <div className="px-6 sm:px-7 py-4 border-t border-[#E2EAE6] dark:border-[#203049] flex flex-wrap items-center justify-between gap-3">
+                    {newStep === 1 ? (
                       <button
                         type="button"
-                        onClick={() => setActiveNav('overview')}
-                        className="h-8 px-3 rounded-[8px] text-xs font-medium border border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B] text-[#5C646C] dark:text-[#A4B5C7] hover:text-[#30343B] dark:hover:text-[#FFFFFF] hover:bg-[#EBF2EF] dark:hover:bg-[#1F304D] cursor-pointer"
+                        onClick={() => {
+                          if (canViewOnboardings) setActiveNav('overview');
+                        }}
+                        className="h-9 px-3 rounded-[8px] text-[13px] font-medium text-[#17243B] dark:text-[#E6EEF5] hover:bg-[#EBF2EF] dark:hover:bg-[#1F304D] transition-colors cursor-pointer"
                       >
-                        Voltar para listagem
+                        Cancelar
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setNewStep((s) => (s > 1 ? ((s - 1) as 1 | 2 | 3 | 4) : 1))}
+                        className="h-9 inline-flex items-center gap-1.5 px-3.5 rounded-[8px] text-[13px] font-medium border border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B] text-[#30343B] dark:text-[#E6EEF5] hover:bg-[#EBF2EF] dark:hover:bg-[#1F304D] transition-colors cursor-pointer"
+                      >
+                        <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.85} aria-hidden="true" />
+                        Voltar
                       </button>
                     )}
-                    <button
-                      type="submit"
-                      disabled={creating}
-                      className="h-8 inline-flex items-center gap-1.5 px-3.5 rounded-[8px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer disabled:opacity-50"
-                    >
-                      <Link2 className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-                      {creating ? 'Gerando link...' : 'Gerar link exclusivo'}
-                    </button>
+
+                    {newStep < 4 ? (
+                      <button
+                        type="submit"
+                        className="h-10 inline-flex items-center gap-2 px-5 rounded-[8px] text-[13px] font-semibold text-white bg-[#00A88F] hover:bg-[#008773] transition-colors cursor-pointer"
+                      >
+                        Próximo passo
+                        <ArrowRight className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+                      </button>
+                    ) : (
+                      <button
+                        type="submit"
+                        disabled={creating}
+                        className="h-10 inline-flex items-center gap-2 px-5 rounded-[8px] text-[13px] font-semibold text-white bg-[#00A88F] hover:bg-[#008773] transition-colors cursor-pointer disabled:opacity-50"
+                      >
+                        <Link2 className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+                        {creating ? 'Gerando link...' : 'Gerar link exclusivo'}
+                      </button>
+                    )}
                   </div>
                 </form>
 
-                {createdResult && (
-                  <Alert tone="success" title={`Link gerado com segurança para ${createdResult.clientName}`}>
-                    <div className="flex flex-col sm:flex-row gap-2 mt-2">
-                      <input
-                        readOnly
-                        aria-label="Link exclusivo gerado"
-                        value={`${window.location.origin}/portal/${createdResult.publicToken}`}
-                        className="flex-1 h-8 px-2.5 rounded-[8px] border border-emerald-300 dark:border-emerald-800 bg-[#FFFFFF] dark:bg-[#17243B] font-mono text-xs text-[#30343B] dark:text-[#FFFFFF]"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => void handleCopyRowLink(createdResult.id, createdResult.publicToken)}
-                        className="h-8 inline-flex items-center justify-center gap-1.5 px-3 rounded-[8px] text-xs font-medium bg-emerald-700 text-white hover:bg-emerald-800 cursor-pointer shrink-0"
-                      >
-                        {copiedId === createdResult.id ? (
-                          <Check className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-                        ) : (
-                          <Copy className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-                        )}
-                        {copiedId === createdResult.id ? 'Copiado' : 'Copiar link'}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => onNavigate(`/portal/${createdResult.publicToken}`)}
-                        className="h-8 px-3 rounded-[8px] text-xs font-medium border border-emerald-300 dark:border-emerald-800 bg-[#FFFFFF] dark:bg-[#17243B] hover:bg-emerald-50 dark:hover:bg-emerald-950/40 cursor-pointer shrink-0"
-                      >
-                        Abrir portal
-                      </button>
-                    </div>
-                  </Alert>
-                )}
+                {/* Right Soft Sage-Gray Trust Card matching Image 1 */}
+                <aside className="relative overflow-hidden rounded-[12px] border border-[#C3DDD6] dark:border-[#1C665C] bg-[#DCE9E4] dark:bg-[#121D31] p-6 space-y-5">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 240 160"
+                    fill="none"
+                    className="w-full h-auto max-w-[200px] mx-auto"
+                  >
+                    <circle cx="120" cy="80" r="68" fill="#B5D8CF" fillOpacity="0.45" />
+                    <rect x="44" y="34" width="142" height="92" rx="14" fill="#FFFFFF" stroke="#9CD1C6" strokeWidth="2" />
+                    <circle cx="84" cy="72" r="18" fill="#DCE9E4" />
+                    <circle cx="84" cy="67" r="6.5" fill="#17243B" />
+                    <path d="M71 86C74 79 94 79 97 86" fill="#17243B" />
+                    <rect x="116" y="58" width="52" height="7" rx="3.5" fill="#C3DDD6" />
+                    <rect x="116" y="72" width="40" height="6" rx="3" fill="#DCE9E4" />
+                    <rect x="66" y="102" width="102" height="6" rx="3" fill="#DCE9E4" />
+                    <circle cx="182" cy="86" r="18" fill="#00A88F" />
+                    <path d="M174 86L179.5 91.5L190 81" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  <div className="space-y-1.5">
+                    <h3 className="font-display text-[17px] font-bold text-[#17243B] dark:text-[#FFFFFF] leading-snug">
+                      Processo seguro e transparente
+                    </h3>
+                    <p className="text-[12.5px] text-[#4B5B63] dark:text-[#A4B5C7] leading-relaxed">
+                      Todos os dados são protegidos conforme as diretrizes de LGPD.
+                    </p>
+                  </div>
+                </aside>
+              </div>
+
+              {createdResult && (
+                <Alert tone="success" title={`Link gerado com segurança para ${createdResult.clientName}`}>
+                  <div className="flex flex-col sm:flex-row gap-2 mt-2">
+                    <input
+                      readOnly
+                      aria-label="Link exclusivo gerado"
+                      value={`${window.location.origin}/portal/${createdResult.publicToken}`}
+                      className="flex-1 h-9 px-3 rounded-[8px] border border-[#9CD1C6] dark:border-[#1B665B] bg-[#FFFFFF] dark:bg-[#17243B] font-mono text-xs text-[#17243B] dark:text-[#FFFFFF]"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => void handleCopyRowLink(createdResult.id, createdResult.publicToken)}
+                      className="h-9 inline-flex items-center justify-center gap-1.5 px-3.5 rounded-[8px] text-xs font-medium bg-[#00A88F] text-white hover:bg-[#008773] cursor-pointer shrink-0"
+                    >
+                      {copiedId === createdResult.id ? (
+                        <Check className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
+                      ) : (
+                        <Copy className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+                      )}
+                      {copiedId === createdResult.id ? 'Copiado' : 'Copiar link'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate(`/portal/${createdResult.publicToken}`)}
+                      className="h-9 px-3.5 rounded-[8px] text-xs font-medium border border-[#9CD1C6] dark:border-[#1B665B] bg-[#FFFFFF] dark:bg-[#17243B] text-[#17243B] dark:text-[#FFFFFF] hover:bg-[#EBF2EF] dark:hover:bg-[#1F304D] cursor-pointer shrink-0"
+                    >
+                      Abrir portal
+                    </button>
+                  </div>
+                </Alert>
+              )}
+
+              {/* Bottom 3 highlight cards matching Image 1 */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+                <HighlightFeatureCard
+                  icon={ShieldCheck}
+                  title="Segurança em primeiro lugar"
+                  description="Seus dados são protegidos em todas as etapas."
+                  tone="jade"
+                />
+                <HighlightFeatureCard
+                  icon={Zap}
+                  title="Onboarding rápido"
+                  description="Agilidade para sua operação."
+                  tone="blue"
+                />
+                <HighlightFeatureCard
+                  icon={BarChart3}
+                  title="Acompanhamento completo"
+                  description="Monitore o progresso em tempo real."
+                  tone="teal"
+                />
               </div>
             </div>
           )}
@@ -1838,6 +2113,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
               authToken={authToken}
               userPermissions={userPermissions}
               onNavigateDashboard={canViewOnboardings ? () => setActiveNav('overview') : undefined}
+              onNavigateAudit={hasPermission(userPermissions, 'audit.view') ? () => setActiveNav('audit') : undefined}
             />
           )}
 
@@ -1849,131 +2125,252 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
             />
           )}
 
-          {/* SETTINGS VIEW (TERM + LEGAL/PRIVACY + SECURITY POLICY) */}
+          {/* SETTINGS VIEW — APPROVED REFERENCE SCREEN (Termos e políticas) */}
           {activeNav === 'settings' && (
             <div className="space-y-6">
-              <PageHeader
-                breadcrumbs={[
-                  { label: 'Onboard360', onClick: () => setActiveNav('overview') },
-                  { label: 'Governança' },
-                  { label: 'Termos e políticas' },
-                ]}
-                title="Termos e políticas institucionais"
-                description="Configure o Termo de Ciência exibido na Etapa 5, os dados jurídicos do Controlador LGPD, fornecedores e parâmetros de segurança."
+              <ModuleBanner
+                eyebrow="Termos e políticas"
+                title={settingsTab === 'terms' ? 'Configure o Termo de Ciência' : 'Controlador LGPD e Segurança'}
+                description={
+                  settingsTab === 'terms'
+                    ? 'Personalize o texto e defina as configurações de exibição para o cliente.'
+                    : 'Configure os dados jurídicos do Controlador, DPO, fornecedores e parâmetros de segurança.'
+                }
+                tagline="Transparência e segurança em todas as etapas."
               />
 
-              {/* Flat Underline Tabs */}
-              <div className="flex flex-wrap items-center gap-5 border-b border-[#D4DFDA] dark:border-[#273957]">
-                {hasPermission(userPermissions, 'flows.configure') && (
-                  <button
-                    type="button"
-                    onClick={() => setSettingsTab('terms')}
-                    className={`pb-2.5 -mb-px text-xs font-medium border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
-                      settingsTab === 'terms'
-                        ? 'border-[#00A88F] dark:border-[#23C9AF] text-[#30343B] dark:text-[#FFFFFF]'
-                        : 'border-transparent text-[#5C646C] dark:text-[#A4B5C7] hover:text-[#30343B] dark:hover:text-[#FFFFFF]'
-                    }`}
-                  >
-                    Termo de Ciência (Etapa 5)
-                  </button>
-                )}
-                {hasPermission(userPermissions, 'policies.configure') && (
-                  <button
-                    type="button"
-                    onClick={() => setSettingsTab('legal')}
-                    className={`pb-2.5 -mb-px text-xs font-medium border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
-                      settingsTab === 'legal'
-                        ? 'border-[#00A88F] dark:border-[#23C9AF] text-[#30343B] dark:text-[#FFFFFF]'
-                        : 'border-transparent text-[#5C646C] dark:text-[#A4B5C7] hover:text-[#30343B] dark:hover:text-[#FFFFFF]'
-                    }`}
-                  >
-                    Controlador LGPD e Segurança
-                  </button>
-                )}
-              </div>
+              {/* Approved 5-step horizontal progress indicator */}
+              <HorizontalStepper
+                steps={[
+                  {
+                    id: 's1',
+                    number: 1,
+                    label: 'Dados da empresa',
+                    status: 'completed',
+                    onClick: hasPermission(userPermissions, 'onboardings.create')
+                      ? () => {
+                          setNewStep(1);
+                          setActiveNav('new');
+                        }
+                      : undefined,
+                  },
+                  {
+                    id: 's2',
+                    number: 2,
+                    label: 'Contato e responsáveis',
+                    status: 'completed',
+                    onClick: hasPermission(userPermissions, 'onboardings.create')
+                      ? () => {
+                          setNewStep(2);
+                          setActiveNav('new');
+                        }
+                      : undefined,
+                  },
+                  {
+                    id: 's3',
+                    number: 3,
+                    label: 'Configuração',
+                    status: 'completed',
+                    onClick: hasPermission(userPermissions, 'onboardings.create')
+                      ? () => {
+                          setNewStep(3);
+                          setActiveNav('new');
+                        }
+                      : undefined,
+                  },
+                  {
+                    id: 's4',
+                    number: 4,
+                    label: 'Revisão e geração',
+                    status: settingsTab === 'legal' ? 'current' : 'upcoming',
+                    onClick: hasPermission(userPermissions, 'policies.configure')
+                      ? () => setSettingsTab('legal')
+                      : undefined,
+                  },
+                  {
+                    id: 's5',
+                    number: 5,
+                    label: 'Termos e políticas',
+                    status: settingsTab === 'terms' ? 'current' : 'upcoming',
+                    onClick: hasPermission(userPermissions, 'flows.configure')
+                      ? () => setSettingsTab('terms')
+                      : undefined,
+                  },
+                ]}
+              />
+
+              {hasPermission(userPermissions, 'flows.configure') && hasPermission(userPermissions, 'policies.configure') && (
+                <SegmentedTabs<'terms' | 'legal'>
+                  ariaLabel="Configurações institucionais"
+                  activeId={settingsTab}
+                  onChange={setSettingsTab}
+                  tabs={[
+                    { id: 'terms', label: 'Termo de Ciência (Etapa 5)', icon: FileText },
+                    { id: 'legal', label: 'Controlador LGPD e Segurança', icon: ShieldCheck },
+                  ]}
+                />
+              )}
 
               {settingsTab === 'terms' && hasPermission(userPermissions, 'flows.configure') && settings && (
-                <form onSubmit={handleSaveSettings} className="max-w-4xl ic-surface overflow-hidden">
-                  <div className="p-5 sm:p-6 space-y-5">
-                    <div className="border-b border-[#E2EAE6] dark:border-[#203049] pb-3 flex items-center gap-2">
-                      <FileText className="w-4 h-4 text-[#5C646C] dark:text-[#A4B5C7]" strokeWidth={1.75} aria-hidden="true" />
-                      <div>
-                        <h2 className="font-display text-[13px] font-semibold text-[#30343B] dark:text-[#FFFFFF]">
-                          Texto institucional e prazo de retenção
-                        </h2>
-                        <p className="text-xs text-[#5C646C] dark:text-[#A4B5C7]">
-                          Versão exibida ao cliente antes da assinatura eletrônica.
-                        </p>
-                      </div>
-                    </div>
+                <form onSubmit={handleSaveSettings} className="space-y-5">
+                  <div className="relative overflow-hidden ic-surface p-6 sm:p-7 space-y-6">
+                    {/* Subtle bottom-left jade corner wave matching Image 3 */}
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 120 80"
+                      fill="none"
+                      className="pointer-events-none select-none absolute left-0 bottom-0 w-28 h-auto opacity-55 dark:opacity-18"
+                    >
+                      <path d="M0 10C48 16 88 44 102 80H0V10Z" fill="#B5D8CF" fillOpacity="0.6" />
+                      <path d="M0 32C32 38 60 56 72 80H0V32Z" fill="#00A88F" fillOpacity="0.3" />
+                    </svg>
 
-                    <div className="grid sm:grid-cols-3 gap-4">
-                      <FormField label="Título do termo" required htmlFor="term-title" className="sm:col-span-2">
-                        <input
-                          id="term-title"
-                          type="text"
-                          required
-                          value={settings.title}
-                          onChange={(e) => setSettings({ ...settings, title: e.target.value })}
-                          className="ic-input"
-                        />
-                      </FormField>
-                      <FormField label="Versão" required htmlFor="term-version">
-                        <input
-                          id="term-version"
-                          type="text"
-                          required
-                          value={settings.version}
-                          onChange={(e) => setSettings({ ...settings, version: e.target.value })}
-                          className="ic-input font-mono"
-                        />
-                      </FormField>
-                    </div>
-
-                    <FormField label="Conteúdo completo do termo" required htmlFor="term-body">
-                      <textarea
-                        id="term-body"
-                        rows={8}
-                        required
-                        value={settings.body}
-                        onChange={(e) => setSettings({ ...settings, body: e.target.value })}
-                        className="ic-input text-xs leading-relaxed"
+                    <div className="relative z-10 space-y-5">
+                      <SectionCardHeader
+                        icon={FileText}
+                        title="Texto institucional e prazo de retenção"
+                        subtitle="Versão exibida ao cliente antes da assinatura eletrônica."
                       />
-                    </FormField>
 
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      <FormField label="Tempo estimado exibido ao cliente (min)" htmlFor="term-minutes">
-                        <input
-                          id="term-minutes"
-                          type="number"
-                          min={1}
-                          max={180}
-                          value={settings.estimatedMinutes}
-                          onChange={(e) => setSettings({ ...settings, estimatedMinutes: Number(e.target.value) })}
-                          className="ic-input font-mono"
-                        />
-                      </FormField>
-                      <FormField label="Política de retenção LGPD (dias)" htmlFor="term-retention">
-                        <input
-                          id="term-retention"
-                          type="number"
-                          min={30}
-                          max={3650}
-                          value={settings.lgpdRetentionDays}
-                          onChange={(e) => setSettings({ ...settings, lgpdRetentionDays: Number(e.target.value) })}
-                          className="ic-input font-mono"
-                        />
-                      </FormField>
+                      <div className="grid sm:grid-cols-3 gap-5">
+                        <FormField label="Título do termo" required htmlFor="term-title" className="sm:col-span-2">
+                          <input
+                            id="term-title"
+                            type="text"
+                            required
+                            value={settings.title}
+                            onChange={(e) => setSettings({ ...settings, title: e.target.value })}
+                            className="ic-input h-10"
+                          />
+                        </FormField>
+                        <FormField label="Versão" required htmlFor="term-version">
+                          <input
+                            id="term-version"
+                            type="text"
+                            required
+                            value={settings.version}
+                            onChange={(e) => setSettings({ ...settings, version: e.target.value })}
+                            className="ic-input h-10 font-mono"
+                          />
+                        </FormField>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label htmlFor="term-body" className="block text-xs font-medium text-[#30343B] dark:text-[#E6EEF5]">
+                          Conteúdo completo do termo <span className="text-[#00A88F] dark:text-[#34D1B8]" aria-hidden="true">*</span>
+                        </label>
+                        <div className="rounded-[8px] border border-[#00A88F]/38 dark:border-[#34D1B8]/32 bg-[#FFFFFF] dark:bg-[#101A2C] overflow-hidden focus-within:border-[#00A88F] dark:focus-within:border-[#34D1B8]">
+                          <div className="px-2.5 py-2 border-b border-[#E2EAE6] dark:border-[#203049] bg-[#F7F5F0]/70 dark:bg-[#121D31] flex items-center justify-between gap-2">
+                            <div className="flex flex-wrap items-center gap-1">
+                              {[
+                                { id: 'bold', label: 'Negrito', Icon: Bold },
+                                { id: 'italic', label: 'Itálico', Icon: Italic },
+                                { id: 'underline', label: 'Sublinhado', Icon: Underline },
+                                { id: 'ul', label: 'Lista com marcadores', Icon: List },
+                                { id: 'ol', label: 'Lista numerada', Icon: ListOrdered },
+                                { id: 'link', label: 'Inserir link', Icon: Link2 },
+                              ].map(({ id, label, Icon }) => (
+                                <button
+                                  key={id}
+                                  type="button"
+                                  title={label}
+                                  aria-label={label}
+                                  onClick={() => applyTermFormatting(id as 'bold' | 'italic' | 'underline' | 'ul' | 'ol' | 'link')}
+                                  className="w-7 h-7 rounded-[6px] inline-flex items-center justify-center text-[#30343B] dark:text-[#A4B5C7] hover:bg-[#DCE9E4] dark:hover:bg-[#1F304D] hover:text-[#17243B] dark:hover:text-[#FFFFFF] transition-colors cursor-pointer"
+                                >
+                                  <Icon className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
+                                </button>
+                              ))}
+                            </div>
+                            <button
+                              type="button"
+                              title={termExpanded ? 'Recolher editor' : 'Expandir editor'}
+                              aria-label={termExpanded ? 'Recolher editor' : 'Expandir editor'}
+                              onClick={() => setTermExpanded((v) => !v)}
+                              className="w-7 h-7 rounded-[6px] inline-flex items-center justify-center text-[#5C646C] dark:text-[#A4B5C7] hover:bg-[#DCE9E4] dark:hover:bg-[#1F304D] hover:text-[#17243B] dark:hover:text-[#FFFFFF] transition-colors cursor-pointer"
+                            >
+                              {termExpanded ? (
+                                <Minimize2 className="w-3.5 h-3.5" strokeWidth={1.85} aria-hidden="true" />
+                              ) : (
+                                <Maximize2 className="w-3.5 h-3.5" strokeWidth={1.85} aria-hidden="true" />
+                              )}
+                            </button>
+                          </div>
+                          <textarea
+                            ref={termBodyRef}
+                            id="term-body"
+                            rows={termExpanded ? 18 : 10}
+                            required
+                            value={settings.body}
+                            onChange={(e) => setSettings({ ...settings, body: e.target.value })}
+                            className="w-full px-4 py-3 bg-transparent text-[13px] text-[#30343B] dark:text-[#FFFFFF] leading-relaxed focus:outline-none resize-y"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="grid sm:grid-cols-2 gap-5 pt-1">
+                        <div className="flex items-center gap-3.5">
+                          <span
+                            aria-hidden="true"
+                            className="w-10 h-10 rounded-full bg-[#DCE9E4] dark:bg-[#0D3834] text-[#00A88F] dark:text-[#34D1B8] inline-flex items-center justify-center shrink-0"
+                          >
+                            <Clock className="w-4.5 h-4.5" strokeWidth={1.85} />
+                          </span>
+                          <FormField label="Tempo estimado exibido ao cliente (min)" htmlFor="term-minutes" className="flex-1 min-w-0">
+                            <input
+                              id="term-minutes"
+                              type="number"
+                              min={1}
+                              max={180}
+                              value={settings.estimatedMinutes}
+                              onChange={(e) => setSettings({ ...settings, estimatedMinutes: Number(e.target.value) })}
+                              className="ic-input h-10 font-mono"
+                            />
+                          </FormField>
+                        </div>
+
+                        <div className="flex items-center gap-3.5">
+                          <span
+                            aria-hidden="true"
+                            className="w-10 h-10 rounded-full bg-[#DCE9E4] dark:bg-[#0D3834] text-[#00A88F] dark:text-[#34D1B8] inline-flex items-center justify-center shrink-0"
+                          >
+                            <Calendar className="w-4.5 h-4.5" strokeWidth={1.85} />
+                          </span>
+                          <FormField label="Política de retenção LGPD (dias)" htmlFor="term-retention" className="flex-1 min-w-0">
+                            <input
+                              id="term-retention"
+                              type="number"
+                              min={30}
+                              max={3650}
+                              value={settings.lgpdRetentionDays}
+                              onChange={(e) => setSettings({ ...settings, lgpdRetentionDays: Number(e.target.value) })}
+                              className="ic-input h-10 font-mono"
+                            />
+                          </FormField>
+                        </div>
+                      </div>
+
+                      {settingsSavedMsg && <Alert tone="success">{settingsSavedMsg}</Alert>}
                     </div>
-
-                    {settingsSavedMsg && <Alert tone="success">{settingsSavedMsg}</Alert>}
                   </div>
 
-                  <div className="px-5 sm:px-6 py-3.5 border-t border-[#D4DFDA] dark:border-[#273957] bg-[#F7F5F0] dark:bg-[#121D31] flex justify-end">
+                  {/* Outside bottom action bar matching Image 3 */}
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (canViewOnboardings) setActiveNav('overview');
+                      }}
+                      className="h-10 inline-flex items-center gap-2 px-4 rounded-[8px] text-[13px] font-medium border border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B] text-[#30343B] dark:text-[#E6EEF5] hover:bg-[#EBF2EF] dark:hover:bg-[#1F304D] transition-colors cursor-pointer"
+                    >
+                      <ArrowLeft className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                      Voltar
+                    </button>
                     <button
                       type="submit"
-                      className="h-8 px-3.5 rounded-[8px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer"
+                      className="h-10 inline-flex items-center gap-2 px-5 rounded-[8px] text-[13px] font-semibold text-white bg-[#00A88F] hover:bg-[#008773] transition-colors cursor-pointer"
                     >
+                      <Check className="w-4 h-4" strokeWidth={2.25} aria-hidden="true" />
                       Salvar termo do fluxo
                     </button>
                   </div>
@@ -1981,18 +2378,15 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
               )}
 
               {settingsTab === 'legal' && hasPermission(userPermissions, 'policies.configure') && (
-                <form onSubmit={handleSaveLegalConfig} className="max-w-5xl ic-surface overflow-hidden">
-                  <div className="p-5 sm:p-6 space-y-6">
+                <form onSubmit={handleSaveLegalConfig} className="space-y-5">
+                  <div className="relative overflow-hidden ic-surface p-6 sm:p-7 space-y-6">
                     {/* Subsection 1: Controller */}
-                    <div className="space-y-4">
-                      <div className="border-b border-[#E2EAE6] dark:border-[#203049] pb-2.5">
-                        <h2 className="font-display text-[13px] font-semibold text-[#30343B] dark:text-[#FFFFFF]">
-                          1. Identificação jurídica do Controlador e Encarregado (DPO)
-                        </h2>
-                        <p className="text-xs text-[#5C646C] dark:text-[#A4B5C7] mt-0.5">
-                          Campos em branco aparecem publicamente como pendentes de configuração.
-                        </p>
-                      </div>
+                    <div className="space-y-5">
+                      <SectionCardHeader
+                        icon={ShieldCheck}
+                        title="Identificação jurídica do Controlador e Encarregado (DPO)"
+                        subtitle="Campos em branco aparecem publicamente como pendentes de configuração."
+                      />
 
                       <div className="grid sm:grid-cols-2 gap-4">
                         <FormField label="Razão social do Controlador" htmlFor="ctrl-name">
@@ -2180,7 +2574,7 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                       </div>
 
                       {legalConfig.suppliers.length > 0 && (
-                        <div className="border border-[#D4DFDA] dark:border-[#273957] rounded-[8px] overflow-hidden">
+                        <div className="border border-[#D4DFDA] dark:border-[#273957] rounded-none overflow-hidden">
                           <table className="w-full text-left border-collapse text-xs">
                             <thead>
                               <tr className="border-b border-[#D4DFDA] dark:border-[#273957] bg-[#F7F5F0] dark:bg-[#121D31] text-[#5C646C] dark:text-[#A4B5C7]">
@@ -2266,11 +2660,22 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                     {legalSavedMsg && <Alert tone="success">{legalSavedMsg}</Alert>}
                   </div>
 
-                  <div className="px-5 sm:px-6 py-3.5 border-t border-[#D4DFDA] dark:border-[#273957] bg-[#F7F5F0] dark:bg-[#121D31] flex justify-end">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (canViewOnboardings) setActiveNav('overview');
+                      }}
+                      className="h-10 inline-flex items-center gap-2 px-4 rounded-[8px] text-[13px] font-medium border border-[#D4DFDA] dark:border-[#273957] bg-[#FFFFFF] dark:bg-[#17243B] text-[#30343B] dark:text-[#E6EEF5] hover:bg-[#EBF2EF] dark:hover:bg-[#1F304D] transition-colors cursor-pointer"
+                    >
+                      <ArrowLeft className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                      Voltar
+                    </button>
                     <button
                       type="submit"
-                      className="h-8 px-3.5 rounded-[8px] text-xs font-medium text-white ic-gradient-bg ic-gradient-bg-hover cursor-pointer"
+                      className="h-10 inline-flex items-center gap-2 px-5 rounded-[8px] text-[13px] font-semibold text-white bg-[#00A88F] hover:bg-[#008773] transition-colors cursor-pointer"
                     >
+                      <Check className="w-4 h-4" strokeWidth={2.25} aria-hidden="true" />
                       Salvar políticas e segurança
                     </button>
                   </div>
@@ -2293,21 +2698,20 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
           {/* PERSONAL MFA SECURITY TAB */}
           {activeNav === 'security' && currentUser.id !== 'env-admin' && (
             <div className="space-y-6">
-              <PageHeader
-                breadcrumbs={[
-                  { label: 'Onboard360', onClick: handleAuthenticatedBrandClick },
-                  { label: 'Conta' },
-                  { label: 'Minha segurança (MFA)' },
-                ]}
+              <ModuleBanner
+                eyebrow="Minha segurança"
                 title="Autenticação em duas etapas (MFA)"
+                description="Proteja o acesso ao painel interno utilizando aplicativo autenticador TOTP e códigos de contingência."
+                tagline="Camada adicional de proteção."
                 actions={
-                  <Badge tone={currentUser.mfaEnabled ? 'success' : 'warning'} className="h-8 px-3 text-xs">
+                  <Badge tone={currentUser.mfaEnabled ? 'success' : 'warning'} className="h-9 px-3.5 text-xs">
                     {currentUser.mfaEnabled ? 'MFA TOTP ativo' : 'MFA não ativado'}
                   </Badge>
                 }
               />
 
-              <div className="max-w-3xl ic-surface p-5 sm:p-6 space-y-5">
+              <div className="grid grid-cols-1 lg:grid-cols-[1fr_290px] gap-5 items-start">
+              <div className="ic-surface p-6 sm:p-7 space-y-5">
                 {selfMfaMsg && <Alert tone="success">{selfMfaMsg}</Alert>}
                 {selfMfaErr && <Alert tone="danger">{selfMfaErr}</Alert>}
 
@@ -2407,6 +2811,19 @@ export function AdminDashboardPage({ theme, onToggleTheme, onNavigate }: AdminDa
                     </button>
                   </form>
                 )}
+              </div>
+
+                <aside className="rounded-[12px] border border-[#C3DDD6] dark:border-[#1C665C] bg-[#DCE9E4] dark:bg-[#121D31] p-6 space-y-3">
+                  <span className="w-10 h-10 rounded-full bg-[#00A88F] text-white inline-flex items-center justify-center">
+                    <ShieldCheck className="w-5 h-5" strokeWidth={1.85} aria-hidden="true" />
+                  </span>
+                  <h3 className="font-display text-[16px] font-semibold text-[#17243B] dark:text-[#FFFFFF] leading-snug">
+                    Proteção nominal da conta
+                  </h3>
+                  <p className="text-[12.5px] text-[#4B5B63] dark:text-[#A4B5C7] leading-relaxed">
+                    Guarde seus códigos de recuperação em local seguro. Eles permitem retomar o acesso caso o dispositivo autenticador não esteja disponível.
+                  </p>
+                </aside>
               </div>
 
               <ConfirmationDialog
